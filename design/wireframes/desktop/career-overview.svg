@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" font-family="Inter, Arial, sans-serif">
+  <rect width="1280" height="900" fill="#F0F0F0"/>
+  <text x="16" y="16" font-size="11" fill="#888">CAR-01 · Career Hub Overview · Desktop 1280×900</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="260" height="900" fill="#D8D8D8"/>
+  <rect x="16" y="16" width="36" height="36" rx="8" fill="#B0B0B0"/>
+  <text x="62" y="40" font-size="16" font-weight="800" fill="#1A1A1A">AARVIA</text>
+  <text x="20" y="90" font-size="13" fill="#606060">Home</text>
+  <text x="20" y="118" font-size="13" fill="#606060">AI Companion</text>
+  <text x="20" y="146" font-size="13" fill="#606060">My Studies</text>
+  <text x="20" y="174" font-size="13" fill="#606060">AI Tutor</text>
+  <rect x="8" y="184" width="244" height="40" rx="8" fill="#B0B0B0"/>
+  <rect x="8" y="184" width="3" height="40" rx="2" fill="#404040"/>
+  <text x="20" y="209" font-size="14" font-weight="600" fill="#1A1A1A">Career</text>
+  <text x="20" y="242" font-size="13" fill="#606060">Projects</text>
+  <text x="20" y="270" font-size="13" fill="#606060">My Life</text>
+  <text x="20" y="298" font-size="13" fill="#606060">Memory</text>
+  <text x="20" y="326" font-size="13" fill="#606060">Settings</text>
+  <rect x="8" y="840" width="244" height="48" rx="8" fill="#C8C8C8"/>
+  <rect x="16" y="852" width="32" height="32" rx="16" fill="#A0A0A0"/>
+  <text x="56" y="864" font-size="13" font-weight="600" fill="#1A1A1A">Nanda Kishore</text>
+  <text x="56" y="880" font-size="11" fill="#606060">3rd Year · CSE</text>
+
+  <!-- Top bar -->
+  <rect x="260" y="0" width="1020" height="60" fill="#E8E8E8"/>
+  <text x="280" y="36" font-size="18" font-weight="700" fill="#1A1A1A">Career Hub</text>
+  <!-- Tabs -->
+  <text x="280" y="56" font-size="13" font-weight="600" fill="#1A1A1A" text-decoration="underline">Overview</text>
+  <text x="360" y="56" font-size="13" fill="#606060">Goals</text>
+  <text x="410" y="56" font-size="13" fill="#606060">Skills</text>
+  <text x="460" y="56" font-size="13" fill="#606060">Roadmap</text>
+  <text x="540" y="56" font-size="13" fill="#606060">Resume</text>
+  <text x="610" y="56" font-size="13" fill="#606060">Interview</text>
+
+  <!-- Page header -->
+  <text x="280" y="96" font-size="22" font-weight="700" fill="#1A1A1A">Your Career Journey</text>
+  <text x="280" y="118" font-size="14" fill="#606060">1 active goal · 12 skills tracked · Roadmap 42% complete</text>
+  <rect x="1080" y="76" width="160" height="40" rx="10" fill="#404040"/>
+  <text x="1160" y="101" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ Add Goal</text>
+  <text x="1080" y="128" font-size="11" fill="#888">[1] → CAR-09 Add Career Goal</text>
+
+  <!-- ─── Career Goal Card ─── -->
+  <rect x="280" y="144" width="680" height="160" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="296" y="168" font-size="12" font-weight="600" fill="#808080">ACTIVE GOAL</text>
+  <text x="296" y="192" font-size="20" font-weight="700" fill="#1A1A1A">Full Stack Developer</text>
+  <text x="296" y="214" font-size="14" fill="#606060">Target: 1 year · Web Development domain</text>
+  <!-- Progress -->
+  <text x="296" y="242" font-size="13" fill="#606060">Overall progress</text>
+  <rect x="296" y="250" width="600" height="10" rx="5" fill="#E0E0E0"/>
+  <rect x="296" y="250" width="252" height="10" rx="5" fill="#808080"/>
+  <text x="896" y="262" font-size="13" fill="#606060" text-anchor="end">42%</text>
+  <text x="296" y="288" font-size="13" fill="#606060">Next action: Complete React fundamentals course</text>
+  <text x="296" y="308" font-size="11" fill="#888">[2] Card → CAR-03 Career Goal Detail</text>
+
+  <!-- Stats column -->
+  <rect x="976" y="144" width="264" height="160" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="992" y="168" font-size="14" font-weight="600" fill="#1A1A1A">Quick Stats</text>
+  <text x="992" y="196" font-size="28" font-weight="700" fill="#1A1A1A">12</text>
+  <text x="992" y="214" font-size="12" fill="#606060">Skills tracked</text>
+  <line x1="992" y1="228" x2="1224" y2="228" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="992" y="252" font-size="28" font-weight="700" fill="#1A1A1A">5</text>
+  <text x="992" y="270" font-size="12" fill="#606060">Skill gaps identified</text>
+  <text x="992" y="296" font-size="11" fill="#888">[3] → CAR-05 Skill Gaps</text>
+
+  <!-- ─── Skills Section ─── -->
+  <text x="280" y="340" font-size="18" font-weight="600" fill="#1A1A1A">Skills Overview</text>
+  <text x="680" y="340" font-size="13" fill="#606060">View all [4]</text>
+
+  <!-- Skill rows -->
+  <rect x="280" y="352" width="920" height="44" rx="8" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="296" y="379" font-size="14" fill="#1A1A1A">HTML / CSS</text>
+  <rect x="460" y="362" width="400" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="460" y="362" width="320" height="8" rx="4" fill="#808080"/>
+  <text x="876" y="379" font-size="12" fill="#606060" text-anchor="end">Advanced</text>
+  <rect x="900" y="362" width="80" height="24" rx="6" fill="#E0E0E0"/>
+  <text x="940" y="379" font-size="12" fill="#404040" text-anchor="middle">Strong</text>
+
+  <rect x="280" y="408" width="920" height="44" rx="8" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="296" y="435" font-size="14" fill="#1A1A1A">JavaScript</text>
+  <rect x="460" y="418" width="400" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="460" y="418" width="240" height="8" rx="4" fill="#808080"/>
+  <text x="876" y="435" font-size="12" fill="#606060" text-anchor="end">Intermediate</text>
+  <rect x="900" y="418" width="80" height="24" rx="6" fill="#E0E0E0"/>
+  <text x="940" y="435" font-size="12" fill="#404040" text-anchor="middle">Good</text>
+
+  <rect x="280" y="464" width="920" height="44" rx="8" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="296" y="491" font-size="14" fill="#1A1A1A">React</text>
+  <rect x="460" y="474" width="400" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="460" y="474" width="120" height="8" rx="4" fill="#808080"/>
+  <text x="876" y="491" font-size="12" fill="#606060" text-anchor="end">Beginner</text>
+  <rect x="900" y="474" width="80" height="24" rx="6" fill="#D0D0D0"/>
+  <text x="940" y="491" font-size="12" fill="#404040" text-anchor="middle">Gap ⚠</text>
+
+  <text x="280" y="524" font-size="11" fill="#888">[4] "View all" → CAR-04 Skills  [5] Skill row → skill detail</text>
+
+  <!-- ─── Learning Roadmap Preview ─── -->
+  <text x="280" y="556" font-size="18" font-weight="600" fill="#1A1A1A">Learning Roadmap</text>
+  <text x="680" y="556" font-size="13" fill="#606060">View full roadmap [6]</text>
+
+  <rect x="280" y="568" width="920" height="200" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+
+  <!-- Roadmap steps (horizontal) -->
+  <!-- Step 1: Completed -->
+  <rect x="300" y="600" width="160" height="80" rx="8" fill="#E8E8E8"/>
+  <rect x="300" y="600" width="160" height="4" rx="2" fill="#808080"/>
+  <text x="380" y="628" font-size="13" font-weight="600" fill="#1A1A1A" text-anchor="middle">HTML/CSS</text>
+  <text x="380" y="646" font-size="12" fill="#606060" text-anchor="middle">Fundamentals</text>
+  <rect x="340" y="656" width="80" height="20" rx="6" fill="#C0C0C0"/>
+  <text x="380" y="670" font-size="11" fill="#404040" text-anchor="middle">✓ Completed</text>
+  <!-- Connector -->
+  <line x1="460" y1="640" x2="500" y2="640" stroke="#C0C0C0" stroke-width="2"/>
+  <text x="480" y="636" font-size="12" fill="#C0C0C0">→</text>
+
+  <!-- Step 2: In Progress -->
+  <rect x="500" y="600" width="160" height="80" rx="8" fill="#E8E8E8" stroke="#A0A0A0" stroke-width="2"/>
+  <rect x="500" y="600" width="160" height="4" rx="2" fill="#606060"/>
+  <text x="580" y="628" font-size="13" font-weight="600" fill="#1A1A1A" text-anchor="middle">JavaScript</text>
+  <text x="580" y="646" font-size="12" fill="#606060" text-anchor="middle">Core + ES6+</text>
+  <rect x="540" y="656" width="80" height="20" rx="6" fill="#B0B0B0"/>
+  <text x="580" y="670" font-size="11" fill="#1A1A1A" text-anchor="middle">In Progress</text>
+  <!-- Connector -->
+  <line x1="660" y1="640" x2="700" y2="640" stroke="#C0C0C0" stroke-width="2"/>
+  <text x="680" y="636" font-size="12" fill="#C0C0C0">→</text>
+
+  <!-- Step 3: Not started -->
+  <rect x="700" y="600" width="160" height="80" rx="8" fill="#F0F0F0"/>
+  <text x="780" y="628" font-size="13" font-weight="600" fill="#808080" text-anchor="middle">React</text>
+  <text x="780" y="646" font-size="12" fill="#A0A0A0" text-anchor="middle">Fundamentals</text>
+  <rect x="740" y="656" width="80" height="20" rx="6" fill="#E0E0E0"/>
+  <text x="780" y="670" font-size="11" fill="#A0A0A0" text-anchor="middle">Not started</text>
+  <!-- Connector -->
+  <line x1="860" y1="640" x2="900" y2="640" stroke="#C0C0C0" stroke-width="2"/>
+  <text x="880" y="636" font-size="12" fill="#C0C0C0">→</text>
+
+  <!-- Step 4: Not started -->
+  <rect x="900" y="600" width="160" height="80" rx="8" fill="#F0F0F0"/>
+  <text x="980" y="628" font-size="13" font-weight="600" fill="#808080" text-anchor="middle">Node.js</text>
+  <text x="980" y="646" font-size="12" fill="#A0A0A0" text-anchor="middle">Backend basics</text>
+  <rect x="940" y="656" width="80" height="20" rx="6" fill="#E0E0E0"/>
+  <text x="980" y="670" font-size="11" fill="#A0A0A0" text-anchor="middle">Not started</text>
+
+  <text x="280" y="756" font-size="11" fill="#888">[6] "View full roadmap" → CAR-06  [7] Step card → step detail</text>
+
+  <!-- ─── Interview Practice CTA ─── -->
+  <rect x="280" y="780" width="440" height="80" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="296" y="808" font-size="16" font-weight="600" fill="#1A1A1A">Interview Practice</text>
+  <text x="296" y="828" font-size="13" fill="#606060">Practice common interview questions for your target role.</text>
+  <rect x="296" y="840" width="140" height="12" rx="6" fill="#E0E0E0"/>
+  <text x="296" y="850" font-size="11" fill="#888">[8] → CAR-08 Interview Practice</text>
+
+  <!-- Resume CTA -->
+  <rect x="736" y="780" width="464" height="80" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="752" y="808" font-size="16" font-weight="600" fill="#1A1A1A">Resume Assistance</text>
+  <text x="752" y="828" font-size="13" fill="#606060">Get AI help to build and improve your resume.</text>
+  <rect x="752" y="840" width="140" height="12" rx="6" fill="#E0E0E0"/>
+  <text x="752" y="850" font-size="11" fill="#888">[9] → CAR-07 Resume Assistance</text>
+</svg>

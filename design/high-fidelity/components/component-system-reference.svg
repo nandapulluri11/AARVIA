@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" fill="none">
+  <rect width="1440" height="900" fill="#0B1B3B"/>
+
+  <text x="48" y="52" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">AARVIA High-Fidelity Component System Reference</text>
+  <text x="48" y="76" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">Visual standards for Buttons, Inputs, Status Badges, Cards, Toggles, and AI Propose → Approve → Execute States</text>
+
+  <!-- 1. BUTTONS -->
+  <g transform="translate(48, 108)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="0.8" fill="#06D6FF">1. BUTTONS &amp; INTERACTIVE STATES</text>
+    <rect x="0" y="14" width="656" height="196" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+    <rect x="24" y="38" width="140" height="40" rx="10" fill="#2563FF"/><text x="94" y="63" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Primary</text>
+    <rect x="180" y="38" width="140" height="40" rx="10" fill="#4D7BFF"/><text x="250" y="63" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Primary Hover</text>
+    <rect x="336" y="38" width="140" height="40" rx="10" fill="#2563FF" stroke="#06D6FF" stroke-width="2"/><text x="406" y="63" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Focus Ring</text>
+    <rect x="492" y="38" width="140" height="40" rx="10" fill="#1E3A5F"/><text x="562" y="63" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#4B6080" text-anchor="middle">Disabled</text>
+
+    <rect x="24" y="96" width="140" height="40" rx="10" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/><text x="94" y="121" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Secondary</text>
+    <rect x="180" y="96" width="140" height="40" rx="10" fill="transparent" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/><text x="250" y="121" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">Ghost</text>
+    <rect x="336" y="96" width="140" height="40" rx="10" fill="#EF4444"/><text x="406" y="121" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Destructive</text>
+    <rect x="492" y="96" width="140" height="40" rx="10" fill="#2563FF"/><text x="562" y="121" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">◌ Loading…</text>
+
+    <text x="24" y="176" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Minimum touch target: 40–48px · Focus ring: 2px #2563FF / #06D6FF · Reduced-motion: 0ms</text>
+  </g>
+
+  <!-- 2. SEMANTIC STATUS BADGES -->
+  <g transform="translate(736, 108)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="0.8" fill="#06D6FF">2. SEMANTIC STATUS INDICATORS (ICON + COLOUR)</text>
+    <rect x="0" y="14" width="656" height="196" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+    <rect x="24" y="42" width="140" height="30" rx="8" fill="#052E16" fill-opacity="0.70"/><text x="94" y="62" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4ADE80" text-anchor="middle">✓ Success (9.8:1)</text>
+    <rect x="180" y="42" width="140" height="30" rx="8" fill="#451A03" fill-opacity="0.70"/><text x="250" y="62" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FCD34D" text-anchor="middle">⚠ Warning (11.8:1)</text>
+    <rect x="336" y="42" width="140" height="30" rx="8" fill="#450A0A" fill-opacity="0.70"/><text x="406" y="62" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F87171" text-anchor="middle">✕ Error (6.2:1)</text>
+    <rect x="492" y="42" width="140" height="30" rx="8" fill="#0C1A5E" fill-opacity="0.70"/><text x="562" y="62" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#60A5FA" text-anchor="middle">ℹ Info (6.7:1)</text>
+
+    <text x="24" y="114" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Toggle Controls:</text>
+    <rect x="160" y="96" width="48" height="26" rx="13" fill="#2563FF"/><circle cx="195" cy="109" r="10" fill="#FFFFFF"/>
+    <text x="220" y="114" font-family="Inter, sans-serif" font-size="12" fill="#4ADE80">ON</text>
+    <rect x="270" y="96" width="48" height="26" rx="13" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/><circle cx="283" cy="109" r="10" fill="#B8C9E3"/>
+    <text x="330" y="114" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">OFF</text>
+
+    <text x="24" y="176" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Every semantic state pairs an explicit symbol (✓ ⚠ ✕ ℹ) with WCAG AA/AAA text contrast.</text>
+  </g>
+
+  <!-- 3. INPUTS & FORM STATES -->
+  <g transform="translate(48, 344)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="0.8" fill="#06D6FF">3. FORM INPUTS (DEFAULT · FOCUS · ERROR)</text>
+    <rect x="0" y="14" width="656" height="218" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+    <text x="24" y="48" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Default Input</text>
+    <rect x="24" y="56" width="290" height="42" rx="10" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="38" y="82" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Search or enter text…</text>
+
+    <text x="340" y="48" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF">Focused Input</text>
+    <rect x="340" y="56" width="290" height="42" rx="10" fill="#0B1B3B" stroke="#2563FF" stroke-width="2"/>
+    <text x="354" y="82" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">DBMS Normalization|</text>
+
+    <text x="24" y="128" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F87171">Error Input</text>
+    <rect x="24" y="136" width="606" height="42" rx="10" fill="#0B1B3B" stroke="#F87171" stroke-width="1.5"/>
+    <text x="38" y="162" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">invalid-email</text>
+    <text x="24" y="198" font-family="Inter, sans-serif" font-size="12" fill="#F87171">✕ Please enter a valid university email address.</text>
+  </g>
+
+  <!-- 4. AI PROPOSE -> APPROVE -> EXECUTE LIFECYCLE -->
+  <g transform="translate(736, 344)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="0.8" fill="#06D6FF">4. AI ACTION LIFECYCLE (PROPOSE → APPROVE → EXECUTE)</text>
+    <rect x="0" y="14" width="656" height="218" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+    <rect x="24" y="38" width="190" height="82" rx="10" fill="#172D50" stroke="#06D6FF" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="38" y="62" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#60A5FA">1. Proposed</text>
+    <text x="38" y="82" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF">+5 study sessions</text>
+    <text x="38" y="100" font-family="Inter, sans-serif" font-size="11" fill="#FCD34D">⚠ Not yet saved</text>
+
+    <text x="226" y="82" font-family="Inter, sans-serif" font-size="14" fill="#06D6FF" text-anchor="middle">→</text>
+
+    <rect x="238" y="38" width="190" height="82" rx="10" fill="#172D50" stroke="#2563FF" stroke-width="1.5"/>
+    <text x="252" y="62" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">2. User Approval</text>
+    <text x="252" y="82" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Approve / Edit / Cancel</text>
+    <text x="252" y="100" font-family="Inter, sans-serif" font-size="11" fill="#06D6FF">Explicit consent</text>
+
+    <text x="440" y="82" font-family="Inter, sans-serif" font-size="14" fill="#4ADE80" text-anchor="middle">→</text>
+
+    <rect x="452" y="38" width="180" height="82" rx="10" fill="#052E16" fill-opacity="0.70" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="466" y="62" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4ADE80">3. Executed</text>
+    <text x="466" y="82" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF">✓ Added to Planner</text>
+    <text x="466" y="100" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3">Undo / View link</text>
+
+    <text x="24" y="162" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Rule: AARVIA never displays an action as completed before explicit approval and execution.</text>
+    <text x="24" y="182" font-family="Inter, sans-serif" font-size="12" fill="#F87171">Failed state: ✕ "Could not save study plan. Retry or edit times."</text>
+  </g>
+
+  <!-- 5. SURFACE & TYPOGRAPHY TOKENS -->
+  <g transform="translate(48, 600)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="0.8" fill="#06D6FF">5. APPROVED SURFACE HIERARCHY &amp; TYPOGRAPHY</text>
+    <rect x="0" y="14" width="1344" height="240" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+    <rect x="24" y="42" width="180" height="100" rx="12" fill="#07152E" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <text x="40" y="76" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Sidebar</text>
+    <text x="40" y="98" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">#07152E</text>
+
+    <rect x="220" y="42" width="180" height="100" rx="12" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <text x="236" y="76" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Base Canvas</text>
+    <text x="236" y="98" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">#0B1B3B</text>
+
+    <rect x="416" y="42" width="180" height="100" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="432" y="76" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Card Surface</text>
+    <text x="432" y="98" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">#122746</text>
+
+    <rect x="612" y="42" width="180" height="100" rx="12" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="628" y="76" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Elevated</text>
+    <text x="628" y="98" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">#172D50</text>
+
+    <text x="836" y="64" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">Plus Jakarta Sans — Headings</text>
+    <text x="836" y="96" font-family="Inter, sans-serif" font-size="15" fill="#B8C9E3">Inter — Body copy, labels &amp; metadata (14–15px)</text>
+    <text x="836" y="126" font-family="Inter, sans-serif" font-size="13" fill="#06D6FF">Noto Sans Telugu (తెలుగు) &amp; Devanagari (हिन्दी) fallback</text>
+    <text x="24" y="196" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">All 14 desktop, 5 tablet, and 10 mobile high-fidelity screens adhere strictly to these approved tokens.</text>
+  </g>
+</svg>

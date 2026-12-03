@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- AARVIA — Classic Ribbon Compact (Variation B) — for light backgrounds -->
+  <path
+    d="M 28 108
+       L 58 34
+       Q 64 22, 70 34
+       L 100 108"
+    stroke="#0B1B3B"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <path
+    d="M 44 80
+       L 84 80"
+    stroke="#0B1B3B"
+    stroke-width="12"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M 52 38
+       Q 64 20, 76 38"
+    stroke="#2563FF"
+    stroke-width="12"
+    stroke-linecap="round"
+    fill="none"
+  />
+</svg>

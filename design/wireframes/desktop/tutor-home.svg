@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" font-family="Inter, Arial, sans-serif">
+  <rect width="1280" height="900" fill="#F0F0F0"/>
+  <text x="16" y="16" font-size="11" fill="#888">TUT-01 · AI Tutor Home · Desktop 1280×900</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="260" height="900" fill="#D8D8D8"/>
+  <rect x="16" y="16" width="36" height="36" rx="8" fill="#B0B0B0"/>
+  <text x="62" y="40" font-size="16" font-weight="800" fill="#1A1A1A">AARVIA</text>
+  <text x="20" y="90" font-size="13" fill="#606060">Home</text>
+  <text x="20" y="118" font-size="13" fill="#606060">AI Companion</text>
+  <text x="20" y="146" font-size="13" fill="#606060">My Studies</text>
+  <rect x="8" y="156" width="244" height="40" rx="8" fill="#B0B0B0"/>
+  <rect x="8" y="156" width="3" height="40" rx="2" fill="#404040"/>
+  <text x="20" y="181" font-size="14" font-weight="600" fill="#1A1A1A">AI Tutor</text>
+  <text x="20" y="214" font-size="13" fill="#606060">Career</text>
+  <text x="20" y="242" font-size="13" fill="#606060">Projects</text>
+  <text x="20" y="270" font-size="13" fill="#606060">My Life</text>
+  <text x="20" y="298" font-size="13" fill="#606060">Memory</text>
+  <text x="20" y="326" font-size="13" fill="#606060">Settings</text>
+  <rect x="8" y="840" width="244" height="48" rx="8" fill="#C8C8C8"/>
+  <rect x="16" y="852" width="32" height="32" rx="16" fill="#A0A0A0"/>
+  <text x="56" y="864" font-size="13" font-weight="600" fill="#1A1A1A">Nanda Kishore</text>
+  <text x="56" y="880" font-size="11" fill="#606060">3rd Year · CSE</text>
+
+  <!-- Top bar -->
+  <rect x="260" y="0" width="1020" height="60" fill="#E8E8E8"/>
+  <text x="280" y="36" font-size="18" font-weight="700" fill="#1A1A1A">AI Tutor</text>
+
+  <!-- Hero section -->
+  <rect x="260" y="60" width="1020" height="160" fill="#E0E0E0"/>
+  <text x="770" y="120" font-size="26" font-weight="700" fill="#1A1A1A" text-anchor="middle">What would you like to learn today?</text>
+  <text x="770" y="148" font-size="15" fill="#606060" text-anchor="middle">Ask a doubt, upload a document, or practice with questions.</text>
+  <!-- Search bar in hero -->
+  <rect x="380" y="164" width="780" height="44" rx="22" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="396" y="178" width="16" height="16" rx="4" fill="#C0C0C0"/>
+  <text x="420" y="191" font-size="14" fill="#C0C0C0">Ask a question about any topic…</text>
+  <rect x="1120" y="168" width="32" height="36" rx="18" fill="#D0D0D0"/>
+  <text x="1136" y="191" font-size="12" fill="#888" text-anchor="middle">→</text>
+  <text x="380" y="218" font-size="11" fill="#888">[1] Search → TUT-02 Doubt Solving with pre-filled question</text>
+
+  <!-- ─── Three main action cards ─── -->
+  <!-- Card 1: Ask a Doubt -->
+  <rect x="280" y="244" width="300" height="200" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="280" y="244" width="300" height="80" rx="16" fill="#E8E8E8"/>
+  <rect x="280" y="284" width="300" height="40" fill="#E8E8E8"/>
+  <rect x="360" y="260" width="60" height="60" rx="30" fill="#C0C0C0"/>
+  <text x="390" y="296" font-size="24" fill="#888" text-anchor="middle">?</text>
+  <text x="430" y="360" font-size="18" font-weight="600" fill="#1A1A1A" text-anchor="middle">Ask a Doubt</text>
+  <text x="430" y="382" font-size="13" fill="#606060" text-anchor="middle">Get instant explanations</text>
+  <text x="430" y="400" font-size="13" fill="#606060" text-anchor="middle">for any concept.</text>
+  <rect x="300" y="416" width="260" height="16" rx="8" fill="#E0E0E0"/>
+  <text x="430" y="428" font-size="12" fill="#888" text-anchor="middle">[ Start button ]</text>
+  <text x="280" y="456" font-size="11" fill="#888">[2] → TUT-02 Doubt Solving</text>
+
+  <!-- Card 2: Upload Document -->
+  <rect x="600" y="244" width="300" height="200" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="600" y="244" width="300" height="80" rx="16" fill="#E8E8E8"/>
+  <rect x="600" y="284" width="300" height="40" fill="#E8E8E8"/>
+  <rect x="680" y="260" width="60" height="60" rx="30" fill="#C0C0C0"/>
+  <text x="710" y="296" font-size="24" fill="#888" text-anchor="middle">↑</text>
+  <text x="750" y="360" font-size="18" font-weight="600" fill="#1A1A1A" text-anchor="middle">Upload Document</text>
+  <text x="750" y="382" font-size="13" fill="#606060" text-anchor="middle">Get summaries and</text>
+  <text x="750" y="400" font-size="13" fill="#606060" text-anchor="middle">practice questions.</text>
+  <rect x="620" y="416" width="260" height="16" rx="8" fill="#E0E0E0"/>
+  <text x="750" y="428" font-size="12" fill="#888" text-anchor="middle">[ Upload button ]</text>
+  <text x="600" y="456" font-size="11" fill="#888">[3] → TUT-03 Document Upload</text>
+
+  <!-- Card 3: Practice -->
+  <rect x="920" y="244" width="300" height="200" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="920" y="244" width="300" height="80" rx="16" fill="#E8E8E8"/>
+  <rect x="920" y="284" width="300" height="40" fill="#E8E8E8"/>
+  <rect x="1000" y="260" width="60" height="60" rx="30" fill="#C0C0C0"/>
+  <text x="1030" y="296" font-size="24" fill="#888" text-anchor="middle">✓</text>
+  <text x="1070" y="360" font-size="18" font-weight="600" fill="#1A1A1A" text-anchor="middle">Practice</text>
+  <text x="1070" y="382" font-size="13" fill="#606060" text-anchor="middle">Quizzes, flashcards,</text>
+  <text x="1070" y="400" font-size="13" fill="#606060" text-anchor="middle">and mock tests.</text>
+  <rect x="940" y="416" width="260" height="16" rx="8" fill="#E0E0E0"/>
+  <text x="1070" y="428" font-size="12" fill="#888" text-anchor="middle">[ Start button ]</text>
+  <text x="920" y="456" font-size="11" fill="#888">[4] → TUT-05 Practice Questions</text>
+
+  <!-- ─── Recent Activity ─── -->
+  <text x="280" y="496" font-size="18" font-weight="600" fill="#1A1A1A">Recent Activity</text>
+
+  <rect x="280" y="508" width="920" height="56" rx="8" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="296" y="524" width="24" height="24" rx="6" fill="#C0C0C0"/>
+  <text x="332" y="538" font-size="14" font-weight="600" fill="#1A1A1A">Explained: Deadlock in OS</text>
+  <text x="332" y="556" font-size="12" fill="#606060">Doubt solved · Yesterday · 3 min read</text>
+  <text x="1160" y="540" font-size="13" fill="#606060" text-anchor="end">View →</text>
+
+  <rect x="280" y="576" width="920" height="56" rx="8" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="296" y="592" width="24" height="24" rx="6" fill="#C0C0C0"/>
+  <text x="332" y="606" font-size="14" font-weight="600" fill="#1A1A1A">Summary: DBMS Chapter 5 — Normalisation</text>
+  <text x="332" y="624" font-size="12" fill="#606060">Document summary · 2 Dec · PDF uploaded</text>
+  <text x="1160" y="608" font-size="13" fill="#606060" text-anchor="end">View →</text>
+
+  <rect x="280" y="644" width="920" height="56" rx="8" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="296" y="660" width="24" height="24" rx="6" fill="#C0C0C0"/>
+  <text x="332" y="674" font-size="14" font-weight="600" fill="#1A1A1A">Quiz: OS — Process Management (8/10)</text>
+  <text x="332" y="692" font-size="12" fill="#606060">Quiz completed · 1 Dec · 80% score</text>
+  <text x="1160" y="676" font-size="13" fill="#606060" text-anchor="end">Retry →</text>
+
+  <text x="280" y="716" font-size="11" fill="#888">[5] Recent activity items → open respective TUT screens</text>
+
+  <!-- ─── Suggested Topics ─── -->
+  <text x="280" y="748" font-size="18" font-weight="600" fill="#1A1A1A">Suggested for You</text>
+  <text x="280" y="768" font-size="13" fill="#606060">Based on your upcoming DBMS exam</text>
+
+  <rect x="280" y="780" width="180" height="36" rx="18" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="370" y="803" font-size="13" fill="#404040" text-anchor="middle">SQL Joins</text>
+  <rect x="472" y="780" width="200" height="36" rx="18" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="572" y="803" font-size="13" fill="#404040" text-anchor="middle">Normalisation</text>
+  <rect x="684" y="780" width="220" height="36" rx="18" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="794" y="803" font-size="13" fill="#404040" text-anchor="middle">Transaction Management</text>
+  <rect x="916" y="780" width="180" height="36" rx="18" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="1006" y="803" font-size="13" fill="#404040" text-anchor="middle">ER Diagrams</text>
+
+  <text x="280" y="836" font-size="11" fill="#888">[6] Suggested topic chip → TUT-02 with topic pre-filled</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <!--
+    AARVIA App Icon — 1024×1024 master
+    Background: Deep Navy #0B1B3B (flat, no gradient)
+    Symbol: Classic Ribbon Compact (Variation B)
+    Safe zone: 10% inset on all sides = 102.4px per side
+    Symbol drawn within 820×820 centered region (x:102, y:102)
+    Export PNG at: 1024×1024, 512×512, 192×192, 48×48
+    iOS: clip to superellipse (iOS will apply system clipping)
+    Android: use as foreground layer on transparent background
+  -->
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#0B1B3B"/>
+
+  <!-- Classic Ribbon Compact A — scaled to 820px artboard center -->
+  <!-- Scale factor ~6.4× from 128px reference  -->
+  <!-- Left leg -->
+  <path
+    d="M 224 870
+       L 466 272
+       Q 512 180, 558 272
+       L 800 870"
+    stroke="#2563FF"
+    stroke-width="72"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <!-- Crossbar -->
+  <path
+    d="M 352 640
+       L 672 640"
+    stroke="#2563FF"
+    stroke-width="72"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <!-- Cyan apex accent loop -->
+  <path
+    d="M 416 304
+       Q 512 160, 608 304"
+    stroke="#06D6FF"
+    stroke-width="72"
+    stroke-linecap="round"
+    fill="none"
+  />
+</svg>

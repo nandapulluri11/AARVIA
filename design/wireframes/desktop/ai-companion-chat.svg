@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" font-family="Inter, Arial, sans-serif">
+  <rect width="1280" height="900" fill="#F0F0F0"/>
+  <text x="16" y="16" font-size="11" fill="#888">AI-02 · AI Companion Chat Interface · Desktop 1280×900</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SIDEBAR (260px) — collapsed for chat focus -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="0" y="0" width="260" height="900" fill="#D8D8D8"/>
+  <rect x="16" y="16" width="36" height="36" rx="8" fill="#B0B0B0"/>
+  <text x="34" y="38" font-size="9" fill="#888" text-anchor="middle">A</text>
+  <text x="62" y="40" font-size="16" font-weight="800" fill="#1A1A1A">AARVIA</text>
+
+  <!-- Conversation history panel -->
+  <text x="16" y="76" font-size="13" font-weight="600" fill="#404040">Conversations</text>
+  <rect x="16" y="84" width="228" height="32" rx="8" fill="#C0C0C0"/>
+  <text x="130" y="105" font-size="13" font-weight="600" fill="#1A1A1A" text-anchor="middle">+ New Chat</text>
+  <text x="228" y="105" font-size="10" fill="#888">[1]</text>
+
+  <!-- Conversation items -->
+  <rect x="8" y="128" width="244" height="52" rx="8" fill="#B8B8B8"/>
+  <rect x="8" y="128" width="3" height="52" rx="2" fill="#404040"/>
+  <text x="20" y="148" font-size="13" font-weight="600" fill="#1A1A1A">Study plan for DBMS exam</text>
+  <text x="20" y="166" font-size="11" fill="#606060">Today · 10:32 AM</text>
+
+  <rect x="8" y="188" width="244" height="52" rx="8" fill="none"/>
+  <text x="20" y="208" font-size="13" fill="#404040">Career advice for Full Stack</text>
+  <text x="20" y="226" font-size="11" fill="#606060">Yesterday</text>
+
+  <rect x="8" y="248" width="244" height="52" rx="8" fill="none"/>
+  <text x="20" y="268" font-size="13" fill="#404040">Explain recursion in Python</text>
+  <text x="20" y="286" font-size="11" fill="#606060">2 Dec</text>
+
+  <rect x="8" y="308" width="244" height="52" rx="8" fill="none"/>
+  <text x="20" y="328" font-size="13" fill="#404040">Help with OS assignment</text>
+  <text x="20" y="346" font-size="11" fill="#606060">1 Dec</text>
+
+  <text x="16" y="380" font-size="11" fill="#888">[2] Conversation item → loads that conversation</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- TOP BAR -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="260" y="0" width="1020" height="60" fill="#E8E8E8"/>
+  <text x="280" y="36" font-size="18" font-weight="700" fill="#1A1A1A">AI Companion</text>
+  <!-- AI status indicator -->
+  <rect x="460" y="26" width="8" height="8" rx="4" fill="#808080"/>
+  <text x="474" y="36" font-size="13" fill="#606060">AARVIA is online</text>
+  <!-- Clear chat -->
+  <text x="1200" y="36" font-size="13" fill="#606060" text-anchor="end">Clear chat</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAT AREA (760px max width, centred) -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Chat scroll area -->
+  <rect x="260" y="60" width="1020" height="740" fill="#EBEBEB"/>
+
+  <!-- Date separator -->
+  <text x="770" y="100" font-size="12" fill="#A0A0A0" text-anchor="middle">Today</text>
+  <line x1="280" y1="96" x2="640" y2="96" stroke="#D0D0D0" stroke-width="1"/>
+  <line x1="900" y1="96" x2="1260" y2="96" stroke="#D0D0D0" stroke-width="1"/>
+
+  <!-- AI message 1 -->
+  <rect x="280" y="116" width="28" height="28" rx="14" fill="#B0B0B0"/>
+  <text x="294" y="134" font-size="9" fill="#888" text-anchor="middle">AI</text>
+  <rect x="316" y="112" width="480" height="80" rx="16" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1"/>
+  <!-- flat bottom-left corner -->
+  <rect x="316" y="172" width="16" height="20" fill="#FFFFFF"/>
+  <text x="332" y="132" font-size="14" fill="#1A1A1A">Hi Nanda! I'm AARVIA. How can I help you today?</text>
+  <text x="332" y="152" font-size="14" fill="#1A1A1A">I can help with studies, career, projects, or anything</text>
+  <text x="332" y="172" font-size="14" fill="#1A1A1A">else on your mind.</text>
+  <text x="316" y="204" font-size="11" fill="#A0A0A0">10:30 AM</text>
+
+  <!-- User message 1 -->
+  <rect x="700" y="220" width="540" height="52" rx="16" fill="#D8D8D8" stroke="#C0C0C0" stroke-width="1"/>
+  <!-- flat bottom-right corner -->
+  <rect x="1224" y="252" width="16" height="20" fill="#D8D8D8"/>
+  <text x="716" y="244" font-size="14" fill="#1A1A1A">Help me create a study plan for my DBMS exam</text>
+  <text x="716" y="262" font-size="14" fill="#1A1A1A">which is in 5 days.</text>
+  <text x="1240" y="284" font-size="11" fill="#A0A0A0" text-anchor="end">10:31 AM</text>
+  <text x="1240" y="296" font-size="10" fill="#A0A0A0" text-anchor="end">You</text>
+
+  <!-- AI thinking indicator -->
+  <rect x="280" y="316" width="28" height="28" rx="14" fill="#B0B0B0"/>
+  <text x="294" y="334" font-size="9" fill="#888" text-anchor="middle">AI</text>
+  <rect x="316" y="312" width="80" height="36" rx="18" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1"/>
+  <text x="356" y="334" font-size="18" fill="#A0A0A0" text-anchor="middle">• • •</text>
+  <text x="316" y="360" font-size="11" fill="#888">[5] AI thinking indicator — animated dots</text>
+
+  <!-- AI Response Card (structured) -->
+  <rect x="280" y="376" width="28" height="28" rx="14" fill="#B0B0B0"/>
+  <text x="294" y="394" font-size="9" fill="#888" text-anchor="middle">AI</text>
+  <rect x="316" y="372" width="600" height="260" rx="16" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1"/>
+  <rect x="316" y="372" width="4" height="260" rx="2" fill="#808080"/>
+  <text x="332" y="396" font-size="15" font-weight="600" fill="#1A1A1A">Here's a 5-day DBMS study plan:</text>
+  <text x="332" y="420" font-size="13" fill="#404040">Day 1 (Today): ER Diagrams + Relational Model</text>
+  <text x="332" y="440" font-size="13" fill="#404040">Day 2: SQL Queries + Joins</text>
+  <text x="332" y="460" font-size="13" fill="#404040">Day 3: Normalisation (1NF–3NF)</text>
+  <text x="332" y="480" font-size="13" fill="#404040">Day 4: Transactions + Concurrency</text>
+  <text x="332" y="500" font-size="13" fill="#404040">Day 5: Revision + Practice Questions</text>
+  <text x="332" y="528" font-size="13" fill="#606060">Want me to add these as tasks in your planner?</text>
+  <!-- Action buttons in response -->
+  <rect x="332" y="544" width="140" height="36" rx="8" fill="#404040"/>
+  <text x="402" y="567" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Add to Planner</text>
+  <rect x="484" y="544" width="100" height="36" rx="8" fill="none" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="534" y="567" font-size="13" fill="#404040" text-anchor="middle">Not now</text>
+  <text x="316" y="644" font-size="11" fill="#888">[7] "Add to Planner" → AI-04 Action Approval  [8] Confirmation required</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAT INPUT AREA (fixed bottom) -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="260" y="800" width="1020" height="100" fill="#E8E8E8"/>
+
+  <!-- Suggested prompts row -->
+  <rect x="280" y="808" width="160" height="28" rx="14" fill="#D8D8D8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="360" y="827" font-size="12" fill="#404040" text-anchor="middle">📚 Study tips</text>
+  <rect x="452" y="808" width="180" height="28" rx="14" fill="#D8D8D8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="542" y="827" font-size="12" fill="#404040" text-anchor="middle">🎯 Career advice</text>
+  <rect x="644" y="808" width="160" height="28" rx="14" fill="#D8D8D8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="724" y="827" font-size="12" fill="#404040" text-anchor="middle">📋 Add reminder</text>
+  <text x="280" y="848" font-size="11" fill="#888">[3] Suggested prompt chips — shown when chat is empty or after AI response</text>
+
+  <!-- Chat input -->
+  <rect x="280" y="852" width="880" height="40" rx="20" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="300" y="877" font-size="14" fill="#C0C0C0">Type a message…</text>
+  <!-- Voice button -->
+  <rect x="1172" y="852" width="40" height="40" rx="20" fill="#D0D0D0"/>
+  <text x="1192" y="877" font-size="14" fill="#888" text-anchor="middle">🎤</text>
+  <!-- Send button -->
+  <rect x="1220" y="852" width="40" height="40" rx="20" fill="#C0C0C0"/>
+  <text x="1240" y="877" font-size="14" fill="#888" text-anchor="middle">→</text>
+  <text x="280" y="898" font-size="11" fill="#888">[1] New Chat  [4] Voice → AI-03  [6] Send → submits message</text>
+</svg>

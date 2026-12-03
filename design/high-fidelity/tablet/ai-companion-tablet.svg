@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" width="1024" height="768" fill="none">
+  <rect width="1024" height="768" fill="#0B1B3B"/>
+
+  <!-- Collapsed Sidebar (64px) -->
+  <rect x="0" y="0" width="64" height="768" fill="#07152E"/>
+  <line x1="64" y1="0" x2="64" y2="768" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <g transform="translate(16, 14) scale(0.25)">
+    <path d="M 26 104 C 34 74, 48 44, 58 28 Q 64 16, 70 30 C 80 48, 94 76, 102 104" stroke="#2563FF" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M 40 76 C 54 72, 68 71, 86 75" stroke="#2563FF" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M 52 32 Q 64 12, 76 32" stroke="#06D6FF" stroke-width="11" stroke-linecap="round" fill="none"/>
+  </g>
+  <g transform="translate(22, 82)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" transform="scale(0.83)"/></g>
+  <!-- Active: AI Companion -->
+  <rect x="10" y="116" width="44" height="40" rx="10" fill="#122746"/>
+  <rect x="10" y="122" width="3" height="28" rx="1.5" fill="#06D6FF"/>
+  <g transform="translate(22, 126)" stroke="#06D6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" transform="scale(0.83)"/></g>
+  <g transform="translate(22, 168)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" transform="scale(0.83)"/></g>
+  <g transform="translate(22, 210)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" transform="scale(0.83)"/></g>
+
+  <!-- Conversation Drawer (216px) -->
+  <rect x="64" y="0" width="216" height="768" fill="#091834"/>
+  <line x1="280" y1="0" x2="280" y2="768" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="80" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Conversations</text>
+  <rect x="80" y="50" width="184" height="36" rx="10" fill="#2563FF"/>
+  <text x="172" y="73" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ New Chat</text>
+
+  <rect x="76" y="104" width="192" height="54" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+  <rect x="76" y="112" width="3" height="38" rx="1.5" fill="#06D6FF"/>
+  <text x="88" y="127" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">DBMS Study Plan</text>
+  <text x="88" y="145" font-family="Inter, sans-serif" font-size="11" fill="#06D6FF">10:32 AM · Pending</text>
+
+  <text x="88" y="186" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Full Stack Roadmap</text>
+  <text x="88" y="204" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3" fill-opacity="0.7">Yesterday</text>
+  <text x="88" y="236" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">OS Scheduling Doubt</text>
+  <text x="88" y="254" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3" fill-opacity="0.7">2 Dec</text>
+
+  <!-- Top Bar (x=280 to 1024) -->
+  <rect x="280" y="0" width="744" height="56" fill="#0B1B3B"/>
+  <line x1="280" y1="56" x2="1024" y2="56" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="304" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">AI Companion</text>
+  <rect x="434" y="14" width="166" height="28" rx="14" fill="#172D50" stroke="#06D6FF" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="448" cy="28" r="3.5" fill="#4ADE80"/>
+  <text x="460" y="32" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Memory On · Settings</text>
+  <rect x="900" y="12" width="68" height="32" rx="8" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="934" y="32" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Clear</text>
+  <circle cx="992" cy="28" r="16" fill="#2563FF"/><text x="992" y="33" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">NK</text>
+
+  <!-- Chat Area -->
+  <rect x="304" y="76" width="480" height="64" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="320" y="102" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">Hi Nanda! Your DBMS Unit Test 2 is in 5 days.</text>
+  <text x="320" y="122" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3">10:30 AM</text>
+
+  <rect x="524" y="156" width="476" height="54" rx="14" fill="#2563FF"/>
+  <text x="540" y="180" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF">Build a 5-day DBMS study plan and add to planner.</text>
+  <text x="540" y="198" font-family="Inter, sans-serif" font-size="11" fill="#E6F2FF">You · 10:31 AM</text>
+
+  <!-- Structured Plan + Approval -->
+  <rect x="304" y="230" width="696" height="364" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <rect x="304" y="244" width="4" height="336" rx="2" fill="#06D6FF"/>
+  <text x="326" y="262" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">5-Day DBMS Unit Test 2 Revision Plan</text>
+  <text x="326" y="290" font-family="Inter, sans-serif" font-size="13" fill="#06D6FF">Day 1:</text><text x="380" y="290" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">ER Diagrams &amp; Relational Model (7:00–7:45 PM)</text>
+  <text x="326" y="316" font-family="Inter, sans-serif" font-size="13" fill="#06D6FF">Day 2:</text><text x="380" y="316" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">SQL Queries &amp; Joins (7:00–7:45 PM)</text>
+  <text x="326" y="342" font-family="Inter, sans-serif" font-size="13" fill="#06D6FF">Day 3:</text><text x="380" y="342" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">Normalization — 1NF–BCNF (7:00–7:45 PM)</text>
+  <text x="326" y="368" font-family="Inter, sans-serif" font-size="13" fill="#06D6FF">Day 4:</text><text x="380" y="368" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">Transactions &amp; Concurrency (7:00–7:45 PM)</text>
+  <text x="326" y="394" font-family="Inter, sans-serif" font-size="13" fill="#06D6FF">Day 5:</text><text x="380" y="394" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">Timed Mock Quiz (7:00–7:45 PM)</text>
+
+  <rect x="326" y="416" width="652" height="156" rx="12" fill="#172D50" stroke="#06D6FF" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="342" y="440" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#60A5FA">ℹ Action Awaiting Approval</text>
+  <text x="960" y="440" font-family="Inter, sans-serif" font-size="12" fill="#FCD34D" text-anchor="end">⚠ Not yet added</text>
+  <text x="342" y="468" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">+ Add 5 study sessions (4–8 Dec) to Study Planner</text>
+  <text x="342" y="490" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">+ Add 1 reminder (8 Dec · 6:00 PM) to Reminders</text>
+  <rect x="342" y="514" width="204" height="38" rx="10" fill="#2563FF"/><text x="444" y="538" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Approve &amp; Add</text>
+  <rect x="558" y="514" width="116" height="38" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/><text x="616" y="538" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF" text-anchor="middle">Edit Times</text>
+  <rect x="686" y="514" width="90" height="38" rx="10" fill="transparent" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/><text x="731" y="538" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">Cancel</text>
+
+  <!-- Composer -->
+  <rect x="304" y="692" width="696" height="54" rx="14" fill="#122746" stroke="#2563FF" stroke-opacity="0.60" stroke-width="1.5"/>
+  <text x="324" y="724" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Ask AARVIA a follow-up…</text>
+  <rect x="812" y="701" width="84" height="36" rx="8" fill="#172D50" stroke="#06D6FF" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="854" y="724" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF" text-anchor="middle">Voice</text>
+  <rect x="904" y="701" width="84" height="36" rx="8" fill="#2563FF"/>
+  <text x="946" y="724" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Send →</text>
+</svg>

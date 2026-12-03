@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" fill="none">
+  <rect width="390" height="844" fill="#0B1B3B"/>
+  <rect x="0" y="0" width="390" height="44" fill="#07152E"/>
+  <text x="20" y="28" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">9:41</text>
+  <text x="370" y="28" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="end">5G · 100%</text>
+
+  <rect x="0" y="44" width="390" height="56" fill="#07152E"/>
+  <line x1="0" y1="100" x2="390" y2="100" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="16" y="78" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">AI Tutor</text>
+
+  <!-- Search Hero -->
+  <rect x="16" y="116" width="358" height="122" rx="16" fill="#122746" stroke="#2563FF" stroke-opacity="0.60" stroke-width="1.5"/>
+  <text x="32" y="146" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">What would you like to learn?</text>
+  <rect x="32" y="164" width="326" height="46" rx="12" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+  <text x="46" y="192" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Ask any concept doubt…</text>
+  <circle cx="334" cy="187" r="16" fill="#2563FF"/><text x="334" y="192" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">→</text>
+
+  <!-- Mode Cards -->
+  <rect x="16" y="254" width="358" height="78" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="32" y="284" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Ask a Doubt</text>
+  <text x="32" y="306" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Step-by-step explanations for any topic</text>
+  <rect x="278" y="274" width="80" height="34" rx="8" fill="#2563FF"/><text x="318" y="295" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Ask</text>
+
+  <rect x="16" y="344" width="358" height="78" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="32" y="374" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Upload Document (PDF)</text>
+  <text x="32" y="396" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Summarize notes &amp; extract key questions</text>
+  <rect x="278" y="364" width="80" height="34" rx="8" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/><text x="318" y="385" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Upload</text>
+
+  <rect x="16" y="434" width="358" height="78" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="32" y="464" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Practice &amp; Flashcards</text>
+  <text x="32" y="486" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Quizzes, flashcards &amp; mock tests</text>
+  <rect x="278" y="454" width="80" height="34" rx="8" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/><text x="318" y="475" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Practice</text>
+
+  <!-- Recent Activity -->
+  <text x="16" y="546" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Recent Activity</text>
+  <rect x="16" y="560" width="358" height="62" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="30" y="586" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Explained: Deadlock in OS</text>
+  <text x="30" y="606" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Yesterday · 3 min read</text>
+  <text x="358" y="595" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF" text-anchor="end">View →</text>
+
+  <rect x="16" y="632" width="358" height="62" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="30" y="658" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Quiz: OS Process Mgmt (8/10)</text>
+  <text x="30" y="678" font-family="Inter, sans-serif" font-size="12" fill="#4ADE80">✓ 80% score · 1 Dec</text>
+  <text x="358" y="667" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF" text-anchor="end">Retry →</text>
+
+  <!-- Topic Chips -->
+  <rect x="16" y="710" width="110" height="34" rx="17" fill="#122746" stroke="#06D6FF" stroke-opacity="0.35" stroke-width="1"/><text x="71" y="732" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" text-anchor="middle">SQL Joins</text>
+  <rect x="136" y="710" width="136" height="34" rx="17" fill="#122746" stroke="#06D6FF" stroke-opacity="0.35" stroke-width="1"/><text x="204" y="732" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" text-anchor="middle">Normalization</text>
+
+  <rect x="0" y="772" width="390" height="72" fill="#07152E"/>
+  <line x1="0" y1="772" x2="390" y2="772" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="39" y="814" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3" text-anchor="middle">Home</text>
+  <text x="117" y="814" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3" text-anchor="middle">Chat</text>
+  <circle cx="195" cy="792" r="4" fill="#06D6FF"/><text x="195" y="814" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#06D6FF" text-anchor="middle">Planner</text>
+  <text x="273" y="814" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3" text-anchor="middle">Growth</text>
+  <text x="351" y="814" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3" text-anchor="middle">Profile</text>
+  <rect x="135" y="832" width="120" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.30"/>
+</svg>

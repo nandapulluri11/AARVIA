@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 120" fill="none">
+  <!--
+    AARVIA — Primary Logo (horizontal, transparent background)
+    Ribbon-A gradient symbol + custom geometric wordmark.
+    Wordmark is hand-drawn vector strokes (not <text>), so it renders
+    identically in every browser, editor and device — no fonts required.
+  -->
+  <defs>
+    <linearGradient id="bodyGrad" x1="0" y1="110" x2="0" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563FF"/>
+      <stop offset="1" stop-color="#06D6FF"/>
+    </linearGradient>
+    <linearGradient id="apexGrad" x1="64" y1="32" x2="64" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563FF"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ══ Symbol: Ribbon-A ══ -->
+  <path d="M 22 106 C 33 70, 46 42, 57 26" stroke="url(#bodyGrad)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 71 26 C 81 42, 93 74, 100 106" stroke="url(#bodyGrad)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 57 26 Q 64 10, 71 26" stroke="url(#apexGrad)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 36 72 C 50 68, 64 67, 84 71" stroke="#06D6FF" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- ══ Wordmark: AARVIA (custom geometric strokes) ══ -->
+  <g transform="translate(148, 30)" stroke="#0B1B3B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A -->
+    <path d="M 0 60 L 21 0 L 42 60"/>
+    <path d="M 8 42 L 34 42"/>
+    <!-- A (second) — shares the pair with the first -->
+    <!-- R -->
+    <path d="M 60 60 L 60 0"/>
+    <path d="M 60 0 C 84 2, 84 26, 60 26"/>
+    <path d="M 64 26 C 78 26, 84 38, 83 60"/>
+    <!-- V -->
+    <path d="M 102 0 L 123 60 L 144 0"/>
+    <!-- I -->
+    <path d="M 166 0 L 166 60"/>
+    <!-- A (final) -->
+    <path d="M 180 60 L 201 0 L 222 60"/>
+    <path d="M 188 42 L 214 42"/>
+  </g>
+</svg>

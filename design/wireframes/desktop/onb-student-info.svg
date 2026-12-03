@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" font-family="Inter, Arial, sans-serif">
+  <rect width="1280" height="900" fill="#F0F0F0"/>
+  <text x="16" y="16" font-size="11" fill="#888">ONB-01 to ONB-08 · Onboarding Flow · Desktop Reference</text>
+
+  <!-- ─── Step indicator (top) ─── -->
+  <text x="640" y="48" font-size="14" font-weight="600" fill="#1A1A1A" text-anchor="middle">Onboarding Flow — 8 Steps</text>
+
+  <!-- Step dots -->
+  <rect x="340" y="60" width="16" height="16" rx="8" fill="#404040"/>
+  <text x="348" y="72" font-size="9" fill="#FFFFFF" text-anchor="middle">1</text>
+  <line x1="356" y1="68" x2="396" y2="68" stroke="#C0C0C0" stroke-width="2"/>
+  <rect x="396" y="60" width="16" height="16" rx="8" fill="#404040"/>
+  <text x="404" y="72" font-size="9" fill="#FFFFFF" text-anchor="middle">2</text>
+  <line x1="412" y1="68" x2="452" y2="68" stroke="#C0C0C0" stroke-width="2"/>
+  <rect x="452" y="60" width="16" height="16" rx="8" fill="#C0C0C0"/>
+  <text x="460" y="72" font-size="9" fill="#FFFFFF" text-anchor="middle">3</text>
+  <line x1="468" y1="68" x2="508" y2="68" stroke="#C0C0C0" stroke-width="2"/>
+  <rect x="508" y="60" width="16" height="16" rx="8" fill="#C0C0C0"/>
+  <text x="516" y="72" font-size="9" fill="#FFFFFF" text-anchor="middle">4</text>
+  <line x1="524" y1="68" x2="564" y2="68" stroke="#C0C0C0" stroke-width="2"/>
+  <rect x="564" y="60" width="16" height="16" rx="8" fill="#C0C0C0"/>
+  <text x="572" y="72" font-size="9" fill="#FFFFFF" text-anchor="middle">5</text>
+  <line x1="580" y1="68" x2="620" y2="68" stroke="#C0C0C0" stroke-width="2"/>
+  <rect x="620" y="60" width="16" height="16" rx="8" fill="#C0C0C0"/>
+  <text x="628" y="72" font-size="9" fill="#FFFFFF" text-anchor="middle">6</text>
+  <line x1="636" y1="68" x2="676" y2="68" stroke="#C0C0C0" stroke-width="2"/>
+  <rect x="676" y="60" width="16" height="16" rx="8" fill="#C0C0C0"/>
+  <text x="684" y="72" font-size="9" fill="#FFFFFF" text-anchor="middle">7</text>
+  <line x1="692" y1="68" x2="732" y2="68" stroke="#C0C0C0" stroke-width="2"/>
+  <rect x="732" y="60" width="16" height="16" rx="8" fill="#C0C0C0"/>
+  <text x="740" y="72" font-size="9" fill="#FFFFFF" text-anchor="middle">8</text>
+
+  <!-- ─── ONB-01: Welcome ─── -->
+  <rect x="16" y="96" width="280" height="360" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="156" y="120" font-size="12" font-weight="600" fill="#808080" text-anchor="middle">ONB-01 · Welcome</text>
+  <rect x="76" y="132" width="160" height="100" rx="12" fill="#E8E8E8"/>
+  <text x="156" y="190" font-size="12" fill="#A0A0A0" text-anchor="middle">[ Illustration ]</text>
+  <text x="156" y="256" font-size="16" font-weight="700" fill="#1A1A1A" text-anchor="middle">Welcome to AARVIA</text>
+  <text x="156" y="276" font-size="12" fill="#606060" text-anchor="middle">Let's set up your profile</text>
+  <text x="156" y="294" font-size="12" fill="#606060" text-anchor="middle">so AARVIA can help you</text>
+  <text x="156" y="312" font-size="12" fill="#606060" text-anchor="middle">better.</text>
+  <rect x="36" y="332" width="224" height="40" rx="10" fill="#404040"/>
+  <text x="148" y="357" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Let's get started →</text>
+  <text x="36" y="388" font-size="10" fill="#888">[1] → ONB-02</text>
+  <text x="36" y="404" font-size="10" fill="#888">Skip: not available — onboarding required</text>
+  <text x="36" y="420" font-size="10" fill="#888">Takes ~3 minutes</text>
+  <text x="36" y="436" font-size="10" fill="#888">Progress: step 1 of 8</text>
+
+  <!-- ─── ONB-02: Student Info ─── -->
+  <rect x="312" y="96" width="280" height="360" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="452" y="120" font-size="12" font-weight="600" fill="#808080" text-anchor="middle">ONB-02 · Student Info</text>
+  <text x="328" y="148" font-size="14" font-weight="700" fill="#1A1A1A">Tell us about yourself</text>
+  <text x="328" y="172" font-size="11" font-weight="500" fill="#404040">Full name *</text>
+  <rect x="328" y="180" width="248" height="36" rx="8" fill="#F8F8F8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="340" y="203" font-size="13" fill="#C0C0C0">Your full name</text>
+  <text x="328" y="232" font-size="11" font-weight="500" fill="#404040">Date of birth</text>
+  <rect x="328" y="240" width="248" height="36" rx="8" fill="#F8F8F8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="340" y="263" font-size="13" fill="#C0C0C0">DD / MM / YYYY</text>
+  <text x="328" y="292" font-size="11" font-weight="500" fill="#404040">Gender (optional)</text>
+  <rect x="328" y="300" width="248" height="36" rx="8" fill="#F8F8F8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="340" y="323" font-size="13" fill="#C0C0C0">Select…</text>
+  <rect x="328" y="352" width="248" height="40" rx="10" fill="#404040"/>
+  <text x="452" y="377" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Continue →</text>
+  <text x="328" y="408" font-size="10" fill="#888">[1] Continue → ONB-03  [2] Back → ONB-01</text>
+  <text x="328" y="424" font-size="10" fill="#888">* Required fields validated before continue</text>
+
+  <!-- ─── ONB-04: Course ─── -->
+  <rect x="608" y="96" width="280" height="360" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="748" y="120" font-size="12" font-weight="600" fill="#808080" text-anchor="middle">ONB-04 · Course &amp; Branch</text>
+  <text x="624" y="148" font-size="14" font-weight="700" fill="#1A1A1A">Your course</text>
+  <text x="624" y="172" font-size="11" font-weight="500" fill="#404040">Degree type *</text>
+  <rect x="624" y="180" width="248" height="36" rx="8" fill="#F8F8F8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="636" y="203" font-size="13" fill="#C0C0C0">B.Tech / B.Sc / BCA…</text>
+  <text x="624" y="232" font-size="11" font-weight="500" fill="#404040">Course name *</text>
+  <rect x="624" y="240" width="248" height="36" rx="8" fill="#F8F8F8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="636" y="263" font-size="13" fill="#C0C0C0">Computer Science…</text>
+  <text x="624" y="292" font-size="11" font-weight="500" fill="#404040">Branch / Specialisation</text>
+  <rect x="624" y="300" width="248" height="36" rx="8" fill="#F8F8F8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="636" y="323" font-size="13" fill="#C0C0C0">AI / Data Science…</text>
+  <rect x="624" y="352" width="248" height="40" rx="10" fill="#404040"/>
+  <text x="748" y="377" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Continue →</text>
+  <text x="624" y="408" font-size="10" fill="#888">[1] Continue → ONB-05  [2] Back → ONB-03</text>
+
+  <!-- ─── ONB-06: Career Interests ─── -->
+  <rect x="904" y="96" width="360" height="360" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="1084" y="120" font-size="12" font-weight="600" fill="#808080" text-anchor="middle">ONB-06 · Career Interests</text>
+  <text x="920" y="148" font-size="14" font-weight="700" fill="#1A1A1A">What are your career interests?</text>
+  <text x="920" y="168" font-size="12" fill="#606060">Select all that apply. You can change this later.</text>
+
+  <!-- Interest chips (multi-select) -->
+  <rect x="920" y="184" width="140" height="32" rx="16" fill="#404040"/>
+  <text x="990" y="205" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">✓ Software Dev</text>
+  <rect x="1072" y="184" width="120" height="32" rx="16" fill="#404040"/>
+  <text x="1132" y="205" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">✓ Data Science</text>
+
+  <rect x="920" y="228" width="100" height="32" rx="16" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="970" y="249" font-size="12" fill="#404040" text-anchor="middle">DevOps</text>
+  <rect x="1032" y="228" width="100" height="32" rx="16" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="1082" y="249" font-size="12" fill="#404040" text-anchor="middle">UI/UX Design</text>
+  <rect x="1144" y="228" width="100" height="32" rx="16" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="1194" y="249" font-size="12" fill="#404040" text-anchor="middle">Cybersecurity</text>
+
+  <rect x="920" y="272" width="100" height="32" rx="16" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="970" y="293" font-size="12" fill="#404040" text-anchor="middle">Cloud / AWS</text>
+  <rect x="1032" y="272" width="100" height="32" rx="16" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="1082" y="293" font-size="12" fill="#404040" text-anchor="middle">Mobile Dev</text>
+  <rect x="1144" y="272" width="100" height="32" rx="16" fill="#E8E8E8" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="1194" y="293" font-size="12" fill="#404040" text-anchor="middle">Research</text>
+
+  <rect x="920" y="352" width="328" height="40" rx="10" fill="#404040"/>
+  <text x="1084" y="377" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Continue →</text>
+  <text x="920" y="408" font-size="10" fill="#888">[1] Continue → ONB-07  [2] Skip → ONB-07 (no career goal set)</text>
+  <text x="920" y="424" font-size="10" fill="#888">Selected chips shown in filled state</text>
+
+  <!-- ─── ONB-08: Complete ─── -->
+  <rect x="16" y="480" width="280" height="360" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="156" y="504" font-size="12" font-weight="600" fill="#808080" text-anchor="middle">ONB-08 · Complete</text>
+  <rect x="96" y="516" width="120" height="120" rx="60" fill="#E8E8E8"/>
+  <text x="156" y="584" font-size="32" fill="#808080" text-anchor="middle">✓</text>
+  <text x="156" y="660" font-size="16" font-weight="700" fill="#1A1A1A" text-anchor="middle">You're all set!</text>
+  <text x="156" y="680" font-size="12" fill="#606060" text-anchor="middle">AARVIA is ready to help</text>
+  <text x="156" y="698" font-size="12" fill="#606060" text-anchor="middle">you succeed.</text>
+  <rect x="36" y="716" width="224" height="40" rx="10" fill="#404040"/>
+  <text x="148" y="741" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Go to Dashboard →</text>
+  <text x="36" y="772" font-size="10" fill="#888">[1] → DASH-01 Main Dashboard</text>
+  <text x="36" y="788" font-size="10" fill="#888">Summary of entered info shown above button</text>
+  <text x="36" y="804" font-size="10" fill="#888">User can go back to edit any step</text>
+
+  <!-- ─── ONB-07: Language ─── -->
+  <rect x="312" y="480" width="280" height="360" rx="16" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="452" y="504" font-size="12" font-weight="600" fill="#808080" text-anchor="middle">ONB-07 · Language</text>
+  <text x="328" y="532" font-size="14" font-weight="700" fill="#1A1A1A">Preferred language</text>
+  <text x="328" y="552" font-size="12" fill="#606060">AARVIA will respond in your language.</text>
+
+  <!-- Language options (radio) -->
+  <rect x="328" y="572" width="248" height="52" rx="10" fill="#E8E8E8" stroke="#404040" stroke-width="2"/>
+  <rect x="344" y="590" width="16" height="16" rx="8" fill="#404040"/>
+  <rect x="348" y="594" width="8" height="8" rx="4" fill="#FFFFFF"/>
+  <text x="372" y="602" font-size="14" font-weight="600" fill="#1A1A1A">English</text>
+  <text x="372" y="616" font-size="12" fill="#606060">Default</text>
+
+  <rect x="328" y="636" width="248" height="52" rx="10" fill="#F8F8F8" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="344" y="654" width="16" height="16" rx="8" fill="none" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="372" y="666" font-size="14" fill="#1A1A1A">తెలుగు (Telugu)</text>
+  <text x="372" y="680" font-size="12" fill="#606060">Noto Sans Telugu</text>
+
+  <rect x="328" y="700" width="248" height="52" rx="10" fill="#F8F8F8" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="344" y="718" width="16" height="16" rx="8" fill="none" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="372" y="730" font-size="14" fill="#1A1A1A">हिंदी (Hindi)</text>
+  <text x="372" y="744" font-size="12" fill="#606060">Noto Sans Devanagari</text>
+
+  <rect x="328" y="764" width="248" height="40" rx="10" fill="#404040"/>
+  <text x="452" y="789" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Continue →</text>
+  <text x="328" y="812" font-size="10" fill="#888">[1] Continue → ONB-08  [2] Can be changed in Settings later</text>
+</svg>

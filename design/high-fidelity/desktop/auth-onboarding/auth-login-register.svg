@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" fill="none">
+  <rect width="1440" height="900" fill="#0B1B3B"/>
+
+  <!-- Header -->
+  <g transform="translate(48, 32) scale(0.28)">
+    <path d="M 26 104 C 34 74, 48 44, 58 28 Q 64 16, 70 30 C 80 48, 94 76, 102 104" stroke="#2563FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 40 76 C 54 72, 68 71, 86 75" stroke="#2563FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 52 32 Q 64 12, 76 32" stroke="#06D6FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="92" y="56" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="2.5" fill="#FFFFFF">AARVIA</text>
+  <text x="220" y="56" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">Authentication Screens (AUTH-02 Login · AUTH-03 Registration · AUTH-04 Forgot Password)</text>
+
+  <!-- 1. LOGIN CARD (AUTH-02) -->
+  <g transform="translate(48, 108)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF">AUTH-02 · LOG IN</text>
+    <rect x="0" y="16" width="424" height="580" rx="20" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+    <text x="32" y="64" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Welcome back</text>
+    <text x="32" y="90" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Sign in to your AARVIA student account.</text>
+
+    <text x="32" y="138" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Email address</text>
+    <rect x="32" y="148" width="360" height="44" rx="10" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="46" y="175" font-family="Inter, sans-serif" font-size="14" fill="#FFFFFF">nanda.kishore@university.edu</text>
+
+    <text x="32" y="224" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Password</text>
+    <text x="392" y="224" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF" text-anchor="end">Forgot password?</text>
+    <rect x="32" y="234" width="360" height="44" rx="10" fill="#0B1B3B" stroke="#2563FF" stroke-width="1.5"/>
+    <text x="46" y="261" font-family="Inter, sans-serif" font-size="14" fill="#FFFFFF">••••••••••••</text>
+
+    <rect x="32" y="308" width="360" height="46" rx="10" fill="#2563FF"/>
+    <text x="212" y="336" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Log In</text>
+
+    <!-- Inline Error State Reference -->
+    <rect x="32" y="382" width="360" height="58" rx="10" fill="#450A0A" fill-opacity="0.70" stroke="#F87171" stroke-opacity="0.40" stroke-width="1"/>
+    <text x="48" y="406" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F87171">✕ Inline error state:</text>
+    <text x="48" y="426" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF">Incorrect email or password. Please try again.</text>
+
+    <text x="212" y="544" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">New to AARVIA? <tspan fill="#06D6FF" font-weight="600">Create an account</tspan></text>
+  </g>
+
+  <!-- 2. REGISTRATION CARD (AUTH-03) -->
+  <g transform="translate(508, 108)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF">AUTH-03 · REGISTRATION</text>
+    <rect x="0" y="16" width="424" height="580" rx="20" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+    <text x="32" y="64" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Create your account</text>
+    <text x="32" y="90" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Start with your name, college email, and password.</text>
+
+    <text x="32" y="138" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Full name</text>
+    <rect x="32" y="148" width="360" height="44" rx="10" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="46" y="175" font-family="Inter, sans-serif" font-size="14" fill="#FFFFFF">Nanda Kishore</text>
+
+    <text x="32" y="220" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Email address</text>
+    <rect x="32" y="230" width="360" height="44" rx="10" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="46" y="257" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">you@university.edu</text>
+
+    <text x="32" y="302" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Create password</text>
+    <rect x="32" y="312" width="360" height="44" rx="10" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="46" y="339" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">Minimum 8 characters</text>
+
+    <rect x="32" y="378" width="18" height="18" rx="4" fill="#2563FF"/>
+    <polyline points="36 387 40 391 46 383" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="60" y="392" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">I agree to the Privacy Policy &amp; Terms</text>
+
+    <rect x="32" y="422" width="360" height="46" rx="10" fill="#2563FF"/>
+    <text x="212" y="450" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Continue to Onboarding →</text>
+
+    <text x="212" y="544" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">Already registered? <tspan fill="#06D6FF" font-weight="600">Log In</tspan></text>
+  </g>
+
+  <!-- 3. FORGOT PASSWORD CARD (AUTH-04) -->
+  <g transform="translate(968, 108)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF">AUTH-04 · FORGOT PASSWORD</text>
+    <rect x="0" y="16" width="424" height="580" rx="20" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+    <text x="32" y="64" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Reset password</text>
+    <text x="32" y="90" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Enter your email and we'll send a reset link.</text>
+
+    <text x="32" y="142" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Email address</text>
+    <rect x="32" y="152" width="360" height="44" rx="10" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="46" y="179" font-family="Inter, sans-serif" font-size="14" fill="#FFFFFF">nanda.kishore@university.edu</text>
+
+    <rect x="32" y="222" width="360" height="46" rx="10" fill="#2563FF"/>
+    <text x="212" y="250" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Send Reset Link</text>
+
+    <!-- Success State Reference -->
+    <rect x="32" y="298" width="360" height="70" rx="10" fill="#052E16" fill-opacity="0.70" stroke="#4ADE80" stroke-opacity="0.40" stroke-width="1"/>
+    <text x="48" y="324" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4ADE80">✓ Reset link sent</text>
+    <text x="48" y="344" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF">Check your inbox at nanda.kishore@university.edu.</text>
+
+    <text x="212" y="544" font-family="Inter, sans-serif" font-size="13" fill="#06D6FF" font-weight="600" text-anchor="middle">← Back to Log In</text>
+  </g>
+</svg>

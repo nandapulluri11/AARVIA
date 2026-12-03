@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" fill="none">
+  <defs>
+    <filter id="shadow-sm" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.30"/>
+    </filter>
+    <linearGradient id="progress-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563FF"/>
+      <stop offset="100%" stop-color="#06D6FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="900" fill="#0B1B3B"/>
+
+  <!-- SIDEBAR (260px, #07152E) -->
+  <rect x="0" y="0" width="260" height="900" fill="#07152E"/>
+  <line x1="260" y1="0" x2="260" y2="900" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+  <g transform="translate(20, 16) scale(0.28)">
+    <path d="M 26 104 C 34 74, 48 44, 58 28 Q 64 16, 70 30 C 80 48, 94 76, 102 104" stroke="#2563FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 40 76 C 54 72, 68 71, 86 75" stroke="#2563FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 52 32 Q 64 12, 76 32" stroke="#06D6FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="64" y="40" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="2.5" fill="#FFFFFF">AARVIA</text>
+
+  <g transform="translate(12, 76)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Home</text></g>
+  <g transform="translate(12, 120)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">AI Companion</text></g>
+
+  <!-- Active: My Studies -->
+  <g transform="translate(12, 162)">
+    <rect x="0" y="0" width="236" height="40" rx="10" fill="#122746"/>
+    <rect x="0" y="6" width="3" height="28" rx="1.5" fill="#06D6FF"/>
+    <g transform="translate(16, 10)" stroke="#06D6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" transform="scale(0.83)"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" transform="scale(0.83)"/></g>
+    <text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">My Studies</text>
+  </g>
+
+  <g transform="translate(12, 208)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">AI Tutor</text></g>
+  <g transform="translate(12, 250)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Career</text></g>
+  <g transform="translate(12, 292)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" transform="scale(0.83)"/><polyline points="8 6 2 12 8 18" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Projects</text></g>
+  <g transform="translate(12, 334)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">My Life</text></g>
+  <g transform="translate(12, 376)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Reminders</text><rect x="198" y="9" width="26" height="22" rx="11" fill="#172D50"/><text x="211" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text></g>
+  <g transform="translate(12, 418)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Memory</text></g>
+  <line x1="20" y1="470" x2="240" y2="470" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <g transform="translate(12, 484)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Settings</text></g>
+
+  <g transform="translate(12, 822)">
+    <rect x="0" y="0" width="236" height="62" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <circle cx="28" cy="31" r="17" fill="#2563FF"/>
+    <text x="28" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NK</text>
+    <text x="56" y="27" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Nanda Kishore</text>
+    <text x="56" y="45" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">3rd Year · CSE · Sem 5</text>
+  </g>
+
+  <!-- TOP BAR WITH MODULE TABS (64px) -->
+  <rect x="260" y="0" width="1180" height="64" fill="#0B1B3B"/>
+  <line x1="260" y1="64" x2="1440" y2="64" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="292" y="38" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">My Studies</text>
+
+  <!-- Sub-tabs -->
+  <text x="424" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Overview</text>
+  <rect x="424" y="61" width="58" height="3" rx="1.5" fill="#06D6FF"/>
+  <text x="508" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#B8C9E3">Subjects</text>
+  <text x="588" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#B8C9E3">Timetable</text>
+  <text x="676" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#B8C9E3">Assignments</text>
+  <text x="780" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#B8C9E3">Exams</text>
+  <text x="846" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#B8C9E3">Study Planner</text>
+
+  <rect x="1214" y="14" width="64" height="36" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="1246" y="37" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">EN</text>
+  <rect x="1290" y="14" width="36" height="36" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <g transform="translate(1300, 24)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" transform="scale(0.70)"/><path d="M13.73 21a2 2 0 0 1-3.46 0" transform="scale(0.70)"/></g>
+  <circle cx="1316" cy="24" r="4" fill="#06D6FF"/>
+  <circle cx="1356" cy="32" r="18" fill="#2563FF" stroke="#06D6FF" stroke-opacity="0.50" stroke-width="1.5"/>
+  <text x="1356" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NK</text>
+
+  <!-- PAGE HEADER -->
+  <text x="292" y="106" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">Semester 5 Academic Overview</text>
+  <text x="292" y="130" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">6 subjects · 68% overall syllabus coverage · 4 pending assignments · 3 upcoming exams</text>
+  <rect x="1264" y="88" width="144" height="40" rx="10" fill="#2563FF" filter="url(#shadow-sm)"/>
+  <text x="1336" y="113" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ Add Subject</text>
+
+  <!-- 3-COLUMN SUBJECT CARDS GRID (356px wide × 154px tall, 24px gap) -->
+  <!-- Row 1, Col 1: DBMS -->
+  <g transform="translate(292, 152)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="356" height="154" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="14" width="4" height="126" rx="2" fill="#06D6FF"/>
+    <text x="22" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">DBMS</text>
+    <rect x="270" y="16" width="66" height="24" rx="6" fill="#451A03" fill-opacity="0.70"/>
+    <text x="303" y="32" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FCD34D" text-anchor="middle">⚠ 5 days</text>
+    <text x="22" y="56" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Database Management Systems · 4 Credits</text>
+    <text x="22" y="88" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Syllabus progress</text>
+    <text x="336" y="88" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="end">70%</text>
+    <rect x="22" y="98" width="314" height="8" rx="4" fill="#172D50"/>
+    <rect x="22" y="98" width="220" height="8" rx="4" fill="url(#progress-grad)"/>
+    <text x="22" y="134" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">2 assignments · Unit Test 2 on 9 Dec</text>
+  </g>
+
+  <!-- Row 1, Col 2: Operating Systems -->
+  <g transform="translate(672, 152)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="356" height="154" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="14" width="4" height="126" rx="2" fill="#2563FF"/>
+    <text x="22" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Operating Systems</text>
+    <rect x="266" y="16" width="70" height="24" rx="6" fill="#0C1A5E" fill-opacity="0.70"/>
+    <text x="301" y="32" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#60A5FA" text-anchor="middle">ℹ 10 days</text>
+    <text x="22" y="56" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">OS · 4 Credits</text>
+    <text x="22" y="88" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Syllabus progress</text>
+    <text x="336" y="88" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="end">50%</text>
+    <rect x="22" y="98" width="314" height="8" rx="4" fill="#172D50"/>
+    <rect x="22" y="98" width="157" height="8" rx="4" fill="#2563FF"/>
+    <text x="22" y="134" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">1 assignment due today · Mid Sem 14 Dec</text>
+  </g>
+
+  <!-- Row 1, Col 3: Data Structures -->
+  <g transform="translate(1052, 152)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="356" height="154" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="14" width="4" height="126" rx="2" fill="#4ADE80"/>
+    <text x="22" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Data Structures</text>
+    <rect x="256" y="16" width="80" height="24" rx="6" fill="#052E16" fill-opacity="0.70"/>
+    <text x="296" y="32" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4ADE80" text-anchor="middle">✓ On track</text>
+    <text x="22" y="56" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">DSA · 4 Credits</text>
+    <text x="22" y="88" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Syllabus progress</text>
+    <text x="336" y="88" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="end">80%</text>
+    <rect x="22" y="98" width="314" height="8" rx="4" fill="#172D50"/>
+    <rect x="22" y="98" width="251" height="8" rx="4" fill="#4ADE80"/>
+    <text x="22" y="134" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">0 assignments · Lab Viva on 19 Dec</text>
+  </g>
+
+  <!-- Row 2, Col 1: Mathematics -->
+  <g transform="translate(292, 326)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="356" height="154" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="14" width="4" height="126" rx="2" fill="#FCD34D"/>
+    <text x="22" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Mathematics</text>
+    <rect x="252" y="16" width="84" height="24" rx="6" fill="#451A03" fill-opacity="0.70"/>
+    <text x="294" y="32" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FCD34D" text-anchor="middle">⚠ Behind</text>
+    <text x="22" y="56" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Engineering Maths IV · 3 Credits</text>
+    <text x="22" y="88" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Syllabus progress</text>
+    <text x="336" y="88" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FCD34D" text-anchor="end">30%</text>
+    <rect x="22" y="98" width="314" height="8" rx="4" fill="#172D50"/>
+    <rect x="22" y="98" width="94" height="8" rx="4" fill="#FCD34D"/>
+    <text x="22" y="134" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">1 assignment · Exam in 18 days</text>
+  </g>
+
+  <!-- Row 2, Col 2: Computer Networks -->
+  <g transform="translate(672, 326)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="356" height="154" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="14" width="4" height="126" rx="2" fill="#2563FF"/>
+    <text x="22" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Computer Networks</text>
+    <text x="22" y="56" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">CN · 3 Credits</text>
+    <text x="22" y="88" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Syllabus progress</text>
+    <text x="336" y="88" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="end">80%</text>
+    <rect x="22" y="98" width="314" height="8" rx="4" fill="#172D50"/>
+    <rect x="22" y="98" width="251" height="8" rx="4" fill="#2563FF"/>
+    <text x="22" y="134" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">0 assignments · No exam scheduled</text>
+  </g>
+
+  <!-- Row 2, Col 3: DBMS Lab -->
+  <g transform="translate(1052, 326)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="356" height="154" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="14" width="4" height="126" rx="2" fill="#06D6FF"/>
+    <text x="22" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">DBMS Lab</text>
+    <text x="22" y="56" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Practical · 2 Credits</text>
+    <text x="22" y="88" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Lab completion</text>
+    <text x="336" y="88" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="end">70%</text>
+    <rect x="22" y="98" width="314" height="8" rx="4" fill="#172D50"/>
+    <rect x="22" y="98" width="220" height="8" rx="4" fill="url(#progress-grad)"/>
+    <text x="22" y="134" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Lab record due next week</text>
+  </g>
+
+  <!-- UPCOMING ASSIGNMENTS SECTION -->
+  <text x="292" y="520" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">Upcoming Assignments</text>
+  <text x="1408" y="520" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF" text-anchor="end">View all assignments →</text>
+
+  <g transform="translate(292, 536)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="1116" height="66" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="10" width="4" height="46" rx="2" fill="#FCD34D"/>
+    <text x="22" y="29" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">OS Assignment 3 — Process Scheduling Algorithms</text>
+    <text x="22" y="49" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Operating Systems · Worth 10% of internal grade</text>
+    <rect x="942" y="19" width="110" height="28" rx="8" fill="#451A03" fill-opacity="0.70"/>
+    <text x="997" y="37" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FCD34D" text-anchor="middle">⚠ Due Today</text>
+    <rect x="1064" y="19" width="36" height="28" rx="8" fill="#172D50"/>
+    <text x="1082" y="37" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3" text-anchor="middle">⋮</text>
+  </g>
+
+  <g transform="translate(292, 614)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="1116" height="66" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="10" width="4" height="46" rx="2" fill="#60A5FA"/>
+    <text x="22" y="29" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">DBMS Normalization Assignment (1NF–BCNF)</text>
+    <text x="22" y="49" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">DBMS · Schema decomposition worksheet</text>
+    <rect x="942" y="19" width="110" height="28" rx="8" fill="#0C1A5E" fill-opacity="0.70"/>
+    <text x="997" y="37" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#60A5FA" text-anchor="middle">ℹ Due Friday</text>
+    <rect x="1064" y="19" width="36" height="28" rx="8" fill="#172D50"/>
+    <text x="1082" y="37" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3" text-anchor="middle">⋮</text>
+  </g>
+
+  <!-- QUICK STUDY ACTIONS ROW -->
+  <text x="292" y="722" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">Quick Study Actions</text>
+
+  <g transform="translate(292, 740)">
+    <rect x="0" y="0" width="261" height="56" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <text x="130" y="33" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">View Weekly Timetable</text>
+
+    <rect x="285" y="0" width="261" height="56" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <text x="415" y="33" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ Add Assignment</text>
+
+    <rect x="570" y="0" width="261" height="56" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <text x="700" y="33" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ Add Exam</text>
+
+    <rect x="855" y="0" width="261" height="56" rx="12" fill="#2563FF"/>
+    <text x="985" y="33" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Practice in AI Tutor →</text>
+  </g>
+</svg>

@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" font-family="Inter, Arial, sans-serif">
+  <rect width="1280" height="900" fill="#F0F0F0"/>
+  <text x="16" y="16" font-size="11" fill="#888">DASH-01 · Main Dashboard · Desktop 1280×900</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SIDEBAR (260px) -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="0" y="0" width="260" height="900" fill="#D8D8D8"/>
+
+  <!-- Logo area -->
+  <rect x="16" y="16" width="36" height="36" rx="8" fill="#B0B0B0"/>
+  <text x="34" y="38" font-size="9" fill="#888" text-anchor="middle">A</text>
+  <text x="62" y="40" font-size="16" font-weight="800" fill="#1A1A1A">AARVIA</text>
+
+  <!-- Nav items -->
+  <!-- Active: Home -->
+  <rect x="8" y="72" width="244" height="40" rx="8" fill="#B0B0B0"/>
+  <rect x="8" y="72" width="3" height="40" rx="2" fill="#404040"/>
+  <rect x="20" y="84" width="16" height="16" rx="3" fill="#888"/>
+  <text x="44" y="96" font-size="14" font-weight="600" fill="#1A1A1A">Home</text>
+
+  <!-- AI Companion -->
+  <rect x="20" y="124" width="16" height="16" rx="3" fill="#A0A0A0"/>
+  <text x="44" y="138" font-size="14" fill="#404040">AI Companion</text>
+  <text x="200" y="138" font-size="10" fill="#888">[1]</text>
+
+  <!-- My Studies -->
+  <rect x="20" y="156" width="16" height="16" rx="3" fill="#A0A0A0"/>
+  <text x="44" y="170" font-size="14" fill="#404040">My Studies</text>
+  <text x="200" y="170" font-size="10" fill="#888">[2]</text>
+
+  <!-- AI Tutor -->
+  <rect x="20" y="188" width="16" height="16" rx="3" fill="#A0A0A0"/>
+  <text x="44" y="202" font-size="14" fill="#404040">AI Tutor</text>
+
+  <!-- Career -->
+  <rect x="20" y="220" width="16" height="16" rx="3" fill="#A0A0A0"/>
+  <text x="44" y="234" font-size="14" fill="#404040">Career</text>
+
+  <!-- Projects -->
+  <rect x="20" y="252" width="16" height="16" rx="3" fill="#A0A0A0"/>
+  <text x="44" y="266" font-size="14" fill="#404040">Projects</text>
+
+  <!-- My Life -->
+  <rect x="20" y="284" width="16" height="16" rx="3" fill="#A0A0A0"/>
+  <text x="44" y="298" font-size="14" fill="#404040">My Life</text>
+
+  <!-- Reminders -->
+  <rect x="20" y="316" width="16" height="16" rx="3" fill="#A0A0A0"/>
+  <text x="44" y="330" font-size="14" fill="#404040">Reminders</text>
+
+  <!-- Memory -->
+  <rect x="20" y="348" width="16" height="16" rx="3" fill="#A0A0A0"/>
+  <text x="44" y="362" font-size="14" fill="#404040">Memory</text>
+
+  <!-- Divider -->
+  <line x1="16" y1="390" x2="244" y2="390" stroke="#C0C0C0" stroke-width="1"/>
+
+  <!-- Settings -->
+  <rect x="20" y="400" width="16" height="16" rx="3" fill="#A0A0A0"/>
+  <text x="44" y="414" font-size="14" fill="#404040">Settings</text>
+
+  <!-- User profile (bottom) -->
+  <rect x="8" y="840" width="244" height="48" rx="8" fill="#C8C8C8"/>
+  <rect x="16" y="852" width="32" height="32" rx="16" fill="#A0A0A0"/>
+  <text x="56" y="864" font-size="13" font-weight="600" fill="#1A1A1A">Nanda Kishore</text>
+  <text x="56" y="880" font-size="11" fill="#606060">3rd Year · CSE</text>
+  <text x="230" y="870" font-size="16" fill="#A0A0A0">⋮</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- TOP BAR -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="260" y="0" width="1020" height="60" fill="#E8E8E8"/>
+  <text x="280" y="36" font-size="18" font-weight="700" fill="#1A1A1A">Dashboard</text>
+  <!-- Search -->
+  <rect x="700" y="14" width="280" height="32" rx="16" fill="#D8D8D8"/>
+  <rect x="712" y="22" width="14" height="14" rx="3" fill="#A0A0A0"/>
+  <text x="732" y="34" font-size="13" fill="#A0A0A0">Search anything…</text>
+  <!-- Notification bell -->
+  <rect x="1000" y="18" width="24" height="24" rx="6" fill="#C0C0C0"/>
+  <text x="1012" y="34" font-size="10" fill="#888" text-anchor="middle">🔔</text>
+  <!-- Avatar -->
+  <rect x="1040" y="14" width="32" height="32" rx="16" fill="#A0A0A0"/>
+  <text x="1056" y="34" font-size="11" fill="#888" text-anchor="middle">NK</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- MAIN CONTENT AREA -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+
+  <!-- Greeting -->
+  <text x="280" y="96" font-size="22" font-weight="700" fill="#1A1A1A">Good morning, Nanda 👋</text>
+  <text x="280" y="118" font-size="14" fill="#606060">Wednesday, 4 December · Semester 5 · 3 exams coming up</text>
+
+  <!-- ─── AI Companion Entry Point ─── -->
+  <rect x="280" y="136" width="700" height="72" rx="16" fill="#D0D0D0" stroke="#B0B0B0" stroke-width="1"/>
+  <rect x="296" y="152" width="32" height="32" rx="16" fill="#A0A0A0"/>
+  <text x="312" y="172" font-size="10" fill="#888" text-anchor="middle">AI</text>
+  <text x="340" y="162" font-size="15" fill="#606060">Ask AARVIA anything… "Help me plan for my exam"</text>
+  <!-- Voice button -->
+  <rect x="920" y="152" width="32" height="32" rx="16" fill="#B0B0B0"/>
+  <text x="936" y="172" font-size="10" fill="#888" text-anchor="middle">🎤</text>
+  <text x="280" y="222" font-size="11" fill="#888">[7] AI entry point — tap to open AI-02 Chat Interface</text>
+
+  <!-- ─── Statistics Row ─── -->
+  <!-- Stat 1: Study Progress -->
+  <rect x="280" y="240" width="220" height="100" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="296" y="256" width="24" height="24" rx="6" fill="#C0C0C0"/>
+  <text x="296" y="298" font-size="22" font-weight="700" fill="#1A1A1A">68%</text>
+  <text x="296" y="318" font-size="12" fill="#606060">Overall Study Progress</text>
+  <rect x="296" y="326" width="188" height="6" rx="3" fill="#E0E0E0"/>
+  <rect x="296" y="326" width="128" height="6" rx="3" fill="#606060"/>
+
+  <!-- Stat 2: Assignments -->
+  <rect x="516" y="240" width="220" height="100" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="532" y="256" width="24" height="24" rx="6" fill="#C0C0C0"/>
+  <text x="532" y="298" font-size="22" font-weight="700" fill="#1A1A1A">4</text>
+  <text x="532" y="318" font-size="12" fill="#606060">Pending Assignments</text>
+  <text x="532" y="334" font-size="11" fill="#888">2 due this week</text>
+
+  <!-- Stat 3: Exams -->
+  <rect x="752" y="240" width="220" height="100" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="768" y="256" width="24" height="24" rx="6" fill="#C0C0C0"/>
+  <text x="768" y="298" font-size="22" font-weight="700" fill="#1A1A1A">3</text>
+  <text x="768" y="318" font-size="12" fill="#606060">Upcoming Exams</text>
+  <text x="768" y="334" font-size="11" fill="#888">Next: DBMS in 5 days</text>
+
+  <!-- Stat 4: Career -->
+  <rect x="988" y="240" width="220" height="100" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="1004" y="256" width="24" height="24" rx="6" fill="#C0C0C0"/>
+  <text x="1004" y="298" font-size="22" font-weight="700" fill="#1A1A1A">42%</text>
+  <text x="1004" y="318" font-size="12" fill="#606060">Career Goal Progress</text>
+  <text x="1004" y="334" font-size="11" fill="#888">Full Stack Developer</text>
+
+  <!-- ─── Middle Row: Today's Tasks + Upcoming Exams ─── -->
+
+  <!-- Today's Tasks -->
+  <rect x="280" y="360" width="440" height="280" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="296" y="384" font-size="16" font-weight="600" fill="#1A1A1A">Today's Tasks</text>
+  <text x="680" y="384" font-size="12" fill="#606060" text-anchor="end">View all [2]</text>
+  <!-- Task items -->
+  <rect x="296" y="396" width="16" height="16" rx="4" fill="#C0C0C0"/>
+  <text x="320" y="409" font-size="14" fill="#1A1A1A">Complete OS Assignment</text>
+  <text x="680" y="409" font-size="12" fill="#888" text-anchor="end">Due 5pm</text>
+  <line x1="296" y1="422" x2="704" y2="422" stroke="#F0F0F0" stroke-width="1"/>
+
+  <rect x="296" y="432" width="16" height="16" rx="4" fill="#C0C0C0"/>
+  <text x="320" y="445" font-size="14" fill="#1A1A1A">Read DBMS Chapter 7</text>
+  <text x="680" y="445" font-size="12" fill="#888" text-anchor="end">Study</text>
+  <line x1="296" y1="458" x2="704" y2="458" stroke="#F0F0F0" stroke-width="1"/>
+
+  <!-- Completed task -->
+  <rect x="296" y="468" width="16" height="16" rx="4" fill="#A0A0A0"/>
+  <text x="296" y="468" font-size="14" fill="#A0A0A0">✓</text>
+  <text x="320" y="481" font-size="14" fill="#A0A0A0" text-decoration="line-through">Submit project proposal</text>
+  <line x1="296" y1="494" x2="704" y2="494" stroke="#F0F0F0" stroke-width="1"/>
+
+  <rect x="296" y="504" width="16" height="16" rx="4" fill="#C0C0C0"/>
+  <text x="320" y="517" font-size="14" fill="#1A1A1A">Practice interview questions</text>
+  <text x="680" y="517" font-size="12" fill="#888" text-anchor="end">Career</text>
+  <line x1="296" y1="530" x2="704" y2="530" stroke="#F0F0F0" stroke-width="1"/>
+
+  <!-- Add task -->
+  <text x="296" y="560" font-size="13" fill="#606060">+ Add task</text>
+  <text x="296" y="628" font-size="11" fill="#888">[1] Checkbox → marks task complete  [2] "View all" → PLM-01</text>
+
+  <!-- Upcoming Exams -->
+  <rect x="736" y="360" width="472" height="280" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="752" y="384" font-size="16" font-weight="600" fill="#1A1A1A">Upcoming Exams</text>
+  <text x="1168" y="384" font-size="12" fill="#606060" text-anchor="end">View all [3]</text>
+
+  <!-- Exam 1 -->
+  <rect x="752" y="396" width="440" height="72" rx="8" fill="#F0F0F0"/>
+  <text x="768" y="416" font-size="15" font-weight="600" fill="#1A1A1A">DBMS — Unit Test 2</text>
+  <text x="768" y="434" font-size="12" fill="#606060">9 December · 10:00 AM · Room 204</text>
+  <rect x="1100" y="404" width="80" height="28" rx="6" fill="#D0D0D0"/>
+  <text x="1140" y="423" font-size="13" font-weight="600" fill="#1A1A1A" text-anchor="middle">5 days</text>
+
+  <!-- Exam 2 -->
+  <rect x="752" y="476" width="440" height="72" rx="8" fill="#F0F0F0"/>
+  <text x="768" y="496" font-size="15" font-weight="600" fill="#1A1A1A">Operating Systems — Mid Sem</text>
+  <text x="768" y="514" font-size="12" fill="#606060">14 December · 2:00 PM · Hall A</text>
+  <rect x="1100" y="484" width="80" height="28" rx="6" fill="#D0D0D0"/>
+  <text x="1140" y="503" font-size="13" font-weight="600" fill="#1A1A1A" text-anchor="middle">10 days</text>
+
+  <text x="752" y="628" font-size="11" fill="#888">[3] "View all" → STU-08 Exam Schedule  [4] Exam card → STU-09</text>
+
+  <!-- ─── Bottom Row: Study Progress + AI Suggestion ─── -->
+
+  <!-- Study Progress -->
+  <rect x="280" y="660" width="440" height="200" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="296" y="684" font-size="16" font-weight="600" fill="#1A1A1A">Study Progress</text>
+  <text x="680" y="684" font-size="12" fill="#606060" text-anchor="end">My Studies [5]</text>
+
+  <!-- Subject rows -->
+  <text x="296" y="710" font-size="13" fill="#1A1A1A">DBMS</text>
+  <rect x="360" y="700" width="280" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="360" y="700" width="196" height="8" rx="4" fill="#808080"/>
+  <text x="656" y="710" font-size="12" fill="#606060" text-anchor="end">70%</text>
+
+  <text x="296" y="736" font-size="13" fill="#1A1A1A">OS</text>
+  <rect x="360" y="726" width="280" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="360" y="726" width="140" height="8" rx="4" fill="#808080"/>
+  <text x="656" y="736" font-size="12" fill="#606060" text-anchor="end">50%</text>
+
+  <text x="296" y="762" font-size="13" fill="#1A1A1A">CN</text>
+  <rect x="360" y="752" width="280" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="360" y="752" width="224" height="8" rx="4" fill="#808080"/>
+  <text x="656" y="762" font-size="12" fill="#606060" text-anchor="end">80%</text>
+
+  <text x="296" y="788" font-size="13" fill="#1A1A1A">Maths</text>
+  <rect x="360" y="778" width="280" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="360" y="778" width="84" height="8" rx="4" fill="#808080"/>
+  <text x="656" y="788" font-size="12" fill="#606060" text-anchor="end">30%</text>
+
+  <text x="296" y="840" font-size="11" fill="#888">[5] "My Studies" → STU-01 Study Overview</text>
+
+  <!-- AI Suggestion Card -->
+  <rect x="736" y="660" width="472" height="200" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="736" y="660" width="4" height="200" rx="2" fill="#A0A0A0"/>
+  <rect x="752" y="676" width="24" height="24" rx="12" fill="#C0C0C0"/>
+  <text x="764" y="692" font-size="10" fill="#888" text-anchor="middle">AI</text>
+  <text x="784" y="688" font-size="12" font-weight="600" fill="#1A1A1A">AARVIA suggests</text>
+  <text x="752" y="716" font-size="14" fill="#404040">You have a DBMS exam in 5 days and</text>
+  <text x="752" y="734" font-size="14" fill="#404040">you're at 70% syllabus coverage.</text>
+  <text x="752" y="752" font-size="14" fill="#404040">Want me to create a study plan?</text>
+  <!-- Accept / Dismiss -->
+  <rect x="752" y="772" width="140" height="36" rx="8" fill="#404040"/>
+  <text x="822" y="795" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Create Plan</text>
+  <rect x="904" y="772" width="100" height="36" rx="8" fill="none" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="954" y="795" font-size="13" fill="#404040" text-anchor="middle">Dismiss</text>
+  <text x="752" y="840" font-size="11" fill="#888">[7] "Create Plan" → AI-04 Action Approval  [8] Confirm required</text>
+</svg>

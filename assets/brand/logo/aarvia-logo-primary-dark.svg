@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 128" fill="none">
+  <!-- AARVIA — Primary Logo (dark-background version): Symbol + Wordmark + Tagline -->
+  <!-- Tagline and wordmark use <text>; renders with Plus Jakarta Sans / Inter if installed locally.
+       Limitation: <text> elements depend on the viewer's installed fonts. For final production,
+       convert text to outlined vector paths in Figma before export. -->
+  <g transform="translate(0,0)">
+    <!-- Symbol: Classic Ribbon Primary, scaled to lockup -->
+    <g transform="scale(1)">
+      <path
+        d="M 26 104
+           C 34 74, 48 44, 58 28
+           Q 64 16, 70 30
+           C 80 48, 94 76, 102 104"
+        stroke="#2563FF" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path
+        d="M 40 76
+           C 54 72, 68 71, 86 75"
+        stroke="#2563FF" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path
+        d="M 52 32
+           Q 64 12, 76 32"
+        stroke="#06D6FF" stroke-width="8" stroke-linecap="round" fill="none"/>
+    </g>
+  </g>
+  <!-- Wordmark -->
+  <text
+    x="160" y="78"
+    font-family="Plus Jakarta Sans, Inter, sans-serif"
+    font-size="52"
+    font-weight="800"
+    letter-spacing="6"
+    fill="#FFFFFF">AARVIA</text>
+  <!-- Tagline -->
+  <text
+    x="162" y="108"
+    font-family="Inter, sans-serif"
+    font-size="14"
+    font-weight="400"
+    letter-spacing="1"
+    fill="#B8C9E3">MORE THAN AI. A COMPANION FOR LIFE.</text>
+</svg>

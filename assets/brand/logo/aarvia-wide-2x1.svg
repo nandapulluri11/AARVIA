@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <!--
+    AARVIA — Wide Landscape 2:1 (banners, email signatures)
+    Navy background, symbol left, wordmark right, horizontal layout.
+  -->
+  <rect width="1200" height="600" fill="#0B1B3B"/>
+  <defs>
+    <linearGradient id="bodyGrad2" x1="0" y1="470" x2="0" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563FF"/>
+      <stop offset="1" stop-color="#06D6FF"/>
+    </linearGradient>
+    <linearGradient id="apexGrad2" x1="265" y1="200" x2="265" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563FF"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Symbol at scale 4x, left-centered -->
+  <g transform="translate(80, 80) scale(4)">
+    <path d="M 22 106 C 33 70, 46 42, 57 26" stroke="url(#bodyGrad2)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 71 26 C 81 42, 93 74, 100 106" stroke="url(#bodyGrad2)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 57 26 Q 64 10, 71 26" stroke="url(#apexGrad2)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 36 72 C 50 68, 64 67, 84 71" stroke="#06D6FF" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wordmark at scale 8x, right side -->
+  <g transform="translate(540, 190) scale(8)" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 0 60 L 21 0 L 42 60"/><path d="M 8 42 L 34 42"/>
+    <path d="M 60 60 L 60 0"/><path d="M 60 0 C 84 2, 84 26, 60 26"/>
+    <path d="M 64 26 C 78 26, 84 38, 83 60"/>
+    <path d="M 102 0 L 123 60 L 144 0"/>
+    <path d="M 166 0 L 166 60"/>
+    <path d="M 180 60 L 201 0 L 222 60"/><path d="M 188 42 L 214 42"/>
+  </g>
+
+  <!-- Thin Electric Blue divider between symbol and wordmark -->
+  <line x1="500" y1="140" x2="500" y2="460" stroke="#2563FF" stroke-width="1.5" opacity="0.3"/>
+</svg>

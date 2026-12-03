@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <!--
+    AARVIA — App Icon (1024×1024 master, Deep Navy rounded-square)
+    Compact Ribbon-A symbol with blue->cyan gradient, violet apex.
+    Safe zone: 10% inset each side = 102.4px.
+    Symbol drawn inside the 820×820 safe zone, centered.
+    Export PNG at: 1024, 512, 192, 180, 152, 120, 87, 80, 76, 60, 58, 48, 40, 29.
+  -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0E2040"/>
+      <stop offset="1" stop-color="#07152E"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="512" y1="860" x2="512" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563FF"/>
+      <stop offset="1" stop-color="#06D6FF"/>
+    </linearGradient>
+    <linearGradient id="apexGrad" x1="512" y1="360" x2="512" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563FF"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <clipPath id="iconClip">
+      <rect width="1024" height="1024" rx="224" ry="224"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background clipped to iOS/Android superellipse -->
+  <rect width="1024" height="1024" rx="224" ry="224" fill="url(#bgGrad)"/>
+
+  <!-- Ribbon-A symbol, scaled to safe zone -->
+  <!-- Viewbox-normalised 120px design * 7.33 scale = 879px. Fits in 820px safe zone at 6.8x -->
+  <g transform="translate(165, 112) scale(6.8)">
+    <!-- Left leg -->
+    <path d="M 22 106 C 33 70, 46 42, 57 26"
+          stroke="url(#bodyGrad)" stroke-width="10" stroke-linecap="round"/>
+    <!-- Right leg -->
+    <path d="M 71 26 C 81 42, 93 74, 100 106"
+          stroke="url(#bodyGrad)" stroke-width="10" stroke-linecap="round"/>
+    <!-- Apex arc (violet tip) -->
+    <path d="M 57 26 Q 64 10, 71 26"
+          stroke="url(#apexGrad)" stroke-width="10" stroke-linecap="round"/>
+    <!-- Crossbar -->
+    <path d="M 36 72 C 50 68, 64 67, 84 71"
+          stroke="#06D6FF" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

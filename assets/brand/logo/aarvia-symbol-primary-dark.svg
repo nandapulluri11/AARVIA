@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- AARVIA — Classic Ribbon Primary (Variation A) — for dark/navy backgrounds -->
+  <!-- Continuous ribbon forming the letter A; Electric Blue body, Cyan apex loop accent -->
+  <path
+    d="M 26 104
+       C 34 74, 48 44, 58 28
+       Q 64 16, 70 30
+       C 80 48, 94 76, 102 104"
+    stroke="#2563FF"
+    stroke-width="8"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <!-- Crossbar (continuous with ribbon concept, separate stroke) -->
+  <path
+    d="M 40 76
+       C 54 72, 68 71, 86 75"
+    stroke="#2563FF"
+    stroke-width="8"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <!-- Cyan accent: the ribbon loop at the apex -->
+  <path
+    d="M 52 32
+       Q 64 12, 76 32"
+    stroke="#06D6FF"
+    stroke-width="8"
+    stroke-linecap="round"
+    fill="none"
+  />
+</svg>

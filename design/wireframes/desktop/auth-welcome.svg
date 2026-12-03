@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="Inter, Arial, sans-serif">
+  <!-- Background -->
+  <rect width="1280" height="800" fill="#F0F0F0"/>
+  <!-- Annotation: AUTH-01 Welcome Screen — Desktop -->
+  <text x="16" y="20" font-size="11" fill="#888">AUTH-01 · Welcome · Desktop 1280×800</text>
+
+  <!-- Left panel (60%) -->
+  <rect x="0" y="0" width="768" height="800" fill="#E0E0E0"/>
+  <!-- Hero illustration placeholder -->
+  <rect x="80" y="120" width="608" height="380" rx="16" fill="#C8C8C8"/>
+  <text x="384" y="295" font-size="14" fill="#888" text-anchor="middle">[ Hero Illustration ]</text>
+  <text x="384" y="315" font-size="12" fill="#999" text-anchor="middle">Student life visual — flat geometric style</text>
+
+  <!-- Tagline on left panel -->
+  <text x="384" y="560" font-size="32" font-weight="800" fill="#1A1A1A" text-anchor="middle">More Than AI.</text>
+  <text x="384" y="600" font-size="32" font-weight="800" fill="#1A1A1A" text-anchor="middle">A Companion for Life.</text>
+  <text x="384" y="640" font-size="16" fill="#606060" text-anchor="middle">Your academic, career, and personal life — all in one place.</text>
+
+  <!-- Right panel (40%) — auth form area -->
+  <rect x="768" y="0" width="512" height="800" fill="#FFFFFF"/>
+
+  <!-- Logo area -->
+  <rect x="856" y="60" width="48" height="48" rx="8" fill="#C0C0C0"/>
+  <text x="880" y="90" font-size="11" fill="#888" text-anchor="middle">Logo</text>
+  <text x="920" y="92" font-size="22" font-weight="800" fill="#1A1A1A">AARVIA</text>
+
+  <!-- Welcome heading -->
+  <text x="1024" y="180" font-size="28" font-weight="700" fill="#1A1A1A" text-anchor="middle">Welcome</text>
+  <text x="1024" y="210" font-size="15" fill="#606060" text-anchor="middle">Sign in to continue or create a new account.</text>
+
+  <!-- Login button [1] -->
+  <rect x="856" y="260" width="336" height="48" rx="10" fill="#404040"/>
+  <text x="1024" y="290" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Sign In</text>
+  <text x="856" y="325" font-size="11" fill="#888">[1] → AUTH-02 Login</text>
+
+  <!-- Register button [2] -->
+  <rect x="856" y="340" width="336" height="48" rx="10" fill="none" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="1024" y="370" font-size="15" font-weight="600" fill="#1A1A1A" text-anchor="middle">Create Account</text>
+  <text x="856" y="405" font-size="11" fill="#888">[2] → AUTH-03 Registration</text>
+
+  <!-- Divider -->
+  <line x1="856" y1="440" x2="1192" y2="440" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="1024" y="436" font-size="12" fill="#C0C0C0" text-anchor="middle" dy="0">  or  </text>
+
+  <!-- Language selector [3] -->
+  <rect x="856" y="460" width="336" height="40" rx="10" fill="#F0F0F0" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="1024" y="485" font-size="14" fill="#606060" text-anchor="middle">English ▾</text>
+  <text x="856" y="515" font-size="11" fill="#888">[3] Language selector — English / Telugu / Hindi</text>
+
+  <!-- Footer -->
+  <text x="1024" y="740" font-size="12" fill="#C0C0C0" text-anchor="middle">By continuing, you agree to AARVIA's Terms and Privacy Policy.</text>
+
+  <!-- Annotation legend -->
+  <rect x="856" y="760" width="8" height="8" fill="#404040"/>
+  <text x="870" y="769" font-size="11" fill="#888">[1] Primary action  [2] Secondary action  [3] Language</text>
+</svg>

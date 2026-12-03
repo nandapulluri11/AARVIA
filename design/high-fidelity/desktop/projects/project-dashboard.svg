@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" fill="none">
+  <defs>
+    <filter id="shadow-sm" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.30"/>
+    </filter>
+    <linearGradient id="progress-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563FF"/>
+      <stop offset="100%" stop-color="#06D6FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="900" fill="#0B1B3B"/>
+
+  <!-- SIDEBAR (260px, #07152E) -->
+  <rect x="0" y="0" width="260" height="900" fill="#07152E"/>
+  <line x1="260" y1="0" x2="260" y2="900" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+  <g transform="translate(20, 16) scale(0.28)">
+    <path d="M 26 104 C 34 74, 48 44, 58 28 Q 64 16, 70 30 C 80 48, 94 76, 102 104" stroke="#2563FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 40 76 C 54 72, 68 71, 86 75" stroke="#2563FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 52 32 Q 64 12, 76 32" stroke="#06D6FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="64" y="40" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="2.5" fill="#FFFFFF">AARVIA</text>
+
+  <g transform="translate(12, 76)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Home</text></g>
+  <g transform="translate(12, 120)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">AI Companion</text></g>
+  <g transform="translate(12, 162)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" transform="scale(0.83)"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">My Studies</text></g>
+  <g transform="translate(12, 204)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">AI Tutor</text></g>
+  <g transform="translate(12, 246)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Career</text></g>
+
+  <!-- Active: Projects -->
+  <g transform="translate(12, 288)">
+    <rect x="0" y="0" width="236" height="40" rx="10" fill="#122746"/>
+    <rect x="0" y="6" width="3" height="28" rx="1.5" fill="#06D6FF"/>
+    <g transform="translate(16, 10)" stroke="#06D6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" transform="scale(0.83)"/><polyline points="8 6 2 12 8 18" transform="scale(0.83)"/></g>
+    <text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Projects</text>
+  </g>
+
+  <g transform="translate(12, 334)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">My Life</text></g>
+  <g transform="translate(12, 376)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Reminders</text><rect x="198" y="9" width="26" height="22" rx="11" fill="#172D50"/><text x="211" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text></g>
+  <g transform="translate(12, 418)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Memory</text></g>
+  <line x1="20" y1="470" x2="240" y2="470" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <g transform="translate(12, 484)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Settings</text></g>
+
+  <g transform="translate(12, 822)">
+    <rect x="0" y="0" width="236" height="62" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <circle cx="28" cy="31" r="17" fill="#2563FF"/>
+    <text x="28" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NK</text>
+    <text x="56" y="27" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Nanda Kishore</text>
+    <text x="56" y="45" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">3rd Year · CSE · Sem 5</text>
+  </g>
+
+  <!-- TOP BAR -->
+  <rect x="260" y="0" width="1180" height="64" fill="#0B1B3B"/>
+  <line x1="260" y1="64" x2="1440" y2="64" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="292" y="38" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Project Assistant</text>
+
+  <text x="468" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Overview</text>
+  <rect x="468" y="61" width="58" height="3" rx="1.5" fill="#06D6FF"/>
+  <text x="552" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#B8C9E3">Milestones</text>
+  <text x="644" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#B8C9E3">Task Board</text>
+  <text x="742" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#B8C9E3">Tech Stack</text>
+  <text x="836" y="38" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#B8C9E3">Documentation</text>
+
+  <rect x="1214" y="14" width="64" height="36" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="1246" y="37" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">EN</text>
+  <rect x="1290" y="14" width="36" height="36" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <g transform="translate(1300, 24)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" transform="scale(0.70)"/><path d="M13.73 21a2 2 0 0 1-3.46 0" transform="scale(0.70)"/></g>
+  <circle cx="1316" cy="24" r="4" fill="#06D6FF"/>
+  <circle cx="1356" cy="32" r="18" fill="#2563FF" stroke="#06D6FF" stroke-opacity="0.50" stroke-width="1.5"/>
+  <text x="1356" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NK</text>
+
+  <!-- PAGE HEADER -->
+  <text x="292" y="106" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">Active Projects</text>
+  <text x="292" y="130" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">2 active academic &amp; portfolio projects · 14 tasks completed · 75% overall milestone progress</text>
+  <rect x="1264" y="88" width="144" height="40" rx="10" fill="#2563FF" filter="url(#shadow-sm)"/>
+  <text x="1336" y="113" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ New Project</text>
+
+  <!-- ACTIVE PROJECT CARDS (2 COLUMNS × 546px) -->
+  <!-- Project 1: AI Study Assistant -->
+  <g transform="translate(292, 152)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="546" height="210" rx="16" fill="#122746" stroke="#06D6FF" stroke-opacity="0.40" stroke-width="1.5"/>
+    <rect x="0" y="14" width="4" height="182" rx="2" fill="#06D6FF"/>
+    <text x="24" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">AI Study Assistant</text>
+    <rect x="412" y="18" width="110" height="24" rx="6" fill="#0C1A5E" fill-opacity="0.80"/>
+    <text x="467" y="34" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF" text-anchor="middle">● Selected</text>
+    <text x="24" y="58" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Semester 5 Mini Project · Solo Build</text>
+
+    <text x="24" y="92" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Milestone completion</text>
+    <text x="522" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="end">68%</text>
+    <rect x="24" y="102" width="498" height="8" rx="4" fill="#172D50"/>
+    <rect x="24" y="102" width="339" height="8" rx="4" fill="url(#progress-grad)"/>
+
+    <!-- Tech Stack Pills -->
+    <rect x="24" y="126" width="64" height="24" rx="6" fill="#172D50"/><text x="56" y="142" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">React</text>
+    <rect x="96" y="126" width="76" height="24" rx="6" fill="#172D50"/><text x="134" y="142" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">FastAPI</text>
+    <rect x="180" y="126" width="72" height="24" rx="6" fill="#172D50"/><text x="216" y="142" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">Python</text>
+    <rect x="260" y="126" width="94" height="24" rx="6" fill="#172D50"/><text x="307" y="142" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">PostgreSQL</text>
+
+    <text x="24" y="182" font-family="Inter, sans-serif" font-size="12" fill="#FCD34D">⚠ Next milestone: Quiz &amp; Flashcard API (Due 12 Dec)</text>
+  </g>
+
+  <!-- Project 2: Student Portal -->
+  <g transform="translate(862, 152)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="546" height="210" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="14" width="4" height="182" rx="2" fill="#4ADE80"/>
+    <text x="24" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Student Portal Redesign</text>
+    <rect x="424" y="18" width="98" height="24" rx="6" fill="#052E16" fill-opacity="0.70"/>
+    <text x="473" y="34" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4ADE80" text-anchor="middle">✓ On Track</text>
+    <text x="24" y="58" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Team Project · 3 Contributors</text>
+
+    <text x="24" y="92" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Milestone completion</text>
+    <text x="522" y="92" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="end">82%</text>
+    <rect x="24" y="102" width="498" height="8" rx="4" fill="#172D50"/>
+    <rect x="24" y="102" width="408" height="8" rx="4" fill="#4ADE80"/>
+
+    <!-- Tech Stack Pills -->
+    <rect x="24" y="126" width="76" height="24" rx="6" fill="#172D50"/><text x="62" y="142" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">Next.js</text>
+    <rect x="108" y="126" width="84" height="24" rx="6" fill="#172D50"/><text x="150" y="142" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">Tailwind</text>
+    <rect x="200" y="126" width="54" height="24" rx="6" fill="#172D50"/><text x="227" y="142" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">SQL</text>
+    <rect x="262" y="126" width="54" height="24" rx="6" fill="#172D50"/><text x="289" y="142" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">Git</text>
+
+    <text x="24" y="182" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Next milestone: Final Demo &amp; Viva Report (18 Dec)</text>
+  </g>
+
+  <!-- BOTTOM SECTION: MILESTONES & TASK BREAKDOWN (640px) + TECH & DOCS ASSISTANT (452px) -->
+  <g transform="translate(292, 386)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="640" height="488" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <text x="24" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF">Milestones &amp; Task Breakdown — AI Study Assistant</text>
+    <text x="616" y="34" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF" text-anchor="end">+ Add Task</text>
+
+    <!-- Milestone 1 -->
+    <g transform="translate(24, 58)">
+      <rect x="0" y="0" width="592" height="82" rx="12" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+      <rect x="16" y="18" width="18" height="18" rx="4" fill="#2563FF"/>
+      <polyline points="20 27 24 31 30 23" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="46" y="32" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">M1: Database Schema &amp; Auth Flow</text>
+      <text x="46" y="56" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">4/4 tasks completed · PostgreSQL tables + JWT auth</text>
+      <rect x="478" y="20" width="98" height="24" rx="6" fill="#052E16" fill-opacity="0.70"/>
+      <text x="527" y="36" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#4ADE80" text-anchor="middle">✓ Completed</text>
+    </g>
+
+    <!-- Milestone 2 -->
+    <g transform="translate(24, 152)">
+      <rect x="0" y="0" width="592" height="82" rx="12" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+      <rect x="16" y="18" width="18" height="18" rx="4" fill="#2563FF"/>
+      <polyline points="20 27 24 31 30 23" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="46" y="32" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">M2: PDF Upload &amp; Notes Parser</text>
+      <text x="46" y="56" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">3/3 tasks completed · Chunking &amp; text extraction</text>
+      <rect x="478" y="20" width="98" height="24" rx="6" fill="#052E16" fill-opacity="0.70"/>
+      <text x="527" y="36" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#4ADE80" text-anchor="middle">✓ Completed</text>
+    </g>
+
+    <!-- Milestone 3 (In Progress) -->
+    <g transform="translate(24, 246)">
+      <rect x="0" y="0" width="592" height="114" rx="12" fill="#172D50" stroke="#06D6FF" stroke-opacity="0.35" stroke-width="1"/>
+      <rect x="16" y="18" width="18" height="18" rx="4" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5"/>
+      <text x="46" y="32" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">M3: Quiz &amp; Flashcard API Endpoints</text>
+      <rect x="456" y="16" width="120" height="24" rx="6" fill="#451A03" fill-opacity="0.70"/>
+      <text x="516" y="32" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FCD34D" text-anchor="middle">⚠ Due 12 Dec</text>
+      <text x="46" y="58" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">• Build FastAPI /quiz/generate endpoint (In progress)</text>
+      <text x="46" y="78" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">• Add React flashcard flip component &amp; score state</text>
+      <text x="46" y="98" font-family="Inter, sans-serif" font-size="12" fill="#06D6FF">2 of 4 subtasks complete</text>
+    </g>
+
+    <!-- Milestone 4 -->
+    <g transform="translate(24, 374)">
+      <rect x="0" y="0" width="592" height="82" rx="12" fill="#172D50" fill-opacity="0.65" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+      <rect x="16" y="18" width="18" height="18" rx="4" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1.5"/>
+      <text x="46" y="32" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">M4: Testing, Accessibility &amp; Viva Demo</text>
+      <text x="46" y="56" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">0/3 tasks · Scheduled for 13–17 Dec</text>
+      <rect x="478" y="20" width="98" height="24" rx="6" fill="#122746"/>
+      <text x="527" y="36" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#B8C9E3" text-anchor="middle">Upcoming</text>
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN: TECH STACK + DOCUMENTATION ASSISTANT -->
+  <g transform="translate(956, 386)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="452" height="220" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <text x="24" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF">Technology Stack</text>
+    <text x="428" y="34" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF" text-anchor="end">Edit stack</text>
+
+    <rect x="24" y="54" width="404" height="44" rx="10" fill="#172D50"/>
+    <text x="38" y="81" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF">Frontend:</text>
+    <text x="116" y="81" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">React 19 · TypeScript · Tailwind</text>
+
+    <rect x="24" y="106" width="404" height="44" rx="10" fill="#172D50"/>
+    <text x="38" y="133" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF">Backend:</text>
+    <text x="116" y="133" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">FastAPI · Python 3.12 · Pydantic</text>
+
+    <rect x="24" y="158" width="404" height="44" rx="10" fill="#172D50"/>
+    <text x="38" y="185" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF">Database:</text>
+    <text x="116" y="185" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">PostgreSQL · Git &amp; GitHub Actions</text>
+  </g>
+
+  <g transform="translate(956, 626)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="452" height="248" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="14" width="4" height="220" rx="2" fill="#06D6FF"/>
+    <text x="24" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF">Documentation Assistant</text>
+    <rect x="304" y="18" width="124" height="24" rx="6" fill="#0C1A5E" fill-opacity="0.80"/>
+    <text x="366" y="34" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#60A5FA" text-anchor="middle">ℹ AI-Assisted</text>
+
+    <text x="24" y="64" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Generate project docs from your milestones &amp; stack.</text>
+    <text x="24" y="84" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Drafts are previewed for your approval before saving.</text>
+
+    <rect x="24" y="102" width="404" height="72" rx="10" fill="#172D50"/>
+    <text x="38" y="126" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">• README.md &amp; Setup Guide (Ready to draft)</text>
+    <text x="38" y="148" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">• Semester 5 Viva Architecture Summary</text>
+
+    <rect x="24" y="190" width="212" height="38" rx="10" fill="#2563FF"/>
+    <text x="130" y="214" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Draft README Preview</text>
+
+    <rect x="248" y="190" width="180" height="38" rx="10" fill="transparent" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="338" y="214" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">Ask Project AI</text>
+  </g>
+</svg>

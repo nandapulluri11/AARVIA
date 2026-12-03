@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" fill="none">
+  <rect width="1440" height="900" fill="#0B1B3B"/>
+
+  <!-- Header -->
+  <text x="48" y="52" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">AI Companion — Modals &amp; Voice Interaction States</text>
+  <text x="48" y="76" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">Clear Chat Confirmation · Edit Study Session Times · Voice Recording, Processing &amp; Unavailable States</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- 1. CLEAR CHAT CONFIRMATION DIALOG (Top Left)                        -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <g transform="translate(48, 108)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF">1. CLEAR CHAT CONFIRMATION DIALOG</text>
+    <rect x="0" y="16" width="540" height="248" rx="20" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+    <rect x="28" y="42" width="40" height="40" rx="12" fill="#450A0A" fill-opacity="0.80"/>
+    <text x="48" y="68" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#F87171" text-anchor="middle">!</text>
+
+    <text x="84" y="58" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Clear this conversation?</text>
+    <text x="84" y="80" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">This removes all messages in "Study plan for DBMS exam".</text>
+
+    <rect x="28" y="106" width="484" height="58" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <text x="44" y="130" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">ℹ Your saved Personal Memory and approved Planner tasks</text>
+    <text x="44" y="150" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">will not be deleted. This action cannot be undone.</text>
+
+    <rect x="236" y="188" width="120" height="42" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="296" y="214" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Cancel</text>
+
+    <rect x="368" y="188" width="144" height="42" rx="10" fill="#EF4444"/>
+    <text x="440" y="214" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Clear Chat</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- 2. EDIT STUDY SESSION TIMES MODAL (Right)                           -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <g transform="translate(636, 108)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF">2. EDIT TIMES INTERFACE (BEFORE APPROVAL)</text>
+    <rect x="0" y="16" width="756" height="420" rx="20" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+    <text x="28" y="54" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Edit Study Session Times</text>
+    <text x="28" y="76" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Adjust dates, start times, or durations before adding to your Study Planner.</text>
+
+    <!-- Editable Rows -->
+    <g transform="translate(28, 100)">
+      <rect x="0" y="0" width="700" height="46" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+      <text x="16" y="28" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF">Day 1</text>
+      <text x="72" y="28" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">ER Diagrams &amp; Relational Model</text>
+      <rect x="410" y="8" width="98" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="459" y="27" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" text-anchor="middle">4 Dec</text>
+      <rect x="518" y="8" width="96" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="566" y="27" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" text-anchor="middle">7:00 PM</text>
+      <rect x="624" y="8" width="64" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="656" y="27" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">45m</text>
+    </g>
+
+    <g transform="translate(28, 154)">
+      <rect x="0" y="0" width="700" height="46" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+      <text x="16" y="28" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF">Day 2</text>
+      <text x="72" y="28" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">SQL Queries, Subqueries &amp; Joins</text>
+      <rect x="410" y="8" width="98" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="459" y="27" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" text-anchor="middle">5 Dec</text>
+      <rect x="518" y="8" width="96" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="566" y="27" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" text-anchor="middle">7:00 PM</text>
+      <rect x="624" y="8" width="64" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="656" y="27" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">45m</text>
+    </g>
+
+    <g transform="translate(28, 208)">
+      <rect x="0" y="0" width="700" height="46" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+      <text x="16" y="28" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF">Day 3</text>
+      <text x="72" y="28" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">Normalization (1NF–BCNF)</text>
+      <rect x="410" y="8" width="98" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="459" y="27" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" text-anchor="middle">6 Dec</text>
+      <rect x="518" y="8" width="96" height="30" rx="6" fill="#0B1B3B" stroke="#2563FF" stroke-width="1.5"/>
+      <text x="566" y="27" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF" text-anchor="middle">8:00 PM</text>
+      <rect x="624" y="8" width="64" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="656" y="27" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">60m</text>
+    </g>
+
+    <g transform="translate(28, 262)">
+      <rect x="0" y="0" width="700" height="46" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+      <text x="16" y="28" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF">Day 4–5</text>
+      <text x="72" y="28" font-family="Inter, sans-serif" font-size="13" fill="#FFFFFF">Transactions + Timed Mock Quiz</text>
+      <rect x="410" y="8" width="98" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="459" y="27" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" text-anchor="middle">7–8 Dec</text>
+      <rect x="518" y="8" width="96" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="566" y="27" font-family="Inter, sans-serif" font-size="12" fill="#FFFFFF" text-anchor="middle">7:00 PM</text>
+      <rect x="624" y="8" width="64" height="30" rx="6" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+      <text x="656" y="27" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">45m</text>
+    </g>
+
+    <!-- Footer Buttons -->
+    <rect x="412" y="370" width="110" height="42" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="467" y="396" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Cancel</text>
+
+    <rect x="534" y="370" width="194" height="42" rx="10" fill="#2563FF"/>
+    <text x="631" y="396" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Save &amp; Approve Plan</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- 3. VOICE INTERACTION STATES (Bottom Row)                            -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <text x="48" y="592" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF">3. VOICE INPUT STATES (RECORDING · PROCESSING · UNAVAILABLE)</text>
+
+  <!-- State A: Recording -->
+  <g transform="translate(48, 612)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">A. Voice Recording Active</text>
+    <rect x="0" y="14" width="1344" height="64" rx="16" fill="#122746" stroke="#06D6FF" stroke-width="1.5"/>
+    <circle cx="34" cy="46" r="10" fill="#EF4444"/>
+    <text x="54" y="51" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Listening… 0:08</text>
+    <!-- Waveform bars -->
+    <rect x="200" y="36" width="4" height="20" rx="2" fill="#06D6FF"/>
+    <rect x="210" y="28" width="4" height="36" rx="2" fill="#06D6FF"/>
+    <rect x="220" y="32" width="4" height="28" rx="2" fill="#2563FF"/>
+    <rect x="230" y="24" width="4" height="44" rx="2" fill="#06D6FF"/>
+    <rect x="240" y="34" width="4" height="24" rx="2" fill="#2563FF"/>
+    <rect x="250" y="30" width="4" height="32" rx="2" fill="#06D6FF"/>
+    <text x="280" y="51" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">"Remind me to revise DBMS normalization tonight at 8 PM…"</text>
+    <rect x="1096" y="26" width="96" height="40" rx="10" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+    <text x="1144" y="51" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">Cancel</text>
+    <rect x="1204" y="26" width="124" height="40" rx="10" fill="#2563FF"/>
+    <text x="1266" y="51" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Stop &amp; Send</text>
+  </g>
+
+  <!-- State B: Processing -->
+  <g transform="translate(48, 704)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">B. Voice Processing / Transcribing</text>
+    <rect x="0" y="14" width="1344" height="64" rx="16" fill="#122746" stroke="#2563FF" stroke-opacity="0.60" stroke-width="1.5"/>
+    <circle cx="34" cy="46" r="10" stroke="#06D6FF" stroke-width="2.5" stroke-dasharray="42 20"/>
+    <text x="56" y="51" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#06D6FF">Transcribing your voice message…</text>
+    <rect x="1204" y="26" width="124" height="40" rx="10" fill="#1E3A5F"/>
+    <text x="1266" y="51" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#B8C9E3" text-anchor="middle">Processing…</text>
+  </g>
+
+  <!-- State C: Unavailable -->
+  <g transform="translate(48, 796)">
+    <text x="0" y="0" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">C. Voice Unavailable (Permission Denied / Unsupported)</text>
+    <rect x="0" y="14" width="1344" height="64" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <rect x="16" y="28" width="276" height="36" rx="8" fill="#451A03" fill-opacity="0.70"/>
+    <text x="154" y="51" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FCD34D" text-anchor="middle">⚠ Mic unavailable — enable in browser</text>
+    <text x="312" y="51" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">Type your message here instead…</text>
+    <rect x="1204" y="26" width="124" height="40" rx="10" fill="#2563FF"/>
+    <text x="1266" y="51" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Send →</text>
+  </g>
+</svg>

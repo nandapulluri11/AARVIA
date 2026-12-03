@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" fill="none">
+  <rect width="390" height="844" fill="#0B1B3B"/>
+  <rect x="0" y="0" width="390" height="44" fill="#07152E"/>
+  <text x="20" y="28" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">9:41</text>
+  <text x="370" y="28" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="end">5G · 100%</text>
+
+  <rect x="0" y="44" width="390" height="56" fill="#07152E"/>
+  <line x1="0" y1="100" x2="390" y2="100" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="16" y="78" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Profile &amp; Memory</text>
+
+  <!-- Profile Header -->
+  <rect x="16" y="116" width="358" height="86" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="52" cy="159" r="24" fill="#2563FF"/><text x="52" y="165" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">NK</text>
+  <text x="88" y="152" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Nanda Kishore</text>
+  <text x="88" y="172" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">3rd Year · CSE · Semester 5</text>
+
+  <!-- Personal Memory Section -->
+  <text x="16" y="234" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Personal Memory (24)</text>
+  <text x="374" y="234" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4ADE80" text-anchor="end">● Active</text>
+
+  <rect x="16" y="248" width="358" height="74" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="30" y="274" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Struggling with DBMS Normalization</text>
+  <text x="30" y="294" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Academic · Edit / Delete</text>
+
+  <rect x="16" y="332" width="358" height="74" rx="12" fill="#0E2040" stroke="#FFFFFF" stroke-opacity="0.10" stroke-dasharray="4,3" stroke-width="1"/>
+  <text x="30" y="358" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Preferred study time: 9–11 PM</text>
+  <text x="30" y="378" font-family="Inter, sans-serif" font-size="12" fill="#FCD34D">⚠ Disabled · Tap to Enable</text>
+
+  <!-- Settings Controls -->
+  <text x="16" y="440" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Settings &amp; Privacy</text>
+
+  <rect x="16" y="454" width="358" height="52" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="30" y="485" font-family="Inter, sans-serif" font-size="14" fill="#FFFFFF">Language</text>
+  <text x="358" y="485" font-family="Inter, sans-serif" font-size="13" fill="#06D6FF" text-anchor="end">English ▾</text>
+
+  <rect x="16" y="514" width="358" height="52" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="30" y="545" font-family="Inter, sans-serif" font-size="14" fill="#FFFFFF">Personal Memory</text>
+  <rect x="312" y="528" width="44" height="24" rx="12" fill="#2563FF"/><circle cx="344" cy="540" r="9" fill="#FFFFFF"/>
+
+  <rect x="16" y="574" width="358" height="52" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="30" y="605" font-family="Inter, sans-serif" font-size="14" fill="#FFFFFF">Export My Data (JSON)</text>
+  <text x="358" y="605" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="end">→</text>
+
+  <rect x="16" y="642" width="358" height="44" rx="10" fill="#450A0A" fill-opacity="0.70" stroke="#F87171" stroke-opacity="0.40" stroke-width="1"/>
+  <text x="195" y="669" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#F87171" text-anchor="middle">Delete Account</text>
+
+  <!-- 5-item Bottom Nav (Profile active) -->
+  <rect x="0" y="772" width="390" height="72" fill="#07152E"/>
+  <line x1="0" y1="772" x2="390" y2="772" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="39" y="814" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3" text-anchor="middle">Home</text>
+  <text x="117" y="814" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3" text-anchor="middle">Chat</text>
+  <text x="195" y="814" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3" text-anchor="middle">Planner</text>
+  <text x="273" y="814" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3" text-anchor="middle">Growth</text>
+  <circle cx="351" cy="792" r="4" fill="#06D6FF"/><text x="351" y="814" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#06D6FF" text-anchor="middle">Profile</text>
+  <rect x="135" y="832" width="120" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.30"/>
+</svg>

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" width="1024" height="768" font-family="Inter, Arial, sans-serif">
+  <rect width="1024" height="768" fill="#F0F0F0"/>
+  <text x="8" y="14" font-size="10" fill="#888">DASH-01 · Dashboard · Tablet 1024×768</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SIDEBAR — icon-only collapsed (64px) -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="0" y="0" width="64" height="768" fill="#D8D8D8"/>
+
+  <!-- Logo icon -->
+  <rect x="14" y="14" width="36" height="36" rx="8" fill="#B0B0B0"/>
+  <text x="32" y="36" font-size="9" fill="#888" text-anchor="middle">A</text>
+
+  <!-- Nav icons (icon only) -->
+  <rect x="20" y="72" width="24" height="24" rx="6" fill="#B0B0B0"/>
+  <rect x="20" y="108" width="24" height="24" rx="6" fill="#A0A0A0"/>
+  <!-- Active: Studies -->
+  <rect x="14" y="140" width="36" height="36" rx="8" fill="#B8B8B8"/>
+  <rect x="14" y="140" width="3" height="36" rx="2" fill="#404040"/>
+  <rect x="22" y="148" width="20" height="20" rx="4" fill="#808080"/>
+  <rect x="20" y="188" width="24" height="24" rx="6" fill="#A0A0A0"/>
+  <rect x="20" y="224" width="24" height="24" rx="6" fill="#A0A0A0"/>
+  <rect x="20" y="260" width="24" height="24" rx="6" fill="#A0A0A0"/>
+  <rect x="20" y="296" width="24" height="24" rx="6" fill="#A0A0A0"/>
+  <rect x="20" y="332" width="24" height="24" rx="6" fill="#A0A0A0"/>
+  <rect x="20" y="368" width="24" height="24" rx="6" fill="#A0A0A0"/>
+
+  <!-- Expand sidebar button -->
+  <rect x="20" y="720" width="24" height="24" rx="6" fill="#C0C0C0"/>
+  <text x="32" y="736" font-size="12" fill="#888" text-anchor="middle">→</text>
+  <text x="8" y="756" font-size="9" fill="#888">[1] Expand sidebar</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- TOP BAR -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="64" y="0" width="960" height="56" fill="#E8E8E8"/>
+  <text x="80" y="34" font-size="17" font-weight="700" fill="#1A1A1A">Dashboard</text>
+  <!-- Search -->
+  <rect x="480" y="12" width="280" height="32" rx="16" fill="#D8D8D8"/>
+  <text x="500" y="32" font-size="13" fill="#A0A0A0">Search…</text>
+  <!-- Notification + avatar -->
+  <rect x="900" y="14" width="24" height="24" rx="6" fill="#C0C0C0"/>
+  <rect x="936" y="12" width="32" height="32" rx="16" fill="#A0A0A0"/>
+  <text x="952" y="32" font-size="11" fill="#888" text-anchor="middle">NK</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- MAIN CONTENT — 2 column layout -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+
+  <!-- Greeting -->
+  <text x="80" y="88" font-size="20" font-weight="700" fill="#1A1A1A">Good morning, Nanda 👋</text>
+  <text x="80" y="108" font-size="13" fill="#606060">Wednesday · Semester 5 · 3 exams coming up</text>
+
+  <!-- AI Entry Point -->
+  <rect x="80" y="124" width="888" height="52" rx="26" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="92" y="136" width="24" height="24" rx="12" fill="#C0C0C0"/>
+  <text x="104" y="152" font-size="8" fill="#888" text-anchor="middle">AI</text>
+  <text x="124" y="154" font-size="14" fill="#C0C0C0">Ask AARVIA anything…</text>
+  <rect x="940" y="136" width="24" height="24" rx="12" fill="#D0D0D0"/>
+  <text x="952" y="152" font-size="11" fill="#888" text-anchor="middle">🎤</text>
+  <text x="80" y="188" font-size="10" fill="#888">[7] → AI-02 Chat Interface</text>
+
+  <!-- Stats row (4 cards, 2-column adapted) -->
+  <!-- Row 1 -->
+  <rect x="80" y="200" width="210" height="88" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="92" y="212" width="18" height="18" rx="4" fill="#C0C0C0"/>
+  <text x="92" y="248" font-size="20" font-weight="700" fill="#1A1A1A">68%</text>
+  <text x="92" y="264" font-size="12" fill="#606060">Study Progress</text>
+  <rect x="92" y="272" width="182" height="6" rx="3" fill="#E0E0E0"/>
+  <rect x="92" y="272" width="124" height="6" rx="3" fill="#808080"/>
+
+  <rect x="302" y="200" width="210" height="88" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="314" y="212" width="18" height="18" rx="4" fill="#C0C0C0"/>
+  <text x="314" y="248" font-size="20" font-weight="700" fill="#1A1A1A">4</text>
+  <text x="314" y="264" font-size="12" fill="#606060">Pending Assignments</text>
+  <text x="314" y="280" font-size="11" fill="#888">2 due this week</text>
+
+  <rect x="524" y="200" width="210" height="88" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="536" y="212" width="18" height="18" rx="4" fill="#C0C0C0"/>
+  <text x="536" y="248" font-size="20" font-weight="700" fill="#1A1A1A">3</text>
+  <text x="536" y="264" font-size="12" fill="#606060">Upcoming Exams</text>
+  <text x="536" y="280" font-size="11" fill="#888">Next in 5 days</text>
+
+  <rect x="746" y="200" width="222" height="88" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="758" y="212" width="18" height="18" rx="4" fill="#C0C0C0"/>
+  <text x="758" y="248" font-size="20" font-weight="700" fill="#1A1A1A">42%</text>
+  <text x="758" y="264" font-size="12" fill="#606060">Career Progress</text>
+  <text x="758" y="280" font-size="11" fill="#888">Full Stack Dev</text>
+
+  <!-- ─── Two-column content ─── -->
+  <!-- Left column: Today's Tasks -->
+  <rect x="80" y="308" width="440" height="260" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="96" y="332" font-size="15" font-weight="600" fill="#1A1A1A">Today's Tasks</text>
+  <text x="500" y="332" font-size="12" fill="#606060" text-anchor="end">View all</text>
+
+  <rect x="96" y="344" width="14" height="14" rx="4" fill="#C0C0C0"/>
+  <text x="118" y="356" font-size="13" fill="#1A1A1A">Complete OS Assignment</text>
+  <text x="500" y="356" font-size="11" fill="#888" text-anchor="end">5pm</text>
+  <line x1="96" y1="368" x2="504" y2="368" stroke="#F0F0F0" stroke-width="1"/>
+
+  <rect x="96" y="378" width="14" height="14" rx="4" fill="#C0C0C0"/>
+  <text x="118" y="390" font-size="13" fill="#1A1A1A">Read DBMS Chapter 7</text>
+  <line x1="96" y1="402" x2="504" y2="402" stroke="#F0F0F0" stroke-width="1"/>
+
+  <rect x="96" y="412" width="14" height="14" rx="4" fill="#A0A0A0"/>
+  <text x="96" y="412" font-size="13" fill="#A0A0A0">✓</text>
+  <text x="118" y="424" font-size="13" fill="#A0A0A0" text-decoration="line-through">Submit project proposal</text>
+  <line x1="96" y1="436" x2="504" y2="436" stroke="#F0F0F0" stroke-width="1"/>
+
+  <rect x="96" y="446" width="14" height="14" rx="4" fill="#C0C0C0"/>
+  <text x="118" y="458" font-size="13" fill="#1A1A1A">Practice interview questions</text>
+  <line x1="96" y1="470" x2="504" y2="470" stroke="#F0F0F0" stroke-width="1"/>
+
+  <text x="96" y="496" font-size="13" fill="#606060">+ Add task</text>
+  <text x="96" y="556" font-size="10" fill="#888">[1] Checkbox → complete  [2] "View all" → PLM-01</text>
+
+  <!-- Right column: Upcoming Exams + AI Suggestion -->
+  <rect x="536" y="308" width="432" height="120" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="552" y="332" font-size="15" font-weight="600" fill="#1A1A1A">Next Exam</text>
+  <rect x="552" y="344" width="400" height="64" rx="8" fill="#F0F0F0"/>
+  <text x="568" y="364" font-size="14" font-weight="600" fill="#1A1A1A">DBMS — Unit Test 2</text>
+  <text x="568" y="382" font-size="12" fill="#606060">9 December · 10:00 AM</text>
+  <rect x="876" y="352" width="64" height="24" rx="6" fill="#D0D0D0"/>
+  <text x="908" y="369" font-size="12" font-weight="600" fill="#1A1A1A" text-anchor="middle">5 days</text>
+  <text x="552" y="420" font-size="10" fill="#888">[3] → STU-09 Exam Detail</text>
+
+  <!-- AI Suggestion -->
+  <rect x="536" y="440" width="432" height="128" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <rect x="536" y="440" width="4" height="128" rx="2" fill="#A0A0A0"/>
+  <rect x="548" y="452" width="20" height="20" rx="10" fill="#C0C0C0"/>
+  <text x="558" y="466" font-size="8" fill="#888" text-anchor="middle">AI</text>
+  <text x="576" y="462" font-size="13" font-weight="600" fill="#1A1A1A">AARVIA suggests</text>
+  <text x="548" y="484" font-size="13" fill="#404040">DBMS exam in 5 days. Want me to create</text>
+  <text x="548" y="500" font-size="13" fill="#404040">a study plan?</text>
+  <rect x="548" y="516" width="120" height="32" rx="8" fill="#404040"/>
+  <text x="608" y="537" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Create Plan</text>
+  <rect x="680" y="516" width="80" height="32" rx="8" fill="none" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="720" y="537" font-size="13" fill="#404040" text-anchor="middle">Dismiss</text>
+  <text x="536" y="580" font-size="10" fill="#888">[7] "Create Plan" → AI-04 Action Approval</text>
+
+  <!-- Study Progress (full width bottom) -->
+  <rect x="80" y="588" width="888" height="140" rx="12" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="96" y="612" font-size="15" font-weight="600" fill="#1A1A1A">Study Progress</text>
+  <text x="948" y="612" font-size="12" fill="#606060" text-anchor="end">My Studies [5]</text>
+
+  <!-- 4 subjects in 2 rows of 2 -->
+  <text x="96" y="638" font-size="13" fill="#1A1A1A">DBMS</text>
+  <rect x="160" y="628" width="240" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="160" y="628" width="168" height="8" rx="4" fill="#808080"/>
+  <text x="408" y="638" font-size="12" fill="#606060" text-anchor="end">70%</text>
+
+  <text x="460" y="638" font-size="13" fill="#1A1A1A">OS</text>
+  <rect x="500" y="628" width="240" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="500" y="628" width="120" height="8" rx="4" fill="#808080"/>
+  <text x="748" y="638" font-size="12" fill="#606060" text-anchor="end">50%</text>
+
+  <text x="96" y="668" font-size="13" fill="#1A1A1A">CN</text>
+  <rect x="160" y="658" width="240" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="160" y="658" width="192" height="8" rx="4" fill="#808080"/>
+  <text x="408" y="668" font-size="12" fill="#606060" text-anchor="end">80%</text>
+
+  <text x="460" y="668" font-size="13" fill="#1A1A1A">Maths</text>
+  <rect x="500" y="658" width="240" height="8" rx="4" fill="#E0E0E0"/>
+  <rect x="500" y="658" width="72" height="8" rx="4" fill="#808080"/>
+  <text x="748" y="668" font-size="12" fill="#606060" text-anchor="end">30%</text>
+
+  <text x="96" y="716" font-size="10" fill="#888">[5] "My Studies" → STU-01  Note: tablet uses 2-col layout, no right panel</text>
+</svg>

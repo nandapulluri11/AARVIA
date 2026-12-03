@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" width="1280" height="900" font-family="Inter, Arial, sans-serif">
+  <rect width="1280" height="900" fill="#F0F0F0"/>
+  <text x="16" y="16" font-size="11" fill="#888">AI-04 · Action Approval · Desktop 1280×900</text>
+
+  <!-- Background (chat screen dimmed) -->
+  <rect x="0" y="0" width="1280" height="900" fill="#E0E0E0" opacity="0.6"/>
+
+  <!-- Sidebar (dimmed) -->
+  <rect x="0" y="0" width="260" height="900" fill="#C8C8C8"/>
+  <text x="130" y="450" font-size="13" fill="#A0A0A0" text-anchor="middle">[ Sidebar ]</text>
+
+  <!-- Chat area (dimmed) -->
+  <rect x="260" y="0" width="1020" height="900" fill="#D8D8D8"/>
+  <text x="770" y="200" font-size="14" fill="#A0A0A0" text-anchor="middle">[ Chat interface — dimmed behind modal ]</text>
+
+  <!-- Modal overlay scrim -->
+  <rect x="0" y="0" width="1280" height="900" fill="#1A1A1A" opacity="0.5"/>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- ACTION APPROVAL MODAL -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="390" y="200" width="500" height="440" rx="24" fill="#FFFFFF"/>
+
+  <!-- Modal header -->
+  <rect x="390" y="200" width="500" height="4" rx="2" fill="#808080"/>
+  <rect x="406" y="220" width="24" height="24" rx="12" fill="#C0C0C0"/>
+  <text x="418" y="236" font-size="9" fill="#888" text-anchor="middle">AI</text>
+  <text x="440" y="232" font-size="13" font-weight="600" fill="#808080">AARVIA wants to…</text>
+  <!-- Close button -->
+  <rect x="854" y="216" width="28" height="28" rx="6" fill="#E8E8E8"/>
+  <text x="868" y="234" font-size="14" fill="#606060" text-anchor="middle">✕</text>
+  <text x="854" y="258" font-size="10" fill="#888">[3] Close → cancel action</text>
+
+  <!-- Action title -->
+  <text x="406" y="276" font-size="20" font-weight="700" fill="#1A1A1A">Create Study Plan</text>
+  <text x="406" y="300" font-size="14" fill="#606060">AARVIA will add the following to your planner:</text>
+
+  <!-- Action details card -->
+  <rect x="406" y="316" width="468" height="200" rx="12" fill="#F4F4F4"/>
+  <text x="422" y="340" font-size="14" font-weight="600" fill="#1A1A1A">5 study sessions for DBMS</text>
+  <line x1="422" y1="352" x2="858" y2="352" stroke="#E0E0E0" stroke-width="1"/>
+
+  <text x="422" y="372" font-size="13" fill="#404040">Day 1 (Today)  ·  ER Diagrams  ·  2 hours</text>
+  <text x="422" y="392" font-size="13" fill="#404040">Day 2 (Thu)    ·  SQL + Joins  ·  2 hours</text>
+  <text x="422" y="412" font-size="13" fill="#404040">Day 3 (Fri)    ·  Normalisation  ·  2 hours</text>
+  <text x="422" y="432" font-size="13" fill="#404040">Day 4 (Sat)    ·  Transactions  ·  2 hours</text>
+  <text x="422" y="452" font-size="13" fill="#404040">Day 5 (Sun)    ·  Revision  ·  1.5 hours</text>
+
+  <line x1="422" y1="468" x2="858" y2="468" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="422" y="488" font-size="13" fill="#606060">+ 5 reminders will be set for each session</text>
+  <text x="422" y="504" font-size="11" fill="#888">[3] Details shown before any action is taken</text>
+
+  <!-- Footer buttons -->
+  <rect x="406" y="536" width="220" height="48" rx="10" fill="none" stroke="#C0C0C0" stroke-width="1"/>
+  <text x="516" y="565" font-size="15" font-weight="600" fill="#404040" text-anchor="middle">Cancel</text>
+  <text x="406" y="596" font-size="10" fill="#888">[2] Cancel → action not taken, modal closes</text>
+
+  <rect x="654" y="536" width="220" height="48" rx="10" fill="#404040"/>
+  <text x="764" y="565" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Add to Planner ✓</text>
+  <text x="654" y="596" font-size="10" fill="#888">[1] Approve → executes action, shows result in chat</text>
+
+  <!-- Annotation callouts -->
+  <text x="406" y="628" font-size="12" fill="#606060">Key rules shown here:</text>
+  <text x="406" y="648" font-size="11" fill="#888">• Action is never executed before this approval</text>
+  <text x="406" y="664" font-size="11" fill="#888">• Exact details of what will happen are shown</text>
+  <text x="406" y="680" font-size="11" fill="#888">• Cancel always available — no dark patterns</text>
+  <text x="406" y="696" font-size="11" fill="#888">• If action fails after approval → error shown in chat, not false success</text>
+</svg>

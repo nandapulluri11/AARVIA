@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" fill="none">
+  <defs>
+    <filter id="shadow-sm" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.30"/>
+    </filter>
+    <linearGradient id="ai-border-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563FF" stop-opacity="0.70"/>
+      <stop offset="50%" stop-color="#06D6FF" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#2563FF" stop-opacity="0.40"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="900" fill="#0B1B3B"/>
+
+  <!-- SIDEBAR (260px, #07152E) -->
+  <rect x="0" y="0" width="260" height="900" fill="#07152E"/>
+  <line x1="260" y1="0" x2="260" y2="900" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+  <g transform="translate(20, 16) scale(0.28)">
+    <path d="M 26 104 C 34 74, 48 44, 58 28 Q 64 16, 70 30 C 80 48, 94 76, 102 104" stroke="#2563FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 40 76 C 54 72, 68 71, 86 75" stroke="#2563FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 52 32 Q 64 12, 76 32" stroke="#06D6FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="64" y="40" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="2.5" fill="#FFFFFF">AARVIA</text>
+
+  <g transform="translate(12, 76)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Home</text></g>
+  <g transform="translate(12, 120)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">AI Companion</text></g>
+  <g transform="translate(12, 162)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" transform="scale(0.83)"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">My Studies</text></g>
+
+  <!-- Active: AI Tutor -->
+  <g transform="translate(12, 204)">
+    <rect x="0" y="0" width="236" height="40" rx="10" fill="#122746"/>
+    <rect x="0" y="6" width="3" height="28" rx="1.5" fill="#06D6FF"/>
+    <g transform="translate(16, 10)" stroke="#06D6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" transform="scale(0.83)"/><path d="M6 12v5c3 3 9 3 12 0v-5" transform="scale(0.83)"/></g>
+    <text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">AI Tutor</text>
+  </g>
+
+  <g transform="translate(12, 250)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Career</text></g>
+  <g transform="translate(12, 292)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" transform="scale(0.83)"/><polyline points="8 6 2 12 8 18" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Projects</text></g>
+  <g transform="translate(12, 334)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">My Life</text></g>
+  <g transform="translate(12, 376)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Reminders</text><rect x="198" y="9" width="26" height="22" rx="11" fill="#172D50"/><text x="211" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text></g>
+  <g transform="translate(12, 418)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Memory</text></g>
+  <line x1="20" y1="470" x2="240" y2="470" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <g transform="translate(12, 484)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Settings</text></g>
+
+  <g transform="translate(12, 822)">
+    <rect x="0" y="0" width="236" height="62" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <circle cx="28" cy="31" r="17" fill="#2563FF"/>
+    <text x="28" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NK</text>
+    <text x="56" y="27" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Nanda Kishore</text>
+    <text x="56" y="45" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">3rd Year · CSE · Sem 5</text>
+  </g>
+
+  <!-- TOP BAR -->
+  <rect x="260" y="0" width="1180" height="64" fill="#0B1B3B"/>
+  <line x1="260" y1="64" x2="1440" y2="64" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="292" y="38" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">AI Tutor</text>
+  <rect x="380" y="20" width="166" height="24" rx="6" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="463" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#06D6FF" text-anchor="middle">Semester 5 Syllabus</text>
+
+  <rect x="1214" y="14" width="64" height="36" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="1246" y="37" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">EN</text>
+  <rect x="1290" y="14" width="36" height="36" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <g transform="translate(1300, 24)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" transform="scale(0.70)"/><path d="M13.73 21a2 2 0 0 1-3.46 0" transform="scale(0.70)"/></g>
+  <circle cx="1316" cy="24" r="4" fill="#06D6FF"/>
+  <circle cx="1356" cy="32" r="18" fill="#2563FF" stroke="#06D6FF" stroke-opacity="0.50" stroke-width="1.5"/>
+  <text x="1356" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NK</text>
+
+  <!-- HERO WELCOME + TOPIC SEARCH -->
+  <g transform="translate(292, 88)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="1116" height="164" rx="20" fill="#122746" stroke="url(#ai-border-grad)" stroke-width="1.5"/>
+    <text x="558" y="44" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">What would you like to learn today?</text>
+    <text x="558" y="70" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3" text-anchor="middle">Ask a concept doubt, upload lecture notes (PDF/DOCX), or practice with quizzes and flashcards.</text>
+
+    <rect x="148" y="92" width="820" height="50" rx="12" fill="#0B1B3B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+    <text x="172" y="122" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">Ask a question about any topic… e.g. "Explain BCNF vs 3NF with an example"</text>
+    <rect x="836" y="99" width="124" height="36" rx="10" fill="#2563FF"/>
+    <text x="898" y="122" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Ask Tutor →</text>
+  </g>
+
+  <!-- 3 MAIN TUTOR MODE CARDS -->
+  <!-- Card 1: Ask a Doubt -->
+  <g transform="translate(292, 276)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="356" height="206" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <circle cx="178" cy="52" r="26" fill="#172D50" stroke="#06D6FF" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="178" y="60" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#06D6FF" text-anchor="middle">?</text>
+    <text x="178" y="106" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Ask a Doubt</text>
+    <text x="178" y="130" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">Step-by-step explanations</text>
+    <text x="178" y="148" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">tailored to your CSE syllabus.</text>
+    <rect x="28" y="160" width="300" height="34" rx="10" fill="#2563FF"/>
+    <text x="178" y="182" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Start Doubt Session</text>
+  </g>
+
+  <!-- Card 2: Upload Document -->
+  <g transform="translate(672, 276)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="356" height="206" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <circle cx="178" cy="52" r="26" fill="#172D50" stroke="#2563FF" stroke-opacity="0.60" stroke-width="1"/>
+    <text x="178" y="60" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#60A5FA" text-anchor="middle">↑</text>
+    <text x="178" y="106" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Upload Document</text>
+    <text x="178" y="130" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">Upload PDFs or lecture notes</text>
+    <text x="178" y="148" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">for instant summaries &amp; Q&amp;A.</text>
+    <rect x="28" y="160" width="300" height="34" rx="10" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="178" y="182" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Upload PDF / Notes</text>
+  </g>
+
+  <!-- Card 3: Practice & Quizzes -->
+  <g transform="translate(1052, 276)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="356" height="206" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <circle cx="178" cy="52" r="26" fill="#172D50" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="178" y="60" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="700" fill="#4ADE80" text-anchor="middle">✓</text>
+    <text x="178" y="106" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Practice &amp; Flashcards</text>
+    <text x="178" y="130" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">Adaptive quizzes, flashcards</text>
+    <text x="178" y="148" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">and exam-style mock questions.</text>
+    <rect x="28" y="160" width="300" height="34" rx="10" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="178" y="182" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Start Practice</text>
+  </g>
+
+  <!-- RECENT LEARNING ACTIVITY -->
+  <text x="292" y="520" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">Recent Learning Activity</text>
+
+  <g transform="translate(292, 536)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="1116" height="62" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="16" y="15" width="32" height="32" rx="8" fill="#172D50"/>
+    <text x="32" y="36" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#06D6FF" text-anchor="middle">?</text>
+    <text x="62" y="27" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Explained: Deadlock Prevention &amp; Banker's Algorithm</text>
+    <text x="62" y="47" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Operating Systems · Doubt solved · Yesterday · 3 min read</text>
+    <text x="1092" y="36" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF" text-anchor="end">View →</text>
+  </g>
+
+  <g transform="translate(292, 608)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="1116" height="62" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="16" y="15" width="32" height="32" rx="8" fill="#172D50"/>
+    <text x="32" y="36" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#60A5FA" text-anchor="middle">↑</text>
+    <text x="62" y="27" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Summary: DBMS Chapter 5 — Normalization (1NF–BCNF)</text>
+    <text x="62" y="47" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">DBMS · Document summary · 2 Dec · PDF uploaded</text>
+    <text x="1092" y="36" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF" text-anchor="end">View →</text>
+  </g>
+
+  <g transform="translate(292, 680)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="1116" height="62" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="16" y="15" width="32" height="32" rx="8" fill="#052E16" fill-opacity="0.70"/>
+    <text x="32" y="36" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#4ADE80" text-anchor="middle">✓</text>
+    <text x="62" y="27" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Quiz: OS Process Management (8 / 10)</text>
+    <text x="62" y="47" font-family="Inter, sans-serif" font-size="12" fill="#4ADE80">✓ 80% score · Completed 1 Dec</text>
+    <text x="1092" y="36" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF" text-anchor="end">Retry →</text>
+  </g>
+
+  <!-- SUGGESTED TOPICS -->
+  <text x="292" y="782" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Suggested for Your DBMS Exam (5 Days)</text>
+  <g transform="translate(292, 800)">
+    <rect x="0" y="0" width="150" height="38" rx="19" fill="#122746" stroke="#06D6FF" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="75" y="24" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">SQL Joins</text>
+
+    <rect x="164" y="0" width="210" height="38" rx="19" fill="#122746" stroke="#06D6FF" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="269" y="24" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">1NF–BCNF Normalization</text>
+
+    <rect x="388" y="0" width="216" height="38" rx="19" fill="#122746" stroke="#06D6FF" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="496" y="24" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">Transactions &amp; ACID</text>
+
+    <rect x="618" y="0" width="166" height="38" rx="19" fill="#122746" stroke="#06D6FF" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="701" y="24" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="middle">ER Diagrams</text>
+  </g>
+</svg>

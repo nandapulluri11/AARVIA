@@ -1,0 +1,10 @@
+{
+  "name": "aarvia-rasterize",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local SVG to PNG export pipeline for AARVIA brand assets (free tooling, no subscriptions).",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

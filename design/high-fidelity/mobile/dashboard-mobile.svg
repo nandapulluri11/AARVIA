@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" fill="none">
+  <defs>
+    <linearGradient id="progress-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563FF"/>
+      <stop offset="100%" stop-color="#06D6FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- BASE -->
+  <rect width="390" height="844" fill="#0B1B3B"/>
+
+  <!-- STATUS BAR (44px) -->
+  <rect x="0" y="0" width="390" height="44" fill="#07152E"/>
+  <text x="20" y="28" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">9:41</text>
+  <text x="370" y="28" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="end">5G · 100%</text>
+
+  <!-- MOBILE TOP BAR (56px) -->
+  <rect x="0" y="44" width="390" height="56" fill="#07152E"/>
+  <line x1="0" y1="100" x2="390" y2="100" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <g transform="translate(16, 56) scale(0.24)">
+    <path d="M 26 104 C 34 74, 48 44, 58 28 Q 64 16, 70 30 C 80 48, 94 76, 102 104" stroke="#2563FF" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M 40 76 C 54 72, 68 71, 86 75" stroke="#2563FF" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M 52 32 Q 64 12, 76 32" stroke="#06D6FF" stroke-width="11" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="54" y="78" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="800" letter-spacing="2" fill="#FFFFFF">AARVIA</text>
+  <rect x="338" y="54" width="36" height="36" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+  <g transform="translate(348, 64)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" transform="scale(0.70)"/>
+    <path d="M13.73 21a2 2 0 0 1-3.46 0" transform="scale(0.70)"/>
+  </g>
+  <circle cx="364" cy="64" r="3.5" fill="#06D6FF"/>
+
+  <!-- GREETING -->
+  <text x="16" y="132" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Good morning, Nanda</text>
+  <text x="16" y="152" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Wednesday, 4 Dec · Semester 5</text>
+
+  <!-- AI ENTRY BAR -->
+  <rect x="16" y="168" width="358" height="54" rx="27" fill="#122746" stroke="#2563FF" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="34" y="200" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">Ask AARVIA anything…</text>
+  <circle cx="346" cy="195" r="18" fill="#172D50" stroke="#06D6FF" stroke-opacity="0.50" stroke-width="1"/>
+  <g transform="translate(338, 187)" stroke="#06D6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" transform="scale(0.68)"/>
+    <path d="M19 10v2a7 7 0 0 1-14 0v-2" transform="scale(0.68)"/>
+    <line x1="12" y1="19" x2="12" y2="23" transform="scale(0.68)"/>
+  </g>
+
+  <!-- KPI 2-CARD ROW -->
+  <g transform="translate(16, 238)">
+    <rect x="0" y="0" width="171" height="98" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <text x="14" y="24" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Study Progress</text>
+    <text x="14" y="54" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">68%</text>
+    <text x="106" y="52" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#4ADE80">✓ +6%</text>
+    <rect x="14" y="74" width="143" height="6" rx="3" fill="#172D50"/>
+    <rect x="14" y="74" width="97" height="6" rx="3" fill="url(#progress-grad)"/>
+  </g>
+
+  <g transform="translate(203, 238)">
+    <rect x="0" y="0" width="171" height="98" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <text x="14" y="24" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Next Exam</text>
+    <text x="14" y="54" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">5 Days</text>
+    <text x="14" y="80" font-family="Inter, sans-serif" font-size="12" fill="#FCD34D">⚠ DBMS Unit Test 2</text>
+  </g>
+
+  <!-- TODAY'S TASKS -->
+  <text x="16" y="364" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Today's Tasks</text>
+  <text x="374" y="364" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#06D6FF" text-anchor="end">View all →</text>
+
+  <rect x="16" y="378" width="358" height="48" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <rect x="30" y="394" width="16" height="16" rx="4" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5"/>
+  <text x="56" y="407" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF">Complete DBMS Normalization</text>
+  <text x="360" y="407" font-family="Inter, sans-serif" font-size="12" fill="#FCD34D" text-anchor="end">⚠ 5 PM</text>
+
+  <rect x="16" y="434" width="358" height="48" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <rect x="30" y="450" width="16" height="16" rx="4" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5"/>
+  <text x="56" y="463" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF">Revise OS Chapter 7</text>
+  <text x="360" y="463" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="end">45 min</text>
+
+  <!-- NEXT EXAM CARD -->
+  <text x="16" y="512" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Upcoming Exam</text>
+  <rect x="16" y="524" width="358" height="72" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="30" y="550" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">DBMS — Unit Test 2</text>
+  <text x="30" y="572" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">9 Dec · 10:00 AM · 70% ready</text>
+  <rect x="288" y="538" width="72" height="26" rx="6" fill="#451A03" fill-opacity="0.70"/>
+  <text x="324" y="555" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FCD34D" text-anchor="middle">⚠ 5 days</text>
+
+  <!-- AI SUGGESTION CARD (PROPOSED CHANGES) -->
+  <rect x="16" y="612" width="358" height="142" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <rect x="16" y="622" width="4" height="122" rx="2" fill="#06D6FF"/>
+  <text x="32" y="636" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">AARVIA Suggests</text>
+  <text x="358" y="636" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#60A5FA" text-anchor="end">ℹ Awaiting Approval</text>
+  <rect x="30" y="648" width="330" height="44" rx="8" fill="#172D50"/>
+  <text x="40" y="667" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#06D6FF">+5 DBMS sessions (5–9 Dec · 45 min/day)</text>
+  <text x="40" y="683" font-family="Inter, sans-serif" font-size="11" fill="#B8C9E3">Not saved until you approve</text>
+  <rect x="30" y="704" width="186" height="36" rx="10" fill="#2563FF"/>
+  <text x="123" y="727" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Review &amp; Approve</text>
+  <rect x="226" y="704" width="134" height="36" rx="10" fill="transparent" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="293" y="727" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3" text-anchor="middle">Dismiss</text>
+
+  <!-- MOBILE 5-ITEM BOTTOM NAVIGATION (64px + home indicator) -->
+  <rect x="0" y="772" width="390" height="72" fill="#07152E"/>
+  <line x1="0" y1="772" x2="390" y2="772" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="39" y="814" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#06D6FF" text-anchor="middle">Home</text>
+  <circle cx="39" cy="792" r="4" fill="#06D6FF"/>
+  <text x="117" y="814" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#B8C9E3" text-anchor="middle">Chat</text>
+  <text x="195" y="814" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#B8C9E3" text-anchor="middle">Planner</text>
+  <text x="273" y="814" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#B8C9E3" text-anchor="middle">Growth</text>
+  <text x="351" y="814" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#B8C9E3" text-anchor="middle">Profile</text>
+  <rect x="135" y="832" width="120" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.30"/>
+</svg>

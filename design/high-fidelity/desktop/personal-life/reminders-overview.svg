@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" fill="none">
+  <defs>
+    <filter id="shadow-sm" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="900" fill="#0B1B3B"/>
+
+  <!-- SIDEBAR (260px, #07152E) -->
+  <rect x="0" y="0" width="260" height="900" fill="#07152E"/>
+  <line x1="260" y1="0" x2="260" y2="900" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+  <g transform="translate(20, 16) scale(0.28)">
+    <path d="M 26 104 C 34 74, 48 44, 58 28 Q 64 16, 70 30 C 80 48, 94 76, 102 104" stroke="#2563FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 40 76 C 54 72, 68 71, 86 75" stroke="#2563FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 52 32 Q 64 12, 76 32" stroke="#06D6FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="64" y="40" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="2.5" fill="#FFFFFF">AARVIA</text>
+
+  <g transform="translate(12, 76)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Home</text></g>
+  <g transform="translate(12, 120)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">AI Companion</text></g>
+  <g transform="translate(12, 162)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" transform="scale(0.83)"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">My Studies</text></g>
+  <g transform="translate(12, 204)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">AI Tutor</text></g>
+  <g transform="translate(12, 246)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Career</text></g>
+  <g transform="translate(12, 288)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" transform="scale(0.83)"/><polyline points="8 6 2 12 8 18" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Projects</text></g>
+  <g transform="translate(12, 330)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">My Life</text></g>
+
+  <!-- Active: Reminders -->
+  <g transform="translate(12, 372)">
+    <rect x="0" y="0" width="236" height="40" rx="10" fill="#122746"/>
+    <rect x="0" y="6" width="3" height="28" rx="1.5" fill="#06D6FF"/>
+    <g transform="translate(16, 10)" stroke="#06D6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" transform="scale(0.83)"/><path d="M13.73 21a2 2 0 0 1-3.46 0" transform="scale(0.83)"/></g>
+    <text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Reminders</text>
+    <rect x="198" y="9" width="26" height="22" rx="11" fill="#2563FF"/>
+    <text x="211" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
+  </g>
+
+  <g transform="translate(12, 418)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Memory</text></g>
+  <line x1="20" y1="470" x2="240" y2="470" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <g transform="translate(12, 484)"><g transform="translate(16, 10)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" transform="scale(0.83)"/></g><text x="48" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#B8C9E3">Settings</text></g>
+
+  <g transform="translate(12, 822)">
+    <rect x="0" y="0" width="236" height="62" rx="12" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <circle cx="28" cy="31" r="17" fill="#2563FF"/>
+    <text x="28" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NK</text>
+    <text x="56" y="27" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Nanda Kishore</text>
+    <text x="56" y="45" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">3rd Year · CSE · Sem 5</text>
+  </g>
+
+  <!-- TOP BAR -->
+  <rect x="260" y="0" width="1180" height="64" fill="#0B1B3B"/>
+  <line x1="260" y1="64" x2="1440" y2="64" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="292" y="38" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Smart Reminders</text>
+  <rect x="462" y="20" width="146" height="24" rx="6" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="535" y="36" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#06D6FF" text-anchor="middle">5 active · 2 due soon</text>
+
+  <rect x="1214" y="14" width="64" height="36" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="1246" y="37" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">EN</text>
+  <rect x="1290" y="14" width="36" height="36" rx="10" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <g transform="translate(1300, 24)" stroke="#B8C9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" transform="scale(0.70)"/><path d="M13.73 21a2 2 0 0 1-3.46 0" transform="scale(0.70)"/></g>
+  <circle cx="1316" cy="24" r="4" fill="#06D6FF"/>
+  <circle cx="1356" cy="32" r="18" fill="#2563FF" stroke="#06D6FF" stroke-opacity="0.50" stroke-width="1.5"/>
+  <text x="1356" y="37" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">NK</text>
+
+  <!-- PAGE HEADER -->
+  <text x="292" y="106" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">Upcoming Reminders</text>
+  <text x="292" y="130" font-family="Inter, sans-serif" font-size="14" fill="#B8C9E3">Automatic alerts for assignments, exams &amp; personal tasks</text>
+  <rect x="1246" y="88" width="162" height="40" rx="10" fill="#2563FF" filter="url(#shadow-sm)"/>
+  <text x="1327" y="113" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">+ New Reminder</text>
+
+  <!-- FILTER TABS -->
+  <rect x="292" y="152" width="84" height="32" rx="8" fill="#2563FF"/><text x="334" y="173" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">All (5)</text>
+  <rect x="386" y="152" width="132" height="32" rx="8" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/><text x="452" y="173" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#B8C9E3" text-anchor="middle">Assignments (2)</text>
+  <rect x="528" y="152" width="98" height="32" rx="8" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/><text x="577" y="173" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#B8C9E3" text-anchor="middle">Exams (2)</text>
+  <rect x="636" y="152" width="110" height="32" rx="8" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/><text x="691" y="173" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#B8C9E3" text-anchor="middle">Tasks (1)</text>
+
+  <!-- LEFT COLUMN: REMINDER CARDS (716px) -->
+  <!-- Section: Assignment Reminders -->
+  <text x="292" y="216" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="0.8" fill="#06D6FF">ASSIGNMENT REMINDERS</text>
+
+  <g transform="translate(292, 228)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="716" height="80" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="12" width="4" height="56" rx="2" fill="#FCD34D"/>
+    <text x="22" y="32" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">OS Assignment 3 — Process Scheduling</text>
+    <text x="22" y="54" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Operating Systems · Push + Email alert</text>
+    <rect x="534" y="26" width="160" height="28" rx="8" fill="#451A03" fill-opacity="0.70"/>
+    <text x="614" y="44" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FCD34D" text-anchor="middle">⚠ Today · 5:00 PM</text>
+  </g>
+
+  <g transform="translate(292, 320)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="716" height="80" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="12" width="4" height="56" rx="2" fill="#60A5FA"/>
+    <text x="22" y="32" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">DBMS Normalization Assignment</text>
+    <text x="22" y="54" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">DBMS · Push alert 24h &amp; 2h before</text>
+    <rect x="534" y="26" width="160" height="28" rx="8" fill="#0C1A5E" fill-opacity="0.70"/>
+    <text x="614" y="44" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#60A5FA" text-anchor="middle">ℹ Fri, 6 Dec · 11:59 PM</text>
+  </g>
+
+  <!-- Section: Exam Reminders -->
+  <text x="292" y="438" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="0.8" fill="#06D6FF">EXAM REMINDERS</text>
+
+  <g transform="translate(292, 450)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="716" height="80" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="12" width="4" height="56" rx="2" fill="#FCD34D"/>
+    <text x="22" y="32" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">DBMS — Unit Test 2</text>
+    <text x="22" y="54" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">9 Dec · 10:00 AM · Room 204 · 24h &amp; 1h alerts</text>
+    <rect x="574" y="26" width="120" height="28" rx="8" fill="#451A03" fill-opacity="0.70"/>
+    <text x="634" y="44" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FCD34D" text-anchor="middle">⚠ In 5 days</text>
+  </g>
+
+  <g transform="translate(292, 542)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="716" height="80" rx="14" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <rect x="0" y="12" width="4" height="56" rx="2" fill="#60A5FA"/>
+    <text x="22" y="32" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Operating Systems — Mid Sem</text>
+    <text x="22" y="54" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">14 Dec · 2:00 PM · Hall A · 24h alert</text>
+    <rect x="574" y="26" width="120" height="28" rx="8" fill="#0C1A5E" fill-opacity="0.70"/>
+    <text x="634" y="44" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#60A5FA" text-anchor="middle">ℹ In 10 days</text>
+  </g>
+
+  <!-- Section: Task Reminders -->
+  <text x="292" y="660" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="0.8" fill="#06D6FF">TASK &amp; AI-PROPOSED REMINDERS</text>
+
+  <g transform="translate(292, 672)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="716" height="88" rx="14" fill="#122746" stroke="#06D6FF" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="0" y="12" width="4" height="64" rx="2" fill="#06D6FF"/>
+    <text x="22" y="32" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">DBMS Timed Mock Quiz Reminder</text>
+    <text x="22" y="54" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">8 Dec · 6:00 PM · Proposed by AI Companion (Awaiting approval)</text>
+    <rect x="536" y="28" width="84" height="32" rx="8" fill="#2563FF"/><text x="578" y="49" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Approve</text>
+    <rect x="630" y="28" width="66" height="32" rx="8" fill="transparent" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/><text x="663" y="49" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3" text-anchor="middle">Dismiss</text>
+  </g>
+
+  <!-- RIGHT COLUMN: NOTIFICATION SETTINGS (376px) -->
+  <g transform="translate(1032, 200)" filter="url(#shadow-sm)">
+    <rect x="0" y="0" width="376" height="444" rx="16" fill="#122746" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <text x="24" y="34" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF">Notification Settings</text>
+    <text x="24" y="56" font-family="Inter, sans-serif" font-size="13" fill="#B8C9E3">Control how and when AARVIA alerts you.</text>
+
+    <!-- Toggle 1 -->
+    <g transform="translate(24, 80)">
+      <text x="0" y="18" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Assignment Deadlines</text>
+      <text x="0" y="38" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Alert 24 hours &amp; 2 hours before due</text>
+      <rect x="280" y="10" width="48" height="26" rx="13" fill="#2563FF"/>
+      <circle cx="315" cy="23" r="10" fill="#FFFFFF"/>
+    </g>
+    <line x1="24" y1="142" x2="352" y2="142" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+
+    <!-- Toggle 2 -->
+    <g transform="translate(24, 158)">
+      <text x="0" y="18" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Exam Countdowns</text>
+      <text x="0" y="38" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Alert 5 days, 24h &amp; 1h before exam</text>
+      <rect x="280" y="10" width="48" height="26" rx="13" fill="#2563FF"/>
+      <circle cx="315" cy="23" r="10" fill="#FFFFFF"/>
+    </g>
+    <line x1="24" y1="220" x2="352" y2="220" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+
+    <!-- Toggle 3 -->
+    <g transform="translate(24, 236)">
+      <text x="0" y="18" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Daily Planner Digest</text>
+      <text x="0" y="38" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Morning summary at 8:00 AM</text>
+      <rect x="280" y="10" width="48" height="26" rx="13" fill="#2563FF"/>
+      <circle cx="315" cy="23" r="10" fill="#FFFFFF"/>
+    </g>
+    <line x1="24" y1="298" x2="352" y2="298" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+
+    <!-- Toggle 4 -->
+    <g transform="translate(24, 314)">
+      <text x="0" y="18" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Quiet Hours</text>
+      <text x="0" y="38" font-family="Inter, sans-serif" font-size="12" fill="#B8C9E3">Mute non-urgent alerts 11 PM – 7 AM</text>
+      <rect x="280" y="10" width="48" height="26" rx="13" fill="#2563FF"/>
+      <circle cx="315" cy="23" r="10" fill="#FFFFFF"/>
+    </g>
+
+    <rect x="24" y="384" width="328" height="38" rx="10" fill="#172D50" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+    <text x="188" y="408" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Manage Channels in Settings →</text>
+  </g>
+</svg>
