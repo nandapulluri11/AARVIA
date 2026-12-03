@@ -1,0 +1,87 @@
+/* AARVIA Design Tokens v1.0 — Approved Dark Navy Primary + Light Theme Future Mappings */
+:root {
+  /* Core Brand Colors */
+  --color-navy: #0B1B3B;
+  --color-blue: #2563FF;
+  --color-cyan: #06D6FF;
+  --color-mist: #E6F2FF;
+  --color-neutral: #F5F8FF;
+  --color-white: #FFFFFF;
+
+  /* Dark Theme Surface Tokens (V1 Primary) */
+  --surface-base: #0B1B3B;
+  --surface-sidebar: #07152E;
+  --surface-card: #122746;
+  --surface-elevated: #172D50;
+  --surface-scrim: rgba(7, 21, 46, 0.80);
+
+  /* Text Tokens */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B8C9E3;
+  --text-disabled: #4B6080;
+  --text-placeholder: #6B84A3;
+
+  /* Border Tokens */
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-focus: #2563FF;
+  --border-active: #06D6FF;
+
+  /* Semantic Status Colors (Dark Surface) */
+  --status-success-fg: #4ADE80;
+  --status-success-bg: rgba(5, 46, 22, 0.70);
+  --status-warning-fg: #FCD34D;
+  --status-warning-bg: rgba(69, 26, 3, 0.70);
+  --status-error-fg: #F87171;
+  --status-error-bg: rgba(69, 10, 10, 0.70);
+  --status-info-fg: #60A5FA;
+  --status-info-bg: rgba(12, 26, 94, 0.70);
+
+  /* Interactive State Colors */
+  --action-primary: #2563FF;
+  --action-primary-hover: #4D7BFF;
+  --action-primary-active: #1D4FE0;
+  --action-primary-text: #FFFFFF;
+  --action-disabled-bg: #1E3A5F;
+  --action-disabled-text: #4B6080;
+  --action-danger: #EF4444;
+  --action-danger-hover: #F87171;
+
+  /* Typography */
+  --font-heading: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+  --font-body: "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.50);
+  --glow-blue: 0 0 20px rgba(37, 99, 255, 0.35);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
