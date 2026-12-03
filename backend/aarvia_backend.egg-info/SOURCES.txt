@@ -1,0 +1,6 @@
+pyproject.toml
+aarvia_backend.egg-info/PKG-INFO
+aarvia_backend.egg-info/SOURCES.txt
+aarvia_backend.egg-info/dependency_links.txt
+aarvia_backend.egg-info/requires.txt
+aarvia_backend.egg-info/top_level.txt

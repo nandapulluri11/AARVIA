@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { App } from '../app/App';
+import { getAuthToken, setAuthToken } from '../services/apiClient';
 
 describe('AARVIA Frontend Foundation (Phases 2.7–2.9)', () => {
   it('renders the Dashboard (DASH-01) with greeting, KPIs, tasks, exams, and AI suggestion', () => {
@@ -59,5 +60,12 @@ describe('AARVIA Frontend Foundation (Phases 2.7–2.9)', () => {
     render(<App />);
     expect(screen.getByText(/Skip to main content/i)).toHaveAttribute('href', '#main-content');
     expect(screen.getByRole('navigation', { name: /Mobile bottom navigation/i })).toBeInTheDocument();
+  });
+
+  it('manages in-memory auth token safely without localStorage', () => {
+    setAuthToken('test-jwt-token');
+    expect(getAuthToken()).toBe('test-jwt-token');
+    setAuthToken(null);
+    expect(getAuthToken()).toBeNull();
   });
 });

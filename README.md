@@ -4,20 +4,33 @@ AI-powered Student Companion Platform for college students, unifying Study Hub, 
 
 ## Quick Start
 
+### Frontend (React 19 + Vite + Tailwind v4)
 ```bash
 npm install
 npm run dev
 ```
 
+### Backend (FastAPI + SQLAlchemy 2.x + Alembic)
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+alembic upgrade head
+.\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
+```
+
 ## Available Scripts
-- `npm run dev` — Start Vite dev server
+- `npm run dev` — Start Vite dev server (`http://localhost:5173`)
 - `npm run typecheck` — Run TypeScript compiler check (`tsc --noEmit`)
 - `npm run build` — Build production bundle (`tsc -b && vite build`)
 - `npm run test` — Run Vitest unit & integration tests (`vitest run`)
+- `.\.venv\Scripts\pytest.exe tests/test_aarvia_api.py -v` — Run FastAPI backend test suite (inside `backend/`)
 
 ## Project Structure
-- `src/` — React 19 + TypeScript + Tailwind CSS v4 frontend foundation (Phase 2.7–2.9)
-- `design/` — Brand guidelines, design tokens, wireframes, high-fidelity SVGs/PNGs, QA reports, and developer handoff docs
+- `src/` — React 19 + TypeScript + Tailwind CSS v4 frontend (`src/services/apiClient.ts`, `src/services/aarviaApi.ts`, `src/services/aiService.ts`)
+- `backend/` — FastAPI backend, 26 SQLAlchemy 2.x models, Alembic migrations, Argon2id + JWT auth, and server-side AI provider abstraction (`MockAIProvider` / `OpenAICompatibleProvider`)
+- `design/` — Brand guidelines, design tokens, wireframes, high-fidelity SVGs/PNGs, frontend/backend architecture & API reference docs
 - `assets/brand/` — Approved AARVIA Variation A & B logo and app icon assets
 
-> **Note:** This repository currently contains the Phase 2 frontend foundation with simulated AI (`src/services/aiService.ts`) and sample student data (`src/data/sampleData.ts`). Backend APIs, database persistence, and live AI integration are scheduled for Phase 3.
+> **Environment Note:** By default, `backend/.env.example` configures `AI_MOCK_MODE=true` (`MockAIProvider`) when no live `AI_API_KEY` is present, and automated backend tests run against isolated SQLite `:memory:` when a local PostgreSQL server is not provisioned. See [design/AARVIA-Backend-Setup-Guide.md](design/AARVIA-Backend-Setup-Guide.md) for full configuration details.

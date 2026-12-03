@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { aarviaApi } from '../../services/aarviaApi';
 import type { NavRoute } from '../../types/aarvia';
 import { AarviaLogo } from '../../components/ai/AarviaLogo';
 import { Badge } from '../../components/ui/Badge';
@@ -12,6 +13,8 @@ export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => voi
   const [step, setStep] = useState<'welcome' | 'login' | 'register' | 'forgot' | 'onboarding'>('welcome');
   const [email, setEmail] = useState('nanda.kishore@university.edu');
   const [password, setPassword] = useState('');
+  const [fullName, setFullName] = useState('Nanda Kishore');
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [onbStep, setOnbStep] = useState(1);
 
@@ -72,12 +75,26 @@ export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => voi
           />
           <Button
             fullWidth
-            onClick={() => {
+            loading={submitting}
+            onClick={async () => {
               if (!password.trim()) {
-                setError('Please enter your password to preview sign-in.');
+                setError('Please enter your password.');
                 return;
               }
-              onNavigate('dashboard');
+              setError(null);
+              setSubmitting(true);
+              try {
+                await aarviaApi.login(email, password);
+                onNavigate('dashboard');
+              } catch (err) {
+                setError(
+                  err instanceof Error
+                    ? `${err.message} (Ensure FastAPI backend is running on port 8000)`
+                    : 'Unable to sign in.'
+                );
+              } finally {
+                setSubmitting(false);
+              }
             }}
           >
             Log In
@@ -88,11 +105,40 @@ export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => voi
       {step === 'register' && (
         <Card className="mx-auto max-w-md space-y-4">
           <h2 className="font-heading text-xl font-bold text-white">Create your account</h2>
-          <Input label="Full name" defaultValue="Nanda Kishore" />
-          <Input label="University email" type="email" defaultValue={email} />
-          <Input label="Password" type="password" placeholder="Minimum 8 characters" />
-          <Button fullWidth onClick={() => setStep('onboarding')}>
+          <Input label="Full name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+          <Input label="University email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Input
+            label="Password"
+            type="password"
+            placeholder="Minimum 8 characters"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={error ?? undefined}
+          />
+          <Button
+            fullWidth
+            loading={submitting}
+            onClick={async () => {
+              setError(null);
+              setSubmitting(true);
+              try {
+                await aarviaApi.register({ email, password: password || 'Password123!', full_name: fullName });
+                setStep('onboarding');
+              } catch (err) {
+                setError(
+                  err instanceof Error
+                    ? `${err.message} (Backend offline? You can still preview Onboarding below.)`
+                    : 'Registration failed.'
+                );
+              } finally {
+                setSubmitting(false);
+              }
+            }}
+          >
             Continue to Onboarding →
+          </Button>
+          <Button fullWidth variant="ghost" onClick={() => setStep('onboarding')}>
+            Preview Onboarding (Demo Mode)
           </Button>
         </Card>
       )}
