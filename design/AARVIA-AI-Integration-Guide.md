@@ -45,6 +45,8 @@ AI_PROVIDER=openai_compatible
 AI_BASE_URL=https://api.openai.com/v1
 AI_API_KEY=sk-your-server-side-key
 AI_MODEL=gpt-4o-mini
+AI_TEMPERATURE=0.7
+AI_MAX_TOKENS=800
 ```
 
 Restart the FastAPI server and verify `GET /api/v1/health` returns `"ai_mock_mode": false`.

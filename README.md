@@ -15,9 +15,22 @@ npm run dev
 cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+pip install -e ".[dev,postgres]"
 alembic upgrade head
 .\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
+```
+
+### Reminder Scheduler Worker (Optional Background/Cron)
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m app.integrations.scheduler
+```
+
+### Docker Compose (Full Stack)
+```bash
+cp .env.example .env
+docker compose up -d --build
+docker compose exec backend alembic upgrade head
 ```
 
 ## Available Scripts

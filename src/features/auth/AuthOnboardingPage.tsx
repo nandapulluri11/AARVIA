@@ -17,6 +17,7 @@ export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => voi
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [onbStep, setOnbStep] = useState(1);
+  const [onbLang, setOnbLang] = useState<'EN' | 'TE' | 'HI'>('EN');
 
   return (
     <div className="space-y-6">
@@ -36,7 +37,7 @@ export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => voi
             </Button>
           ))}
         </div>
-        <Badge tone="neutral">Simulated Auth UI (No Backend)</Badge>
+        <Badge tone="neutral">Backend Auth · Mock AI Mode</Badge>
       </div>
 
       {step === 'welcome' && (
@@ -119,10 +120,18 @@ export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => voi
             fullWidth
             loading={submitting}
             onClick={async () => {
+              if (!fullName.trim() || !email.trim()) {
+                setError('Please enter your full name and university email.');
+                return;
+              }
+              if (password.trim().length < 8) {
+                setError('Password must be at least 8 characters.');
+                return;
+              }
               setError(null);
               setSubmitting(true);
               try {
-                await aarviaApi.register({ email, password: password || 'Password123!', full_name: fullName });
+                await aarviaApi.register({ email, password, full_name: fullName });
                 setStep('onboarding');
               } catch (err) {
                 setError(
@@ -146,9 +155,34 @@ export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => voi
       {step === 'forgot' && (
         <Card className="mx-auto max-w-md space-y-4">
           <h2 className="font-heading text-xl font-bold text-white">Reset password</h2>
-          <Input label="Email address" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <Button fullWidth onClick={() => setStep('login')}>
-            Send Reset Link (Simulated)
+          <Input
+            label="Email address"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={error ?? undefined}
+          />
+          <Button
+            fullWidth
+            loading={submitting}
+            onClick={async () => {
+              setError(null);
+              setSubmitting(true);
+              try {
+                const res = await aarviaApi.forgotPassword(email);
+                setError(
+                  res.email_configured
+                    ? res.message
+                    : `${res.message} (SMTP is disabled in this environment.)`
+                );
+              } catch {
+                setError('Email delivery is not configured in this environment.');
+              } finally {
+                setSubmitting(false);
+              }
+            }}
+          >
+            Request Password Reset
           </Button>
         </Card>
       )}
@@ -163,9 +197,28 @@ export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => voi
           {onbStep === 2 && <Input label="Degree & Branch" defaultValue="B.Tech · Computer Science (Sem 5)" />}
           {onbStep === 3 && <Input label="Career Interest (Optional)" defaultValue="Full Stack Developer" />}
           {onbStep === 4 && (
-            <p className="text-sm text-[var(--text-secondary)]">
-              Preferred Language: <strong className="text-white">English</strong> (Telugu &amp; Hindi supported)
-            </p>
+            <div className="space-y-2">
+              <label className="block text-sm font-semibold text-white">
+                Preferred Language
+                <select
+                  aria-label="Onboarding preferred language"
+                  value={onbLang}
+                  onChange={(e) => {
+                    const next = e.target.value as 'EN' | 'TE' | 'HI';
+                    setOnbLang(next);
+                    void aarviaApi.updatePreferences({ preferred_language: next }).catch(() => {});
+                  }}
+                  className="mt-2 h-10 w-full rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 text-sm text-white"
+                >
+                  <option value="EN">English (EN)</option>
+                  <option value="TE">తెలుగు (TE)</option>
+                  <option value="HI">हिन्दी (HI)</option>
+                </select>
+              </label>
+              <p className="text-xs text-[var(--text-secondary)]">
+                AARVIA will respond in your selected language by default while preserving technical terms.
+              </p>
+            </div>
           )}
           <div className="flex justify-between pt-2">
             <Button

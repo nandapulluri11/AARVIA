@@ -5,7 +5,9 @@ import {
   SAMPLE_REMINDERS,
   SAMPLE_TASKS,
 } from '../data/sampleData';
+import { aarviaApi } from '../services/aarviaApi';
 import { aiService } from '../services/aiService';
+import { getAuthToken } from '../services/apiClient';
 import type {
   AIActionProposal,
   ConversationThread,
@@ -189,6 +191,9 @@ export const App: React.FC = () => {
       language={language}
       onLanguageChange={(lang) => {
         setLanguage(lang);
+        if (getAuthToken()) {
+          void aarviaApi.updatePreferences({ preferred_language: lang }).catch(() => {});
+        }
         pushToast('info', `Language switched to ${lang}`);
       }}
       reminderCount={activeRemindersCount}
@@ -216,26 +221,40 @@ export const App: React.FC = () => {
           conversations={conversations}
           activeThreadId={activeThreadId}
           onSelectThread={setActiveThreadId}
-          onNewConversation={() => {
-            const id = `c-${Date.now()}`;
+          onNewConversation={async () => {
+            let id = `c-${Date.now()}`;
+            if (getAuthToken()) {
+              try {
+                const created = await aarviaApi.createConversation('New Conversation');
+                id = created.id;
+              } catch {
+                // Fall back to local thread ID if backend call fails
+              }
+            }
             setConversations((prev) => [
               {
                 id,
                 title: 'New Conversation',
                 group: 'Today',
                 subtitle: 'Just now',
-                messages: [
-                  {
-                    id: `ai-init-${Date.now()}`,
-                    sender: 'ai',
-                    text: 'Hi Nanda! How can I help with your studies, career, or projects today?',
-                    timestamp: 'Just now',
-                  },
-                ],
+                messages: [],
               },
               ...prev,
             ]);
             setActiveThreadId(id);
+          }}
+          onDeleteThread={(threadId) => {
+            if (getAuthToken()) {
+              void aarviaApi.deleteConversation(threadId).catch(() => {});
+            }
+            setConversations((prev) => {
+              const remaining = prev.filter((c) => c.id !== threadId);
+              if (activeThreadId === threadId && remaining[0]) {
+                setActiveThreadId(remaining[0].id);
+              }
+              return remaining;
+            });
+            pushToast('info', 'Conversation deleted');
           }}
           onAppendMessage={(threadId, msg) =>
             setConversations((prev) =>
@@ -243,6 +262,9 @@ export const App: React.FC = () => {
             )
           }
           onClearThread={(threadId) => {
+            if (getAuthToken()) {
+              void aarviaApi.clearConversationMessages(threadId).catch(() => {});
+            }
             setConversations((prev) =>
               prev.map((c) => (c.id === threadId ? { ...c, messages: [] } : c))
             );
@@ -265,6 +287,7 @@ export const App: React.FC = () => {
       {route === 'reminders' && (
         <RemindersPage
           reminders={reminders}
+          onNavigate={setRoute}
           onApproveReminder={(id) => {
             setReminders((prev) =>
               prev.map((r) =>
@@ -285,31 +308,103 @@ export const App: React.FC = () => {
           memoryEnabled={memoryEnabled}
           onToggleGlobalMemory={(next) => {
             setMemoryEnabled(next);
+            if (getAuthToken()) {
+              void aarviaApi.updatePreferences({ memory_enabled: next }).catch(() => {});
+            }
             pushToast('info', next ? 'Personal Memory enabled' : 'Personal Memory turned off');
           }}
-          onToggleItem={(id) =>
+          onToggleItem={(id) => {
+            const target = memories.find((m) => m.id === id);
+            if (getAuthToken() && target) {
+              void (target.enabled ? aarviaApi.disableMemory(id) : aarviaApi.enableMemory(id)).catch(() => {});
+            }
             setMemories((prev) =>
-              prev.map((m) => (m.id === id ? { ...m, enabled: !m.enabled } : m))
-            )
-          }
+              prev.map((m) => (m.id === id ? { ...m, enabled: !m.enabled, status: m.enabled ? 'disabled' : 'approved' } : m))
+            );
+          }}
           onEditItem={(id, nextContent) => {
+            if (getAuthToken()) {
+              void aarviaApi.updateMemory(id, { content: nextContent }).catch(() => {});
+            }
             setMemories((prev) =>
-              prev.map((m) => (m.id === id ? { ...m, content: nextContent } : m))
+              prev.map((m) => (m.id === id ? { ...m, content: nextContent, updatedAt: 'Just now' } : m))
             );
             pushToast('success', 'Memory updated');
           }}
           onDeleteItem={(id) => {
+            if (getAuthToken()) {
+              void aarviaApi.deleteMemory(id).catch(() => {});
+            }
             setMemories((prev) => prev.filter((m) => m.id !== id));
             pushToast('info', 'Memory deleted');
+          }}
+          onAddMemory={async ({ title, category, content }) => {
+            let id = `mem-${Date.now()}`;
+            if (getAuthToken()) {
+              try {
+                const created = await aarviaApi.createMemory({ title, category, content, status: 'approved' });
+                id = created.id;
+              } catch {
+                // Keep local fallback when offline
+              }
+            }
+            setMemories((prev) => [
+              {
+                id,
+                title,
+                category,
+                content,
+                savedDate: 'Just now',
+                usedBy: 'All AARVIA modules',
+                status: 'approved',
+                source: 'user',
+                enabled: true,
+              },
+              ...prev,
+            ]);
+            pushToast('success', 'Memory approved and saved');
+          }}
+          onApproveMemory={(id) => {
+            if (getAuthToken()) {
+              void aarviaApi.approveMemory(id).catch(() => {});
+            }
+            setMemories((prev) =>
+              prev.map((m) => (m.id === id ? { ...m, status: 'approved', enabled: true } : m))
+            );
+            pushToast('success', 'Memory approved');
+          }}
+          onRejectMemory={(id) => {
+            if (getAuthToken()) {
+              void aarviaApi.rejectMemory(id).catch(() => {});
+            }
+            setMemories((prev) => prev.filter((m) => m.id !== id));
+            pushToast('info', 'Proposed memory rejected');
+          }}
+          onClearAllMemories={() => {
+            if (getAuthToken()) {
+              void aarviaApi.clearAllMemories().catch(() => {});
+            }
+            setMemories([]);
+            pushToast('info', 'All saved memories cleared');
           }}
         />
       )}
       {route === 'settings' && (
         <SettingsPage
           language={language}
-          onLanguageChange={setLanguage}
+          onLanguageChange={(next) => {
+            setLanguage(next);
+            if (getAuthToken()) {
+              void aarviaApi.updatePreferences({ preferred_language: next }).catch(() => {});
+            }
+          }}
           memoryEnabled={memoryEnabled}
-          onToggleMemory={setMemoryEnabled}
+          onToggleMemory={(next) => {
+            setMemoryEnabled(next);
+            if (getAuthToken()) {
+              void aarviaApi.updatePreferences({ memory_enabled: next }).catch(() => {});
+            }
+          }}
           onNavigate={setRoute}
           onNotify={(msg) => pushToast('info', msg)}
         />

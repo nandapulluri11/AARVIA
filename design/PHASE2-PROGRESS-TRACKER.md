@@ -43,8 +43,111 @@ Legend: `Not Started` · `In Progress` · `Needs Review` · `Approved` · `Compl
 | 3.4 | Core Domain REST APIs | **Completed** | `backend/app/api_routes/auth_users.py` · `backend/app/api_routes/modules.py` | Auth, profile, preferences, export/delete, dashboard overview, tasks, studies, reminders, memory, projects, career |
 | 3.5 | AI Integration & Tool Safety | **Partially Completed** | `backend/app/integrations/ai/provider.py` · `backend/app/api_routes/ai_routes.py` | `MockAIProvider` & `OpenAICompatibleProvider` + Propose→Approve→Execute implemented; live LLM key not configured locally |
 | 3.6 | Frontend–Backend Connectivity | **Completed** | `src/services/apiClient.ts` · `src/services/aarviaApi.ts` · `src/services/aiService.ts` | In-memory JWT client, auth/chat backend integration with explicit mock fallback |
-| 3.7 | Security & Automated Testing | **Completed** | `backend/tests/test_aarvia_api.py` · `src/test/aarvia.test.tsx` | 5/5 backend Pytest tests + 6/6 frontend Vitest tests + `typecheck` + `build` passed |
-| 3.8 | Backend Docs & Phase 3 Handoff | **Completed** | `design/AARVIA-Phase-3-Final-Report.md` · `README.md` | Architecture, DB, API, AI, Setup guides, README & tracker updated |
+| 3.7 | Security & Automated Testing | **Completed** | `backend/tests/test_aarvia_api.py` · `src/test/aarvia.test.tsx` | 6/6 backend Pytest tests (SQLite) + 6/6 frontend Vitest tests + `typecheck` + `build` passed; cancelled-action `409` & prod secret checks verified |
+| 3.8 | Backend Docs & Phase 3 Handoff | **Completed** | `design/AARVIA-Phase-3-Final-Report.md` · `README.md` | Architecture, DB, API, AI, Setup guides, `.gitignore`, README & tracker updated with verified vs blocked status |
+
+## Phase 4 Production Readiness Summary
+
+| Phase | Deliverable | Status | Primary File(s) | Notes |
+|---|---|---|---|---|
+| 4.1 | PostgreSQL Integration & Database Readiness | **Blocked** | `backend/pyproject.toml` · `backend/app/core/database.py` | `psycopg[binary]` 3.3.9 installed & pooling configured; live Postgres 18 tests blocked (`fe_sendauth: no password supplied`) |
+| 4.2 | Production Configuration | **Completed** | `backend/app/core/config.py` · `.env.example` · `backend/.env.example` | Prod secret/DB validation, body limit, docs toggle, dev/staging/prod env templates |
+| 4.3 | Docker & Containerization | **Partially Completed** | `backend/Dockerfile` · `Dockerfile.frontend` · `nginx.conf` · `docker-compose.yml` | Dockerfiles, Nginx SPA/CSP & Compose created & YAML-validated; `docker` CLI unavailable locally |
+| 4.4 | Security Hardening | **Completed** | `backend/app/main.py` · `design/AARVIA-Production-Security-Report.md` | Security headers, `1 MB` payload cap, prod `/docs` disabled, rate limits, `409` action guards, `.gitignore` |
+| 4.5 | Performance & Reliability | **Completed** | `backend/app/core/database.py` · `src/components/ui/ErrorBoundary.tsx` | SQLAlchemy pooling (`pool_size=10`), safe `/ready` `503`, React `ErrorBoundary` |
+| 4.6 | Logging & Monitoring | **Completed** | `backend/app/core/logging.py` · `design/AARVIA-Monitoring-and-Operations-Guide.md` | `X-Request-ID` correlation logging, `/health`, `/ready`, `/api/v1/health` |
+| 4.7 | Backup & Recovery | **Partially Completed** | `design/AARVIA-Backup-and-Recovery-Guide.md` | `pg_dump`/`pg_restore` procedure documented; live Postgres restore test blocked by missing DB credentials |
+| 4.8 | CI/CD Automation | **Completed** | `.github/workflows/ci.yml` · `.github/workflows/cd.yml` · `design/AARVIA-CI-CD-Guide.md` | CI + manual-approval CD workflows created & YAML-validated |
+| 4.9 | Deployment Readiness | **Completed** | `design/AARVIA-Deployment-Guide.md` · `design/AARVIA-Production-Architecture.md` | Provider-neutral hosting, migration, rollback & TLS architecture documented |
+| 4.10 | AI Provider Readiness | **Completed** | `design/AARVIA-AI-Production-Readiness.md` | `MockAIProvider` safe default verified; live `AI_API_KEY` not configured |
+| 4.11 | Email & Notification Readiness | **Completed** | `backend/app/api_routes/auth_users.py` · `design/AARVIA-AI-Production-Readiness.md` | `SMTP_ENABLED=false`, truthful `email_configured: false` on password reset |
+| 4.12 | Final Integration Testing | **Partially Completed** | `backend/tests/test_aarvia_api.py` · `src/test/aarvia.test.tsx` | 7/7 Pytest (SQLite), 6/6 Vitest, `typecheck`, `build` & YAML checks passed; Postgres/Docker/LLM runtime blocked |
+| 4.13 | Documentation & Handoff | **Completed** | `design/AARVIA-Phase-4-Final-Report.md` · `README.md` | All 8 Phase 4 docs, README & progress tracker updated |
+
+## Phase 5 E2E Testing & Launch Preparation Summary
+
+| Phase | Deliverable | Status | Primary File(s) | Notes |
+|---|---|---|---|---|
+| 5.1 | Initial Application Audit | **Completed** | `design/AARVIA-Phase-5-Final-Report.md` | Audited E2E gaps, browser tools, and auth validation defects |
+| 5.2 | End-to-End User Journey Testing | **Completed** | `design/AARVIA-End-to-End-Test-Report.md` | All 10 student journeys tested across Pytest (9/9) & Vitest (8/8) |
+| 5.3 | API and Database Integration Testing | **Partially Completed** | `backend/tests/test_aarvia_api.py` | 9/9 Pytest passed on SQLite `:memory:`; live PostgreSQL blocked (`fe_sendauth`) |
+| 5.4 | Browser-Based Functional Testing | **Partially Completed** | `design/AARVIA-Browser-Testing-Report.md` | JSDOM/Vitest 8/8 passed; Playwright not installed for live Chromium |
+| 5.5 | Responsive Testing | **Partially Completed** | `design/AARVIA-Responsive-Validation-Report.md` | Responsive classes & mobile bottom nav verified in JSDOM; live viewport run pending |
+| 5.6 | Accessibility Validation | **Partially Completed** | `design/AARVIA-Accessibility-Validation-Report.md` | Landmarks, modals, skip link & form error feedback verified; `axe-core`/SR pending |
+| 5.7 | Security and Privacy Regression | **Completed** | `design/AARVIA-Security-Regression-Report.md` | Auth, isolation, `409` action guard, `429` rate limit, prompt safety & headers passed |
+| 5.8 | Error Handling and Recovery | **Completed** | `backend/tests/test_aarvia_api.py` · `src/features/auth/AuthOnboardingPage.tsx` | `401`/`403`/`404`/`409`/`422`/`429` & truthful offline/SMTP errors verified |
+| 5.9 | Performance and Stability Testing | **Partially Completed** | `design/AARVIA-Performance-Validation-Report.md` | `vite build` (`94.66 kB` gzip JS), pooling & `ErrorBoundary` verified; Lighthouse pending |
+| 5.10 | Test Data and Demo Readiness | **Completed** | `src/data/sampleData.ts` · `backend/tests/test_aarvia_api.py` | Isolated disposable test users & clearly labelled demo data |
+| 5.11 | Bug Fixing and Regression | **Completed** | `src/features/auth/AuthOnboardingPage.tsx` · `src/services/aarviaApi.ts` | Fixed silent registration password fallback & stale auth badge/forgot-pw UI |
+| 5.12 | Release and Launch Readiness | **Completed** | `design/AARVIA-Launch-Readiness-Checklist.md` | Classified as **Internal Testing Ready** with explicit beta prerequisites |
+| 5.13 | Documentation and Final Report | **Completed** | `design/AARVIA-Phase-5-Final-Report.md` · `design/PHASE2-PROGRESS-TRACKER.md` | All 8 Phase 5 reports & tracker updated with verified evidence |
+
+## Phase 6 AI Chat & Conversation Management Summary
+
+| Phase | Deliverable | Status | Primary File(s) | Notes |
+|---|---|---|---|---|
+| 6.1 | Contextual AI Chat & Provider Settings | **Completed** | `backend/app/integrations/ai/provider.py` · `backend/app/api_routes/ai_routes.py` | Multi-turn history (last 10 msgs), `AI_TEMPERATURE`/`AI_MAX_TOKENS`, auto-title, `503` failure handling, `jsonable_encoder` `422` fix |
+| 6.2 | Conversation Management API & Frontend Sync | **Completed** | `src/services/aarviaApi.ts` · `src/app/App.tsx` | `list/create/get/delete` conversations & `DELETE /messages` clear endpoint synced when authenticated |
+| 6.3 | AI Chat UX, Empty State, Auto-Scroll & Retry | **Completed** | `src/features/companion/AICompanionPage.tsx` | Auto-scroll, empty welcome screen, error banner + Retry, delete thread button |
+| 6.4 | Phase 6 Testing & Documentation | **Completed** | `backend/tests/test_aarvia_api.py` · `src/test/aarvia.test.tsx` · `design/AARVIA-Phase-6-Final-Report.md` | 10/10 backend Pytest + 9/9 frontend Vitest + `typecheck` + `build` passed (`MockAIProvider` active) |
+
+## Phase 7 User-Controlled Memory & Language Preferences Summary
+
+| Phase | Deliverable | Status | Primary File(s) | Notes |
+|---|---|---|---|---|
+| 7.1 | Memory Lifecycle Schema & Migration | **Completed** | `backend/app/models/entities.py` · `backend/migrations/versions/0002_phase7_memory_lifecycle.py` | Added `title`, `status`, `source`, `approved_at` + indexes; `alembic upgrade head` verified |
+| 7.2 | Memory Approval, Clear & Preferences APIs | **Completed** | `backend/app/api_routes/modules.py` · `backend/app/api_routes/auth_users.py` | `/api/v1/memories*` lifecycle, secret/duplicate guards, `/api/v1/preferences` (`EN`/`TE`/`HI`) |
+| 7.3 | AI Memory & Multilingual Integration | **Completed** | `backend/app/api_routes/ai_routes.py` · `backend/app/integrations/ai/provider.py` | Approved+enabled-only retrieval, untrusted-data framing, `EN`/`TE`/`HI` + per-msg override |
+| 7.4 | Memory Centre, Settings & Onboarding UI | **Completed** | `src/features/memory/MemoryPage.tsx` · `src/features/auth/AuthOnboardingPage.tsx` · `src/app/App.tsx` | Pending approval queue, Add/View/Edit/Delete/Clear-All modals, language sync |
+| 7.5 | Phase 7 Testing & Documentation | **Completed** | `design/AARVIA-Phase-7-Final-Report.md` · `design/AARVIA-API-Reference.md` | 11/11 Pytest + 10/10 Vitest + `typecheck` + `build` passed |
+
+## Phase 8 Study Management & AI Study Planning Summary
+
+| Phase | Deliverable | Status | Primary File(s) | Notes |
+|---|---|---|---|---|
+| 8.1 | Study Schema & Alembic Migration 0003 | **Completed** | `backend/app/models/entities.py` · `backend/migrations/versions/0003_phase8_study_management.py` | Extended 5 study tables + added `study_plans`; `alembic upgrade head` verified |
+| 8.2 | Subjects, Topics, Assignments, Exams & Sessions APIs | **Completed** | `backend/app/api_routes/study_routes.py` · `backend/app/schemas/study.py` | Auto topic progress, safe delete (`409`), overdue flag, duplicate completion guard (`409`) |
+| 8.3 | AI Study Plan Preview & Idempotent Approval | **Completed** | `backend/app/api_routes/study_routes.py` | `pending_approval` preview, date/duration validation, idempotent `/approve` |
+| 8.4 | Study Hub, Calendar & Dashboard Integration | **Completed** | `src/features/studies/StudyHubPage.tsx` · `src/features/dashboard/DashboardPage.tsx` · `src/services/aarviaApi.ts` | KPIs, Syllabus Topics, Calendar (`month`/`week`/`day`), Plan Approval modal |
+| 8.5 | Phase 8 Testing & Documentation | **Completed** | `design/AARVIA-Phase-8-Final-Report.md` · `design/AARVIA-API-Reference.md` | 12/12 Pytest + 11/11 Vitest + `typecheck` + `build` passed |
+
+## Phase 9 AI Tutor & Secure File Pipeline Summary
+
+| Phase | Deliverable | Status | Primary File(s) | Notes |
+|---|---|---|---|---|
+| 9.1 | `StudyResource` Model & Migration 0004 | **Completed** | `backend/app/models/entities.py` · `backend/migrations/versions/0004_phase9_study_resources.py` | `study_resources` table & indexes; `alembic upgrade head` verified |
+| 9.2 | Secure File Validation & Extraction Pipeline | **Completed** | `backend/app/integrations/files/processor.py` | PDF/TXT/DOCX signature, XXE, NUL-byte, 5 MB cap, UUID private storage & traversal guard |
+| 9.3 | Document-Grounded AI Tutor APIs | **Completed** | `backend/app/api_routes/tutor_routes.py` · `backend/app/schemas/tutor.py` | `/study-resources/*`, `/tutor/chat`, `/tutor/summarize`, `/tutor/practice-questions` |
+| 9.4 | AI Tutor & Study Hub Frontend Integration | **Completed** | `src/features/tutor/AITutorPage.tsx` · `src/services/apiClient.ts` · `src/services/aarviaApi.ts` | Multipart `FormData` upload, grounded Q&A, summaries, practice questions & delete modal |
+| 9.5 | Phase 9 Testing & Documentation | **Completed** | `design/AARVIA-Phase-9-Final-Report.md` · `design/AARVIA-API-Reference.md` | 13/13 Pytest + 12/12 Vitest + `typecheck` + `build` passed |
+
+## Phase 10 Career Goals & Personalized Planning Summary
+
+| Phase | Deliverable | Status | Primary File(s) | Notes |
+|---|---|---|---|---|
+| 10.1 | Career Models & Migration 0005 | **Completed** | `backend/app/models/entities.py` · `backend/migrations/versions/0005_phase10_career_planning.py` | Added `career_profiles`, `roadmap_milestones` + extended goals/skills/roadmaps |
+| 10.2 | Career Profile, Catalog, Skills & Goals APIs | **Completed** | `backend/app/api_routes/career_routes.py` · `backend/app/schemas/career.py` | Self-assessed skills, curated catalog, Study Hub subject ownership checks |
+| 10.3 | AI Career Guidance & Idempotent Roadmaps | **Completed** | `backend/app/api_routes/career_routes.py` | Approved-memory guidance, `pending_approval` preview, idempotent `/approve` |
+| 10.4 | Career Hub Frontend (Explorer, Skills, Roadmaps, Profile) | **Completed** | `src/features/career/CareerHubPage.tsx` · `src/services/aarviaApi.ts` | 5-tab responsive Career Hub with modals & milestone tracking |
+| 10.5 | Phase 10 Testing & Documentation | **Completed** | `design/AARVIA-Phase-10-Final-Report.md` · `design/AARVIA-API-Reference.md` | 14/14 Pytest + 13/13 Vitest + `typecheck` + `build` passed |
+
+## Phase 11 Reminders, Notifications & Voice Summary
+
+| Phase | Deliverable | Status | Primary File(s) | Notes |
+|---|---|---|---|---|
+| 11.1 | Reminders, Notifications & Preferences Schema + Migration 0006 | **Completed** | `backend/app/models/entities.py` · `backend/migrations/versions/0006_phase11_reminders_notifications.py` | Extended `reminders`/`notifications` + added `notification_preferences` |
+| 11.2 | Timezone, Quiet Hours & Deduplicated Scheduler | **Completed** | `backend/app/integrations/scheduler.py` | `ZoneInfo` quiet hours, `daily`/`weekly` recurrence, `skip_locked`, Study & Career sync |
+| 11.3 | Notifications, Reminders & Preferences APIs | **Completed** | `backend/app/api_routes/notification_routes.py` · `backend/app/schemas/notifications.py` | Full CRUD, mark-read, cancel, timezone/HH:MM validation, ownership checks |
+| 11.4 | Notification Centre, Reminders UI & Voice AI Tutor | **Completed** | `src/features/reminders/RemindersPage.tsx` · `src/features/tutor/AITutorPage.tsx` | Unread badge, filters, reminder modals, `SpeechRecognition` + `speechSynthesis` fallbacks |
+| 11.5 | Phase 11 Testing & Documentation | **Completed** | `design/AARVIA-Phase-11-Final-Report.md` · `design/AARVIA-API-Reference.md` | 15/15 Pytest + 14/14 Vitest + `typecheck` + `build` passed |
+
+## Phase 12 Final Hardening, QA & V1 Release Summary
+
+| Phase | Deliverable | Status | Primary File(s) | Notes |
+|---|---|---|---|---|
+| 12.1 | Full Repository, Migration & Security Audit | **Completed** | `backend/migrations/versions/0001`–`0006` · `design/AARVIA-V1-RELEASE-CHECKLIST.md` | Verified `upgrade head -> downgrade base -> upgrade head` on SQLite |
+| 12.2 | Backend, Frontend & AI Evaluation Hardening | **Completed** | `backend/app/core/exceptions.py` · `vite.config.ts` · `backend/tests/test_aarvia_ai_eval.py` | Fixed 422 deprecation, added Vite vendor chunks & AI eval suite |
+| 12.3 | Final Regression & V1 Release Docs | **Completed** | `design/AARVIA-Phase-12-Final-Report.md` · `README.md` | 16/16 Pytest + 14/14 Vitest + `typecheck` + `build` passed; ready for controlled staging |
 
 ---
 

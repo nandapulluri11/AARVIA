@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Literal
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
 # ── Auth & User ──────────────────────────────────────────────────────────────
@@ -53,6 +53,14 @@ class PreferencesUpdate(BaseModel):
     memory_enabled: bool | None = None
     notifications_enabled: bool | None = None
     quiet_hours_enabled: bool | None = None
+
+
+class PreferencesOut(BaseModel):
+    preferred_language: Literal["EN", "TE", "HI"]
+    timezone: str
+    memory_enabled: bool
+    notifications_enabled: bool
+    quiet_hours_enabled: bool
 
 
 class UserMeResponse(BaseModel):
@@ -132,25 +140,57 @@ class ReminderCreate(BaseModel):
     approved: bool = True
 
 
+MEMORY_CATEGORIES = Literal[
+    "Academic",
+    "Learning",
+    "Career",
+    "Communication",
+    "Profile",
+    "Preferences",
+]
+
+
 class MemoryCreate(BaseModel):
-    category: Literal["Academic", "Career", "Profile", "Preferences"] = "Academic"
+    title: str = Field(default="Personal Memory", min_length=1, max_length=160)
+    category: MEMORY_CATEGORIES = "Academic"
     content: str = Field(min_length=1, max_length=2000)
     used_by: str = Field(default="All AARVIA modules", max_length=120)
+    status: Literal["pending_approval", "approved"] = "approved"
+    source: Literal["user", "ai_proposal"] = "user"
     enabled: bool = True
+
+    @field_validator("content", "title")
+    @classmethod
+    def strip_non_empty_text(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Field cannot be blank")
+        return cleaned
 
 
 class MemoryUpdate(BaseModel):
+    title: str | None = Field(default=None, min_length=1, max_length=160)
+    category: MEMORY_CATEGORIES | None = None
     content: str | None = Field(default=None, min_length=1, max_length=2000)
     enabled: bool | None = None
 
 
+class MemoryClearRequest(BaseModel):
+    confirm: bool
+
+
 class MemoryOut(BaseModel):
     id: str
+    title: str
     category: str
     content: str
     used_by: str
+    status: str
+    source: str
     enabled: bool
     created_at: datetime
+    updated_at: datetime
+    approved_at: datetime | None = None
 
 
 class ProjectCreate(BaseModel):
@@ -175,6 +215,14 @@ class ConversationCreate(BaseModel):
 
 class SendMessageRequest(BaseModel):
     content: str = Field(min_length=1, max_length=4000)
+
+    @field_validator("content")
+    @classmethod
+    def strip_non_empty(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Message content cannot be blank")
+        return cleaned
 
 
 class ActionProposalOut(BaseModel):

@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 from app.api.dependencies import get_current_user
 from app.core.database import get_db
@@ -94,6 +94,17 @@ def delete_conversation(
     db.commit()
 
 
+@router.delete("/conversations/{conversation_id}/messages", status_code=status.HTTP_204_NO_CONTENT)
+def clear_conversation_messages(
+    conversation_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    conv = _get_owned_conversation(db, conversation_id, current_user.id)
+    db.execute(delete(Message).where(Message.conversation_id == conv.id))
+    db.commit()
+
+
 @router.post("/conversations/{conversation_id}/messages", response_model=MessageOut)
 async def send_message(
     conversation_id: str,
@@ -102,6 +113,20 @@ async def send_message(
     db: Session = Depends(get_db),
 ):
     conv = _get_owned_conversation(db, conversation_id, current_user.id)
+
+    # Collect recent conversation history before appending the new user message
+    recent_msgs = db.scalars(
+        select(Message)
+        .where(Message.conversation_id == conv.id)
+        .order_by(Message.created_at.asc())
+    ).all()
+    history = [
+        {"role": "assistant" if m.sender == "ai" else "user", "content": m.content}
+        for m in recent_msgs[-10:]
+    ]
+
+    if conv.title == "New Conversation" and not recent_msgs:
+        conv.title = payload.content[:60]
 
     user_msg = Message(
         conversation_id=conv.id,
@@ -115,39 +140,33 @@ async def send_message(
 
     # Retrieve only user-approved & enabled memories if global memory is enabled
     context_summary = ""
-    if current_user.preferences and current_user.preferences.memory_enabled:
-        mems = db.scalars(
-            select(Memory)
-            .where(Memory.user_id == current_user.id, Memory.enabled.is_(True))
-            .limit(5)
-        ).all()
-        context_summary = "; ".join(m.content for m in mems)
+    try:
+        if current_user.preferences and current_user.preferences.memory_enabled:
+            mems = db.scalars(
+                select(Memory)
+                .where(
+                    Memory.user_id == current_user.id,
+                    Memory.enabled.is_(True),
+                    Memory.status == "approved",
+                )
+                .order_by(Memory.updated_at.desc())
+                .limit(5)
+            ).all()
+            context_summary = "; ".join(m.content for m in mems)
+    except Exception:
+        # Continue safely without memory context if retrieval fails
+        context_summary = ""
 
     lang = current_user.preferences.preferred_language if current_user.preferences else "EN"
     provider = get_ai_provider()
 
     try:
-        ai_res = await provider.generate(payload.content, context_summary, lang)
-    except Exception:
-        # Graceful degradation if external LLM fails
-        ai_res_text = "AI provider is temporarily unavailable. Please try again in a moment."
-        ai_msg = Message(
-            conversation_id=conv.id,
-            user_id=current_user.id,
-            sender="ai",
-            content=ai_res_text,
-            is_mock=True,
-        )
-        db.add(ai_msg)
-        db.commit()
-        db.refresh(ai_msg)
-        return MessageOut(
-            id=ai_msg.id,
-            sender=ai_msg.sender,
-            content=ai_msg.content,
-            is_mock=ai_msg.is_mock,
-            created_at=ai_msg.created_at,
-        )
+        ai_res = await provider.generate(payload.content, context_summary, lang, history=history)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="AI provider is temporarily unavailable. Please retry.",
+        ) from exc
 
     proposal_out: ActionProposalOut | None = None
     if ai_res.proposed_tool and ai_res.proposed_tool in ALLOWED_TOOLS:
@@ -199,6 +218,12 @@ def approve_action(
     prop = db.get(AIActionProposalRecord, proposal_id)
     if prop is None or prop.user_id != current_user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Action proposal not found")
+
+    if prop.state == "cancelled":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Action proposal was already cancelled",
+        )
 
     if prop.state == "completed":
         return ActionProposalOut(
@@ -257,6 +282,11 @@ def cancel_action(
     prop = db.get(AIActionProposalRecord, proposal_id)
     if prop is None or prop.user_id != current_user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Action proposal not found")
+    if prop.state == "completed":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Completed action proposal cannot be cancelled",
+        )
     prop.state = "cancelled"
     prop.result_message = "Cancelled by user; no changes saved."
     db.commit()

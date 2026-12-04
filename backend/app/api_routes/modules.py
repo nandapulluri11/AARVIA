@@ -1,30 +1,29 @@
+from datetime import datetime, timezone
+import re
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 from app.api.dependencies import get_current_user
 from app.core.database import get_db
 from app.models.entities import (
     Assignment,
-    CareerGoal,
     Exam,
     Goal,
     Habit,
     Memory,
     Project,
-    Reminder,
     Subject,
     Task,
     User,
 )
 from app.schemas.aarvia import (
     AssignmentCreate,
-    CareerGoalCreate,
     ExamCreate,
+    MemoryClearRequest,
     MemoryCreate,
     MemoryOut,
     MemoryUpdate,
     ProjectCreate,
-    ReminderCreate,
     SubjectCreate,
     TaskCreate,
     TaskOut,
@@ -193,51 +192,33 @@ def create_exam(
     return {"id": item.id, "title": item.title, "days_left": item.days_left}
 
 
-# ── Reminders ────────────────────────────────────────────────────────────────
+# ── Personal Memory (Phase 3 & Phase 7 Lifecycle) ────────────────────────────
+
+_SECRET_PATTERN = re.compile(r"(password\s*[:=]|api[_-]?key\s*[:=]|bearer\s+[a-z0-9._-]+|sk-[a-z0-9]{12,})", re.IGNORECASE)
 
 
-@router.get("/reminders")
-def list_reminders(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    rows = db.scalars(select(Reminder).where(Reminder.user_id == current_user.id)).all()
-    return [
-        {
-            "id": r.id,
-            "category": r.category,
-            "title": r.title,
-            "subtitle": r.subtitle,
-            "due_label": r.due_label,
-            "urgency": r.urgency,
-            "approved": r.approved,
-        }
-        for r in rows
-    ]
+def _memory_out(m: Memory) -> MemoryOut:
+    return MemoryOut(
+        id=m.id,
+        title=m.title,
+        category=m.category,
+        content=m.content,
+        used_by=m.used_by,
+        status=m.status,
+        source=m.source,
+        enabled=m.enabled,
+        created_at=m.created_at,
+        updated_at=m.updated_at,
+        approved_at=m.approved_at,
+    )
 
 
-@router.post("/reminders", status_code=status.HTTP_201_CREATED)
-def create_reminder(
-    payload: ReminderCreate,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
-):
-    rem = Reminder(user_id=current_user.id, **payload.model_dump())
-    db.add(rem)
-    db.commit()
-    db.refresh(rem)
-    return {"id": rem.id, "title": rem.title, "approved": rem.approved}
-
-
-@router.delete("/reminders/{reminder_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_reminder(
-    reminder_id: str,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
-):
-    rem = _get_owned_or_404(db, Reminder, reminder_id, current_user.id)
-    db.delete(rem)
-    db.commit()
-
-
-# ── Personal Memory ──────────────────────────────────────────────────────────
+def _validate_memory_content(content: str) -> None:
+    if _SECRET_PATTERN.search(content):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Passwords, API keys, and authentication secrets cannot be stored in Personal Memory.",
+        )
 
 
 @router.get("/memory", response_model=list[MemoryOut])
@@ -250,17 +231,7 @@ def list_memories(
     if q:
         stmt = stmt.where(Memory.content.ilike(f"%{q}%"))
     rows = db.scalars(stmt.order_by(Memory.created_at.desc())).all()
-    return [
-        MemoryOut(
-            id=m.id,
-            category=m.category,
-            content=m.content,
-            used_by=m.used_by,
-            enabled=m.enabled,
-            created_at=m.created_at,
-        )
-        for m in rows
-    ]
+    return [_memory_out(m) for m in rows]
 
 
 @router.post("/memory", response_model=MemoryOut, status_code=status.HTTP_201_CREATED)
@@ -274,18 +245,23 @@ def create_memory(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Personal Memory is disabled in user preferences",
         )
-    mem = Memory(user_id=current_user.id, **payload.model_dump())
+    _validate_memory_content(payload.content)
+    approved_at = datetime.now(timezone.utc) if payload.status == "approved" else None
+    mem = Memory(
+        user_id=current_user.id,
+        title=payload.title,
+        category=payload.category,
+        content=payload.content,
+        used_by=payload.used_by,
+        status=payload.status,
+        source=payload.source,
+        enabled=payload.enabled if payload.status == "approved" else False,
+        approved_at=approved_at,
+    )
     db.add(mem)
     db.commit()
     db.refresh(mem)
-    return MemoryOut(
-        id=mem.id,
-        category=mem.category,
-        content=mem.content,
-        used_by=mem.used_by,
-        enabled=mem.enabled,
-        created_at=mem.created_at,
-    )
+    return _memory_out(mem)
 
 
 @router.patch("/memory/{memory_id}", response_model=MemoryOut)
@@ -296,18 +272,17 @@ def update_memory(
     db: Session = Depends(get_db),
 ):
     mem = _get_owned_or_404(db, Memory, memory_id, current_user.id)
+    if payload.content is not None:
+        _validate_memory_content(payload.content)
     for k, v in payload.model_dump(exclude_none=True).items():
         setattr(mem, k, v)
+    if payload.enabled is False:
+        mem.status = "disabled"
+    elif payload.enabled is True and mem.status == "disabled":
+        mem.status = "approved"
     db.commit()
     db.refresh(mem)
-    return MemoryOut(
-        id=mem.id,
-        category=mem.category,
-        content=mem.content,
-        used_by=mem.used_by,
-        enabled=mem.enabled,
-        created_at=mem.created_at,
-    )
+    return _memory_out(mem)
 
 
 @router.delete("/memory/{memory_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -319,6 +294,172 @@ def delete_memory(
     mem = _get_owned_or_404(db, Memory, memory_id, current_user.id)
     db.delete(mem)
     db.commit()
+
+
+# ── Phase 7 /memories Lifecycle Endpoints ────────────────────────────────────
+
+
+@router.get("/memories", response_model=list[MemoryOut])
+def list_memories_v2(
+    q: str | None = None,
+    category: str | None = None,
+    status_filter: str | None = Query(default=None, alias="status"),
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    stmt = select(Memory).where(Memory.user_id == current_user.id)
+    if category:
+        stmt = stmt.where(Memory.category == category)
+    if status_filter:
+        stmt = stmt.where(Memory.status == status_filter)
+    if q:
+        stmt = stmt.where(Memory.content.ilike(f"%{q}%") | Memory.title.ilike(f"%{q}%"))
+    rows = db.scalars(stmt.order_by(Memory.created_at.desc()).offset(offset).limit(limit)).all()
+    return [_memory_out(m) for m in rows]
+
+
+@router.post("/memories", response_model=MemoryOut, status_code=status.HTTP_201_CREATED)
+def create_memory_v2(
+    payload: MemoryCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if current_user.preferences and not current_user.preferences.memory_enabled:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Personal Memory is disabled in user preferences",
+        )
+    _validate_memory_content(payload.content)
+    dup = db.scalar(
+        select(Memory).where(Memory.user_id == current_user.id, Memory.content == payload.content)
+    )
+    if dup is not None:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This memory already exists")
+
+    approved_at = datetime.now(timezone.utc) if payload.status == "approved" else None
+    mem = Memory(
+        user_id=current_user.id,
+        title=payload.title,
+        category=payload.category,
+        content=payload.content,
+        used_by=payload.used_by,
+        status=payload.status,
+        source=payload.source,
+        enabled=payload.enabled if payload.status == "approved" else False,
+        approved_at=approved_at,
+    )
+    db.add(mem)
+    db.commit()
+    db.refresh(mem)
+    return _memory_out(mem)
+
+
+@router.post("/memories/clear")
+def clear_memories(
+    payload: MemoryClearRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if not payload.confirm:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Explicit confirmation (confirm=true) is required to clear all memories.",
+        )
+    res = db.execute(delete(Memory).where(Memory.user_id == current_user.id))
+    db.commit()
+    return {"cleared": res.rowcount or 0}
+
+
+@router.get("/memories/{memory_id}", response_model=MemoryOut)
+def get_memory_v2(
+    memory_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    mem = _get_owned_or_404(db, Memory, memory_id, current_user.id)
+    return _memory_out(mem)
+
+
+@router.patch("/memories/{memory_id}", response_model=MemoryOut)
+def update_memory_v2(
+    memory_id: str,
+    payload: MemoryUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return update_memory(memory_id, payload, current_user, db)
+
+
+@router.delete("/memories/{memory_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_memory_v2(
+    memory_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    delete_memory(memory_id, current_user, db)
+
+
+@router.post("/memories/{memory_id}/approve", response_model=MemoryOut)
+def approve_memory_v2(
+    memory_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    mem = _get_owned_or_404(db, Memory, memory_id, current_user.id)
+    mem.status = "approved"
+    mem.enabled = True
+    mem.approved_at = datetime.now(timezone.utc)
+    db.commit()
+    db.refresh(mem)
+    return _memory_out(mem)
+
+
+@router.post("/memories/{memory_id}/reject", response_model=MemoryOut)
+def reject_memory_v2(
+    memory_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    mem = _get_owned_or_404(db, Memory, memory_id, current_user.id)
+    mem.status = "rejected"
+    mem.enabled = False
+    db.commit()
+    db.refresh(mem)
+    return _memory_out(mem)
+
+
+@router.post("/memories/{memory_id}/disable", response_model=MemoryOut)
+def disable_memory_v2(
+    memory_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    mem = _get_owned_or_404(db, Memory, memory_id, current_user.id)
+    mem.status = "disabled"
+    mem.enabled = False
+    db.commit()
+    db.refresh(mem)
+    return _memory_out(mem)
+
+
+@router.post("/memories/{memory_id}/enable", response_model=MemoryOut)
+def enable_memory_v2(
+    memory_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    mem = _get_owned_or_404(db, Memory, memory_id, current_user.id)
+    if mem.status == "rejected":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Rejected memory cannot be enabled")
+    mem.status = "approved"
+    mem.enabled = True
+    if mem.approved_at is None:
+        mem.approved_at = datetime.now(timezone.utc)
+    db.commit()
+    db.refresh(mem)
+    return _memory_out(mem)
 
 
 # ── Projects, Career, Habits & Goals ─────────────────────────────────────────
@@ -341,25 +482,6 @@ def create_project(
     db.commit()
     db.refresh(proj)
     return {"id": proj.id, "name": proj.name, "progress": proj.progress}
-
-
-@router.get("/career/goals")
-def list_career_goals(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    rows = db.scalars(select(CareerGoal).where(CareerGoal.user_id == current_user.id)).all()
-    return [{"id": c.id, "title": c.title, "target_timeline": c.target_timeline, "progress": c.progress} for c in rows]
-
-
-@router.post("/career/goals", status_code=status.HTTP_201_CREATED)
-def create_career_goal(
-    payload: CareerGoalCreate,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
-):
-    cg = CareerGoal(user_id=current_user.id, **payload.model_dump())
-    db.add(cg)
-    db.commit()
-    db.refresh(cg)
-    return {"id": cg.id, "title": cg.title, "progress": cg.progress}
 
 
 @router.get("/habits")

@@ -25,6 +25,7 @@ from app.schemas.aarvia import (
     ChangePasswordRequest,
     ForgotPasswordRequest,
     LoginRequest,
+    PreferencesOut,
     PreferencesUpdate,
     ProfileUpdate,
     RegisterRequest,
@@ -106,7 +107,9 @@ def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)
 
 
 @router.post("/auth/forgot-password")
-def forgot_password(_payload: ForgotPasswordRequest):
+def forgot_password(_payload: ForgotPasswordRequest, request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    auth_rate_limiter.check(f"forgot:{client_ip}")
     # Never leak whether email exists; clearly report email delivery is not configured
     return {
         "accepted": True,
@@ -118,9 +121,12 @@ def forgot_password(_payload: ForgotPasswordRequest):
 @router.post("/auth/change-password")
 def change_password(
     payload: ChangePasswordRequest,
+    request: Request,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    client_ip = request.client.host if request.client else "unknown"
+    auth_rate_limiter.check(f"change_pw:{current_user.id}:{client_ip}")
     if not verify_password(payload.current_password, current_user.password_hash):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Current password is incorrect")
     current_user.password_hash = hash_password(payload.new_password)
@@ -159,6 +165,32 @@ def update_preferences(
     db.commit()
     db.refresh(current_user)
     return _user_me_payload(current_user)
+
+
+@router.get("/preferences", response_model=PreferencesOut)
+def get_preferences_v2(current_user: User = Depends(get_current_user)):
+    pref = current_user.preferences
+    return PreferencesOut(
+        preferred_language=(pref.preferred_language if pref else "EN"),
+        timezone=pref.timezone if pref else "Asia/Kolkata",
+        memory_enabled=pref.memory_enabled if pref else True,
+        notifications_enabled=pref.notifications_enabled if pref else True,
+        quiet_hours_enabled=pref.quiet_hours_enabled if pref else True,
+    )
+
+
+@router.patch("/preferences", response_model=PreferencesOut)
+def update_preferences_v2(
+    payload: PreferencesUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    pref = current_user.preferences
+    for field, val in payload.model_dump(exclude_none=True).items():
+        setattr(pref, field, val)
+    db.commit()
+    db.refresh(current_user)
+    return get_preferences_v2(current_user)
 
 
 @router.get("/users/me/export")

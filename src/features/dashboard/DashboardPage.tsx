@@ -302,6 +302,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               />
             ))}
           </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] pt-3 text-xs text-[var(--text-secondary)]">
+            <span>Today&apos;s planned session: DBMS Normalization Review (45 min)</span>
+            <Button size="sm" variant="secondary" onClick={() => onNavigate('studies')}>
+              Open Study Hub
+            </Button>
+          </div>
         </Card>
 
         <Card accentColor="cyan">

@@ -19,11 +19,15 @@ dependencies = [
   "PyJWT>=2.10.0",
   "httpx>=0.28.0",
   "python-multipart>=0.0.20",
+  "pypdf>=5.0.0",
 ]
 
 [project.optional-dependencies]
 postgres = ["psycopg[binary]>=3.2.0"]
 dev = ["pytest>=8.3.0"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

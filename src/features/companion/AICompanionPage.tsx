@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowLeft, Mic, Plus, Send, Trash2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Mic, Plus, RotateCcw, Send, Sparkles, Trash2 } from 'lucide-react';
 import { aiService } from '../../services/aiService';
 import type { ConversationThread, NavRoute } from '../../types/aarvia';
 import { AIActionApprovalCard } from '../../components/ai/AIActionApprovalCard';
@@ -17,6 +17,7 @@ export interface AICompanionPageProps {
   onClearThread: (threadId: string) => void;
   onApproveAction: (threadId: string, msgId: string, actionId: string) => void;
   onCancelAction: (threadId: string, msgId: string, actionId: string) => void;
+  onDeleteThread?: (threadId: string) => void;
   memoryEnabled: boolean;
   onNavigate: (route: NavRoute) => void;
 }
@@ -30,37 +31,57 @@ export const AICompanionPage: React.FC<AICompanionPageProps> = ({
   onClearThread,
   onApproveAction,
   onCancelAction,
+  onDeleteThread,
   memoryEnabled,
   onNavigate,
 }) => {
   const [composer, setComposer] = useState('');
   const [searchHistory, setSearchHistory] = useState('');
   const [isThinking, setIsThinking] = useState(false);
+  const [chatError, setChatError] = useState<string | null>(null);
+  const [lastFailedPrompt, setLastFailedPrompt] = useState<string | null>(null);
   const [voiceState, setVoiceState] = useState<'idle' | 'recording' | 'processing' | 'unavailable'>('idle');
   const [clearModalOpen, setClearModalOpen] = useState(false);
   const [editTimesOpen, setEditTimesOpen] = useState(false);
   const [mobileShowHistory, setMobileShowHistory] = useState(false);
   const [editedTime, setEditedTime] = useState('8:00 PM');
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const activeThread = conversations.find((c) => c.id === activeThreadId) ?? conversations[0];
   const filteredThreads = conversations.filter((c) =>
     c.title.toLowerCase().includes(searchHistory.toLowerCase())
   );
 
-  const sendPrompt = async (text: string) => {
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView?.({ behavior: 'smooth' });
+  }, [activeThread?.messages.length, isThinking]);
+
+  const sendPrompt = async (text: string, isRetry = false) => {
     const trimmed = text.trim();
-    if (!trimmed || !activeThread) return;
-    setComposer('');
-    onAppendMessage(activeThread.id, {
-      id: `usr-${Date.now()}`,
-      sender: 'user',
-      text: trimmed,
-      timestamp: 'Just now',
-    });
+    if (!trimmed || !activeThread || isThinking) return;
+    setChatError(null);
+    setLastFailedPrompt(null);
+    if (!isRetry) {
+      setComposer('');
+      onAppendMessage(activeThread.id, {
+        id: `usr-${Date.now()}`,
+        sender: 'user',
+        text: trimmed,
+        timestamp: 'Just now',
+      });
+    }
     setIsThinking(true);
-    const reply = await aiService.sendMessage(trimmed);
-    setIsThinking(false);
-    onAppendMessage(activeThread.id, reply);
+    try {
+      const reply = await aiService.sendMessage(trimmed, activeThread.id);
+      onAppendMessage(activeThread.id, reply);
+    } catch (err) {
+      setLastFailedPrompt(trimmed);
+      setChatError(
+        err instanceof Error ? err.message : 'Unable to reach AI Companion. Please retry.'
+      );
+    } finally {
+      setIsThinking(false);
+    }
   };
 
   const handleVoiceToggle = () => {
@@ -138,8 +159,33 @@ export const AICompanionPage: React.FC<AICompanionPageProps> = ({
                     className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[var(--color-cyan)]"
                   />
                 )}
-                <div className="truncate text-sm font-semibold text-white">{thread.title}</div>
-                <div className="mt-0.5 truncate text-xs text-[var(--color-cyan)]">{thread.subtitle}</div>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-semibold text-white">{thread.title}</div>
+                    <div className="mt-0.5 truncate text-xs text-[var(--color-cyan)]">{thread.subtitle}</div>
+                  </div>
+                  {onDeleteThread && conversations.length > 1 && (
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Delete conversation ${thread.title}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onDeleteThread(thread.id);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          onDeleteThread(thread.id);
+                        }
+                      }}
+                      className="rounded p-1 text-[var(--text-secondary)] hover:bg-white/10 hover:text-white"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </span>
+                  )}
+                </div>
               </button>
             );
           })}
@@ -190,6 +236,18 @@ export const AICompanionPage: React.FC<AICompanionPageProps> = ({
 
         {/* Messages Area */}
         <div className="flex-1 space-y-5 overflow-y-auto p-4 sm:p-6">
+          {activeThread && activeThread.messages.length === 0 && !isThinking && (
+            <div className="mx-auto my-8 max-w-md rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-card)] p-6 text-center space-y-3">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(6,214,255,0.45)] bg-[var(--surface-elevated)]">
+                <Sparkles className="h-5 w-5 text-[var(--color-cyan)]" />
+              </div>
+              <h3 className="font-heading text-base font-bold text-white">Start a conversation with AARVIA</h3>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Ask for study plans, concept explanations, or schedule reminders. Any planner changes always ask for your approval first.
+              </p>
+            </div>
+          )}
+
           {activeThread?.messages.map((msg) =>
             msg.sender === 'user' ? (
               <div key={msg.id} className="flex flex-col items-end">
@@ -258,6 +316,27 @@ export const AICompanionPage: React.FC<AICompanionPageProps> = ({
               </span>
             </div>
           )}
+
+          {chatError && (
+            <div
+              role="alert"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--status-danger-fg)]/40 bg-[var(--surface-card)] px-4 py-3 text-xs text-white"
+            >
+              <span>{chatError}</span>
+              {lastFailedPrompt && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+                  onClick={() => sendPrompt(lastFailedPrompt, true)}
+                >
+                  Retry
+                </Button>
+              )}
+            </div>
+          )}
+
+          <div ref={messagesEndRef} />
         </div>
 
         {/* Suggested Prompts + Composer */}
@@ -316,7 +395,12 @@ export const AICompanionPage: React.FC<AICompanionPageProps> = ({
             >
               Voice
             </Button>
-            <Button type="submit" size="sm" leftIcon={<Send className="h-3.5 w-3.5" />}>
+            <Button
+              type="submit"
+              size="sm"
+              disabled={isThinking || !composer.trim()}
+              leftIcon={<Send className="h-3.5 w-3.5" />}
+            >
               Send
             </Button>
           </form>

@@ -1,0 +1,36 @@
+name: AARVIA CD (Controlled Release)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target deployment environment"
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  deploy:
+    name: Deploy to ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required deployment secrets are configured
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          JWT_SECRET_KEY: ${{ secrets.JWT_SECRET_KEY }}
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$JWT_SECRET_KEY" ]; then
+            echo "Missing required environment secrets (DATABASE_URL / JWT_SECRET_KEY)."
+            exit 1
+          fi
+      - name: Build production containers (dry validation)
+        run: |
+          docker build -f backend/Dockerfile ./backend -t aarvia-backend:${{ github.sha }}
+          docker build -f Dockerfile.frontend . -t aarvia-frontend:${{ github.sha }}
+      - name: Post-deploy instructions
+        run: |
+          echo "Adapt push/migration/rollout steps to your chosen hosting provider (see design/AARVIA-Deployment-Guide.md)."

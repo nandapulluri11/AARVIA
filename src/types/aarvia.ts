@@ -91,10 +91,14 @@ export interface ConversationThread {
 
 export interface MemoryItem {
   id: string;
-  category: 'Academic' | 'Career' | 'Profile' | 'Preferences';
+  title?: string;
+  category: 'Academic' | 'Learning' | 'Career' | 'Communication' | 'Profile' | 'Preferences';
   content: string;
   savedDate: string;
+  updatedAt?: string;
   usedBy: string;
+  status?: 'pending_approval' | 'approved' | 'rejected' | 'disabled';
+  source?: 'user' | 'ai_proposal';
   enabled: boolean;
 }
 
