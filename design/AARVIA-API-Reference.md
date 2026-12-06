@@ -127,3 +127,19 @@
 | `POST` | `/api/v1/conversations/{conversation_id}/messages` | Yes | Save user prompt (auto-titles `New Conversation`), pass recent history + consented memories to AI provider, return `503` on provider failure, or emit `pending_approval` action proposal |
 | `POST` | `/api/v1/actions/{proposal_id}/approve` | Yes | Execute allowlisted tool (`create_task` or `create_reminder`) and mark `completed` |
 | `POST` | `/api/v1/actions/{proposal_id}/cancel` | Yes | Mark proposal `cancelled` without mutating database |
+| `GET` | `/api/v1/projects` | Yes | List user's projects and nested project tasks |
+| `POST` | `/api/v1/projects` | Yes | Create project (`name`, `subtitle`, `description`, `status`, `target_date`, `stack`) |
+| `GET` | `/api/v1/projects/{project_id}` | Yes | Get single owned project with tasks |
+| `PATCH` | `/api/v1/projects/{project_id}` | Yes | Update owned project metadata, status, or target date |
+| `DELETE` | `/api/v1/projects/{project_id}` | Yes | Delete owned project and its tasks (`204`) |
+| `POST` | `/api/v1/projects/{project_id}/tasks` | Yes | Add project task and recalculate `project_progress` |
+| `PATCH` | `/api/v1/projects/{project_id}/tasks/{task_id}` | Yes | Update/toggle project task and recalculate `project_progress` |
+| `DELETE` | `/api/v1/projects/{project_id}/tasks/{task_id}` | Yes | Delete project task (`204`) and recalculate `project_progress` |
+| `GET` | `/api/v1/habits` | Yes | List user's daily habits with `streak_days` and `progress` |
+| `POST` | `/api/v1/habits` | Yes | Create habit (`name`, `target_days`) |
+| `PATCH` | `/api/v1/habits/{habit_id}` | Yes | Update/toggle `completed_today`, updating `streak_days`, `completed_count`, `progress` |
+| `DELETE` | `/api/v1/habits/{habit_id}` | Yes | Delete owned habit (`204`) |
+| `GET` | `/api/v1/goals` | Yes | List user's personal goals |
+| `POST` | `/api/v1/goals` | Yes | Create personal goal (`title`, `status`, `target_date`, `progress`) |
+| `PATCH` | `/api/v1/goals/{goal_id}` | Yes | Update owned personal goal |
+| `DELETE` | `/api/v1/goals/{goal_id}` | Yes | Delete owned personal goal (`204`) |

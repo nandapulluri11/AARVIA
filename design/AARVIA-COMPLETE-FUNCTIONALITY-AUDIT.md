@@ -2,17 +2,16 @@
 ## Frontend + Backend + Database + API + Integration + End-to-End Audit
 
 **Date:** 2026-12-06  
-**Scope:** Phases 1–12 (`src/`, `backend/`, `migrations/versions/0001`–`0006`, `design/`)
+**Scope:** Phases 1–12 (`src/`, `backend/`, `migrations/versions/0001`–`0007`, `design/`)
 
 ---
 
 ## A. Executive Summary
 - **Overall Condition:** Backend APIs (**123** registered OpenAPI endpoints across 28 ORM tables), Alembic migrations (`0001`–`0006`), security/ownership enforcement, and React UI components are well-structured and pass automated verification on SQLite `:memory:` and JSDOM.
-- **Audit Totals:** 123 OpenAPI endpoints inventoried; **18/18** backend Pytest suites passed (SQLite `:memory:`); **15/15** frontend Vitest suites passed (JSDOM); TypeScript & Vite production build passed.
-- **Confirmed Bugs Found & Fixed During Audit:** 1 P1 bug (`SettingsPage.tsx` Export Data & Delete Account were simulated placeholders with no Log Out button — fixed and wired to `aarviaApi`).
-- **Remaining Partial/Demo Areas (Documented Honestly):**
-  - `ProjectsPage` and `PersonalLifePage` habits/goals remain local UI-only sample state (backend `/projects`, `/habits`, `/goals` endpoints exist and pass API tests, but those two UI pages do not yet fetch from `aarviaApi`).
-  - `App.tsx` initializes Dashboard/Companion/Studies/Memory/Reminders with `sampleData.ts` on mount and sends mutations to `aarviaApi` when authenticated, rather than performing a full initial `GET` hydration on login.
+- **Audit Totals:** Alembic migrations (`0001`–`0007`) verified; **19/19** backend Pytest suites passed (SQLite `:memory:`); **17/17** frontend Vitest suites passed (JSDOM); TypeScript & Vite production build passed.
+- **Confirmed Bugs Found & Fixed During Audit & Integration Fix:**
+  - **BUG-01 (P1):** `SettingsPage.tsx` Export Data & Delete Account wired to `aarviaApi` with `Log Out` button.
+  - **BUG-02 (P2):** `ProjectsPage.tsx`, `PersonalLifePage.tsx` (tasks, habits, personal goals), and `App.tsx` authenticated hydration/logout state clearing wired end-to-end to backend `/projects`, `/habits`, `/goals`, `/tasks`, and `/actions` APIs with migration `0007`.
 - **Blocked External Checks:** Live Chrome DevTools browser run (`DevToolsActivePort` missing), live PostgreSQL 18 (`fe_sendauth: no password supplied`), Docker runtime (`docker` CLI unavailable), live LLM (`AI_API_KEY` unset; `MockAIProvider` active), and SMTP (`SMTP_ENABLED=false`).
 - **Release Recommendation:** **READY FOR CONTROLLED BETA** — Core functionality is verified, with documented noncritical limitations.
 
@@ -52,7 +51,7 @@
 | ID | Severity | Feature | Description | Fix Applied | Retest Result |
 |---|---|---|---|---|---|
 | **BUG-01** | **P1 (High)** | Settings (`SettingsPage.tsx`, `aarviaApi.ts`) | `Export Data` and `Confirm Delete` account buttons were simulated placeholders with no `Log Out` button | Added `exportMyData()` & `deleteMyAccount()` in `aarviaApi.ts`; wired real JSON download, `DELETE /users/me`, and `Log Out` button in `SettingsPage.tsx` | **Passed** (Vitest test 15) |
-| **BUG-02** | **P2 (Medium)** | Projects & Personal Life (`ProjectsPage.tsx`, `PersonalLifePage.tsx`) | Habits, personal goals, and projects UI display `sampleData.ts` without fetching `/projects`, `/habits`, `/goals` | Documented as V1 demo UI foundation; backend endpoints verified via Pytest | **Documented** |
+| **BUG-02** | **P2 (Medium)** | Projects, Personal Life & App Hydration (`ProjectsPage.tsx`, `PersonalLifePage.tsx`, `App.tsx`) | Habits, personal goals, projects, and initial `App.tsx` state used `sampleData.ts` without backend hydration | Added migration `0007`, full `/projects`, `/habits`, `/goals` CRUD endpoints, wired `ProjectsPage` & `PersonalLifePage`, and added `App.tsx` authenticated hydration & logout clearing | **Passed** (`19/19` Pytest, `17/17` Vitest) |
 
 ## G. Final Release Recommendation
 **READY FOR CONTROLLED BETA** — Core functionality is verified, with documented noncritical limitations.

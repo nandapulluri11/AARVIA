@@ -122,3 +122,158 @@ def test_pin_to_pin_full_crud_persistence_and_cross_user_isolation(audit_client:
     cg = audit_client.post("/api/v1/career/goals", json={"title": "Cloud Engineer"}, headers=h_a).json()
     assert audit_client.patch(f"/api/v1/career/goals/{cg['id']}", json={"status": "paused"}, headers=h_a).json()["status"] == "paused"
     assert audit_client.delete(f"/api/v1/career/goals/{cg['id']}", headers=h_a).status_code == 204
+
+
+def test_projects_habits_goals_crud_ownership_and_progress(audit_client: TestClient):
+    r_a = audit_client.post(
+        "/api/v1/auth/register",
+        json={"email": "proj_a@university.edu", "password": "Password123!", "full_name": "User A"},
+    )
+    r_b = audit_client.post(
+        "/api/v1/auth/register",
+        json={"email": "proj_b@university.edu", "password": "Password123!", "full_name": "User B"},
+    )
+    assert r_a.status_code == 201 and r_b.status_code == 201
+    h_a = {"Authorization": f"Bearer {r_a.json()['access_token']}"}
+    h_b = {"Authorization": f"Bearer {r_b.json()['access_token']}"}
+
+    # 1. Projects + ProjectTasks CRUD & progress recalculation
+    proj_resp = audit_client.post(
+        "/api/v1/projects",
+        headers=h_a,
+        json={
+            "name": "AARVIA Capstone",
+            "subtitle": "Full-stack AI Companion",
+            "description": "End-to-end student workspace",
+            "status": "in_progress",
+            "target_date": "2026-07-01",
+            "stack": ["React", "FastAPI"],
+        },
+    )
+    assert proj_resp.status_code == 201
+    proj = proj_resp.json()
+    pid = proj["id"]
+    assert proj["progress"] == 0
+
+    t1 = audit_client.post(f"/api/v1/projects/{pid}/tasks", headers=h_a, json={"title": "Design schema"}).json()
+    t2 = audit_client.post(f"/api/v1/projects/{pid}/tasks", headers=h_a, json={"title": "Wire UI"}).json()
+    assert t2["project_progress"] == 0
+
+    t1_done = audit_client.patch(
+        f"/api/v1/projects/{pid}/tasks/{t1['id']}",
+        headers=h_a,
+        json={"completed": True},
+    )
+    assert t1_done.status_code == 200
+    assert t1_done.json()["project_progress"] == 50
+
+    t2_done = audit_client.patch(
+        f"/api/v1/projects/{pid}/tasks/{t2['id']}",
+        headers=h_a,
+        json={"completed": True},
+    )
+    assert t2_done.status_code == 200
+    assert t2_done.json()["project_progress"] == 100
+
+    # Cross-user isolation on project & task
+    assert audit_client.get(f"/api/v1/projects/{pid}", headers=h_b).status_code == 404
+    assert audit_client.patch(f"/api/v1/projects/{pid}", headers=h_b, json={"name": "Hijack"}).status_code == 404
+    assert audit_client.delete(f"/api/v1/projects/{pid}", headers=h_b).status_code == 404
+
+    upd_proj = audit_client.patch(
+        f"/api/v1/projects/{pid}",
+        headers=h_a,
+        json={"status": "completed", "target_date": "2026-06-20"},
+    )
+    assert upd_proj.status_code == 200
+    assert upd_proj.json()["status"] == "completed"
+    assert len(upd_proj.json()["tasks"]) == 2
+
+    del_t = audit_client.delete(f"/api/v1/projects/{pid}/tasks/{t1['id']}", headers=h_a)
+    assert del_t.status_code == 204
+    refetched = audit_client.get(f"/api/v1/projects/{pid}", headers=h_a)
+    assert refetched.status_code == 200
+    assert refetched.json()["progress"] == 100
+
+    # 2. Habits CRUD + streak/progress calculation + ownership
+    hab_resp = audit_client.post("/api/v1/habits", headers=h_a, json={"name": "DSA Daily", "target_days": 10})
+    assert hab_resp.status_code == 201
+    hid = hab_resp.json()["id"]
+    assert hab_resp.json()["progress"] == 0
+
+    hab_done = audit_client.patch(f"/api/v1/habits/{hid}", headers=h_a, json={"completed_today": True})
+    assert hab_done.status_code == 200
+    assert hab_done.json()["streak_days"] == 1
+    assert hab_done.json()["completed_count"] == 1
+    assert hab_done.json()["progress"] == 10
+
+    assert audit_client.patch(f"/api/v1/habits/{hid}", headers=h_b, json={"completed_today": False}).status_code == 404
+    assert audit_client.delete(f"/api/v1/habits/{hid}", headers=h_b).status_code == 404
+
+    # 3. Goals CRUD + ownership
+    goal_resp = audit_client.post(
+        "/api/v1/goals",
+        headers=h_a,
+        json={"title": "Maintain 8.5 CGPA", "target_date": "2026-08-01", "progress": 50},
+    )
+    assert goal_resp.status_code == 201
+    gid = goal_resp.json()["id"]
+    assert goal_resp.json()["progress"] == 50
+
+    goal_upd = audit_client.patch(
+        f"/api/v1/goals/{gid}",
+        headers=h_a,
+        json={"progress": 100, "status": "completed"},
+    )
+    assert goal_upd.status_code == 200
+    assert goal_upd.json()["status"] == "completed"
+
+    assert audit_client.delete(f"/api/v1/goals/{gid}", headers=h_b).status_code == 404
+    assert audit_client.delete(f"/api/v1/goals/{gid}", headers=h_a).status_code == 204
+    assert audit_client.delete(f"/api/v1/habits/{hid}", headers=h_a).status_code == 204
+    assert audit_client.delete(f"/api/v1/projects/{pid}", headers=h_a).status_code == 204
+
+
+def test_post_integration_security_and_progress_invariants(audit_client: TestClient):
+    r_a = audit_client.post(
+        "/api/v1/auth/register",
+        json={"email": "sec_a@university.edu", "password": "Password123!", "full_name": "Sec A"},
+    )
+    assert r_a.status_code == 201
+    h_a = {"Authorization": f"Bearer {r_a.json()['access_token']}"}
+
+    # Invalid / non-existent IDs return 404
+    assert audit_client.get("/api/v1/projects/nonexistent-id", headers=h_a).status_code == 404
+    assert audit_client.patch("/api/v1/habits/nonexistent-id", headers=h_a, json={"completed_today": True}).status_code == 404
+    assert audit_client.delete("/api/v1/goals/nonexistent-id", headers=h_a).status_code == 404
+
+    # Whitespace-only & invalid bounds return 422
+    assert audit_client.post("/api/v1/projects", headers=h_a, json={"name": "   "}).status_code == 422
+    assert audit_client.post("/api/v1/habits", headers=h_a, json={"name": "   ", "target_days": 7}).status_code == 422
+    assert audit_client.post("/api/v1/habits", headers=h_a, json={"name": "Valid", "target_days": 0}).status_code == 422
+    assert audit_client.post("/api/v1/goals", headers=h_a, json={"title": "Valid", "progress": 150}).status_code == 422
+
+    # Create two projects and verify cross-project task spoofing + progress immutability when tasks exist
+    p1 = audit_client.post("/api/v1/projects", headers=h_a, json={"name": "Proj 1"}).json()
+    p2 = audit_client.post("/api/v1/projects", headers=h_a, json={"name": "Proj 2"}).json()
+    t1 = audit_client.post(f"/api/v1/projects/{p1['id']}/tasks", headers=h_a, json={"title": "Task 1"}).json()
+    t2 = audit_client.post(f"/api/v1/projects/{p1['id']}/tasks", headers=h_a, json={"title": "Task 2"}).json()
+    audit_client.patch(f"/api/v1/projects/{p1['id']}/tasks/{t1['id']}", headers=h_a, json={"completed": True})
+
+    # Spoofing t1 under p2 must return 404
+    assert audit_client.patch(f"/api/v1/projects/{p2['id']}/tasks/{t1['id']}", headers=h_a, json={"completed": False}).status_code == 404
+    assert audit_client.delete(f"/api/v1/projects/{p2['id']}/tasks/{t1['id']}", headers=h_a).status_code == 404
+
+    # Attempting to overwrite project progress to 99 while tasks are 1/2 completed (50%) must keep 50%
+    spoof_prog = audit_client.patch(f"/api/v1/projects/{p1['id']}", headers=h_a, json={"progress": 99})
+    assert spoof_prog.status_code == 200
+    assert spoof_prog.json()["progress"] == 50
+
+    # Deleting project cleans up tasks cleanly (no 500 or orphaned access)
+    assert audit_client.delete(f"/api/v1/projects/{p1['id']}", headers=h_a).status_code == 204
+    assert audit_client.get(f"/api/v1/projects/{p1['id']}", headers=h_a).status_code == 404
+
+    # Goal progress=100 automatically syncs status="completed"
+    g = audit_client.post("/api/v1/goals", headers=h_a, json={"title": "Auto Complete Goal", "progress": 100})
+    assert g.status_code == 201
+    assert g.json()["status"] == "completed"

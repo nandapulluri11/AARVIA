@@ -270,4 +270,14 @@ Phase 2.6 (High-Fidelity UI Design) is **In Progress**:
 
 ---
 
+## Phase 12 V1 Integration Fix & Final Verification
+
+| Deliverable | Status | Primary File(s) | Notes |
+|---|---|---|---|
+| Projects, Habits & Goals Backend + Migration `0007` | **Completed** | `backend/migrations/versions/0007_phase12_projects_habits_goals.py` · `backend/app/api_routes/modules.py` | Full CRUD, auto progress/streak calculation, JWT `sub` ownership |
+| Frontend Hydration, Projects & Personal Life Wiring | **Completed** | `src/app/App.tsx` · `src/features/projects/ProjectsPage.tsx` · `src/features/personal-life/PersonalLifePage.tsx` | Authenticated hydration, logout clearing, and full CRUD UI |
+| Final V1 Verification Suite | **Completed** | `design/AARVIA-V1-INTEGRATION-AND-RELEASE-VERIFICATION.md` | `19/19` Pytest, `17/17` Vitest, `tsc --noEmit`, `vite build`, `alembic upgrade head` passed |
+
+---
+
 *AARVIA — More Than AI. A Companion for Life.*

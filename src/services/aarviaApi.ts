@@ -87,10 +87,10 @@ export const aarviaApi = {
     return apiRequest<TaskItem[]>('/tasks');
   },
 
-  createTask(title: string) {
+  createTask(title: string, opts?: { category?: string; due_label?: string; time_block?: string }) {
     return apiRequest<TaskItem>('/tasks', {
       method: 'POST',
-      body: JSON.stringify({ title }),
+      body: JSON.stringify({ title, ...opts }),
     });
   },
 
@@ -609,5 +609,202 @@ export const aarviaApi = {
 
   resetNotificationPreferences() {
     return apiRequest('/notification-preferences/reset', { method: 'POST' });
+  },
+
+  updateTask(taskId: string, payload: { title?: string; category?: string; due_label?: string; priority?: string; completed?: boolean; time_block?: string }) {
+    return apiRequest<TaskItem>(`/tasks/${taskId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteTask(taskId: string) {
+    return apiRequest<void>(`/tasks/${taskId}`, { method: 'DELETE' });
+  },
+
+  approveAction(proposalId: string) {
+    return apiRequest<{ id: string; status: string; message: string }>(`/actions/${proposalId}/approve`, {
+      method: 'POST',
+    });
+  },
+
+  cancelAction(proposalId: string) {
+    return apiRequest<{ id: string; status: string }>(`/actions/${proposalId}/cancel`, {
+      method: 'POST',
+    });
+  },
+
+  listProjects() {
+    return apiRequest<Array<{
+      id: string;
+      name: string;
+      subtitle: string;
+      description: string;
+      status: string;
+      target_date: string;
+      progress: number;
+      stack: string[];
+      tasks: Array<{ id: string; title: string; completed: boolean }>;
+      created_at?: string;
+      updated_at?: string;
+    }>>('/projects');
+  },
+
+  createProject(payload: { name: string; subtitle?: string; description?: string; status?: string; target_date?: string; stack?: string[] }) {
+    return apiRequest<{
+      id: string;
+      name: string;
+      subtitle: string;
+      description: string;
+      status: string;
+      target_date: string;
+      progress: number;
+      stack: string[];
+      tasks: Array<{ id: string; title: string; completed: boolean }>;
+    }>('/projects', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  getProject(projectId: string) {
+    return apiRequest<{
+      id: string;
+      name: string;
+      subtitle: string;
+      description: string;
+      status: string;
+      target_date: string;
+      progress: number;
+      stack: string[];
+      tasks: Array<{ id: string; title: string; completed: boolean }>;
+    }>(`/projects/${projectId}`);
+  },
+
+  updateProject(projectId: string, payload: { name?: string; subtitle?: string; description?: string; status?: string; target_date?: string; stack?: string[]; progress?: number }) {
+    return apiRequest<{
+      id: string;
+      name: string;
+      subtitle: string;
+      description: string;
+      status: string;
+      target_date: string;
+      progress: number;
+      stack: string[];
+      tasks: Array<{ id: string; title: string; completed: boolean }>;
+    }>(`/projects/${projectId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteProject(projectId: string) {
+    return apiRequest<void>(`/projects/${projectId}`, { method: 'DELETE' });
+  },
+
+  createProjectTask(projectId: string, payload: { title: string; completed?: boolean }) {
+    return apiRequest<{ id: string; title: string; completed: boolean; project_progress: number }>(`/projects/${projectId}/tasks`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  updateProjectTask(projectId: string, taskId: string, payload: { title?: string; completed?: boolean }) {
+    return apiRequest<{ id: string; title: string; completed: boolean; project_progress: number }>(`/projects/${projectId}/tasks/${taskId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteProjectTask(projectId: string, taskId: string) {
+    return apiRequest<void>(`/projects/${projectId}/tasks/${taskId}`, {
+      method: 'DELETE',
+    });
+  },
+
+  listHabits() {
+    return apiRequest<Array<{
+      id: string;
+      name: string;
+      streak_days: number;
+      target_days: number;
+      completed_count: number;
+      completed_today: boolean;
+      progress: number;
+    }>>('/habits');
+  },
+
+  createHabit(payload: { name: string; target_days?: number }) {
+    return apiRequest<{
+      id: string;
+      name: string;
+      streak_days: number;
+      target_days: number;
+      completed_count: number;
+      completed_today: boolean;
+      progress: number;
+    }>('/habits', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  updateHabit(habitId: string, payload: { name?: string; target_days?: number; completed_today?: boolean }) {
+    return apiRequest<{
+      id: string;
+      name: string;
+      streak_days: number;
+      target_days: number;
+      completed_count: number;
+      completed_today: boolean;
+      progress: number;
+    }>(`/habits/${habitId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteHabit(habitId: string) {
+    return apiRequest<void>(`/habits/${habitId}`, { method: 'DELETE' });
+  },
+
+  listGoals() {
+    return apiRequest<Array<{
+      id: string;
+      title: string;
+      status: string;
+      target_date: string;
+      progress: number;
+    }>>('/goals');
+  },
+
+  createGoal(payload: { title: string; status?: string; target_date?: string; progress?: number }) {
+    return apiRequest<{
+      id: string;
+      title: string;
+      status: string;
+      target_date: string;
+      progress: number;
+    }>('/goals', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  updateGoal(goalId: string, payload: { title?: string; status?: string; target_date?: string; progress?: number }) {
+    return apiRequest<{
+      id: string;
+      title: string;
+      status: string;
+      target_date: string;
+      progress: number;
+    }>(`/goals/${goalId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteGoal(goalId: string) {
+    return apiRequest<void>(`/goals/${goalId}`, { method: 'DELETE' });
   },
 };

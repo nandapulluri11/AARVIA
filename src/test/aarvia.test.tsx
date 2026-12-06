@@ -1,7 +1,13 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { App } from '../app/App';
+import { aarviaApi } from '../services/aarviaApi';
 import { getAuthToken, setAuthToken } from '../services/apiClient';
+
+afterEach(() => {
+  setAuthToken(null);
+  vi.restoreAllMocks();
+});
 
 describe('AARVIA Frontend Foundation (Phases 2.7–2.9)', () => {
   it('renders the Dashboard (DASH-01) with greeting, KPIs, tasks, exams, and AI suggestion', () => {
@@ -239,5 +245,141 @@ describe('AARVIA Frontend Foundation (Phases 2.7–2.9)', () => {
     expect(screen.getByRole('button', { name: /Log Out/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Log Out/i }));
     expect(getAuthToken()).toBeNull();
+  });
+
+  it('hydrates authenticated App data from backend and clears state on logout', async () => {
+    setAuthToken('jwt-user-1');
+    const prefsSpy = vi.spyOn(aarviaApi, 'getPreferences').mockResolvedValue({
+      preferred_language: 'TE',
+      memory_enabled: true,
+      notifications_enabled: true,
+    });
+    const tasksSpy = vi.spyOn(aarviaApi, 'listTasks').mockResolvedValue([
+      {
+        id: 'db-t-1',
+        title: 'Persisted Backend Task',
+        category: 'DBMS',
+        dueLabel: 'Tomorrow',
+        priority: 'high',
+        completed: false,
+      },
+    ]);
+    const convSpy = vi.spyOn(aarviaApi, 'listConversations').mockResolvedValue([]);
+    const memSpy = vi.spyOn(aarviaApi, 'listMemories').mockResolvedValue([]);
+    const remSpy = vi.spyOn(aarviaApi, 'listRemindersV2').mockResolvedValue([]);
+
+    render(<App />);
+    expect(await screen.findByText('Persisted Backend Task')).toBeInTheDocument();
+    expect(screen.queryByText('Finish DBMS Normalization Notes')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole('button', { name: /Settings/i })[0]);
+    fireEvent.click(screen.getByRole('button', { name: /Log Out/i }));
+    expect(getAuthToken()).toBeNull();
+
+    prefsSpy.mockRestore();
+    tasksSpy.mockRestore();
+    convSpy.mockRestore();
+    memSpy.mockRestore();
+    remSpy.mockRestore();
+  });
+
+  it('supports authenticated Projects, Habits, and Goals CRUD via aarviaApi', async () => {
+    setAuthToken('jwt-user-2');
+    vi.spyOn(aarviaApi, 'getPreferences').mockResolvedValue({
+      preferred_language: 'EN',
+      memory_enabled: true,
+      notifications_enabled: true,
+    });
+    vi.spyOn(aarviaApi, 'listTasks').mockResolvedValue([]);
+    vi.spyOn(aarviaApi, 'listConversations').mockResolvedValue([]);
+    vi.spyOn(aarviaApi, 'listMemories').mockResolvedValue([]);
+    vi.spyOn(aarviaApi, 'listRemindersV2').mockResolvedValue([]);
+
+    const listProjSpy = vi.spyOn(aarviaApi, 'listProjects').mockResolvedValue([
+      {
+        id: 'proj-1',
+        name: 'Cloud Lab',
+        subtitle: 'AWS + Docker',
+        description: '',
+        status: 'active',
+        target_date: '2026-06-30',
+        progress: 0,
+        stack: ['Docker'],
+        tasks: [{ id: 'pt-1', title: 'Write Dockerfile', completed: false }],
+      },
+    ]);
+    const toggleProjTaskSpy = vi.spyOn(aarviaApi, 'updateProjectTask').mockResolvedValue({
+      id: 'pt-1',
+      title: 'Write Dockerfile',
+      completed: true,
+      project_progress: 100,
+    });
+
+    const listHabitsSpy = vi.spyOn(aarviaApi, 'listHabits').mockResolvedValue([
+      {
+        id: 'hab-1',
+        name: 'Morning Revision',
+        streak_days: 0,
+        target_days: 10,
+        completed_count: 0,
+        completed_today: false,
+        progress: 0,
+      },
+    ]);
+    const updHabitSpy = vi.spyOn(aarviaApi, 'updateHabit').mockResolvedValue({
+      id: 'hab-1',
+      name: 'Morning Revision',
+      streak_days: 1,
+      target_days: 10,
+      completed_count: 1,
+      completed_today: true,
+      progress: 10,
+    });
+
+    const listGoalsSpy = vi.spyOn(aarviaApi, 'listGoals').mockResolvedValue([
+      {
+        id: 'goal-1',
+        title: 'Publish Research Paper',
+        status: 'active',
+        target_date: '2026-09-01',
+        progress: 50,
+      },
+    ]);
+    const updGoalSpy = vi.spyOn(aarviaApi, 'updateGoal').mockResolvedValue({
+      id: 'goal-1',
+      title: 'Publish Research Paper',
+      status: 'completed',
+      target_date: '2026-09-01',
+      progress: 100,
+    });
+
+    render(<App />);
+
+    // Projects tab
+    fireEvent.click(screen.getAllByRole('button', { name: /Projects/i })[0]);
+    expect(await screen.findByText('Cloud Lab')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Write Dockerfile'));
+    expect(await screen.findByText('100%')).toBeInTheDocument();
+    expect(toggleProjTaskSpy).toHaveBeenCalledWith('proj-1', 'pt-1', { completed: true });
+
+    // Personal Life tab (Habits & Goals)
+    fireEvent.click(screen.getAllByRole('button', { name: /Life/i })[0]);
+    expect(await screen.findByText('Morning Revision')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Tap to Complete'));
+    expect(await screen.findByText('Done Today')).toBeInTheDocument();
+    expect(updHabitSpy).toHaveBeenCalledWith('hab-1', { completed_today: true });
+
+    expect(screen.getByText('Publish Research Paper')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /\+10% Progress/i }));
+    expect(updGoalSpy).toHaveBeenCalledWith('goal-1', { progress: 60, status: 'in_progress' });
+    fireEvent.click(screen.getByRole('button', { name: /Mark Complete/i }));
+    expect(updGoalSpy).toHaveBeenCalledWith('goal-1', { progress: 100, status: 'completed' });
+
+    listProjSpy.mockRestore();
+    toggleProjTaskSpy.mockRestore();
+    listHabitsSpy.mockRestore();
+    updHabitSpy.mockRestore();
+    listGoalsSpy.mockRestore();
+    updGoalSpy.mockRestore();
   });
 });

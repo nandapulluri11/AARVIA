@@ -7,8 +7,12 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
 
-export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => void }> = ({
+export const AuthOnboardingPage: React.FC<{
+  onNavigate: (route: NavRoute) => void;
+  onAuthSuccess?: () => void;
+}> = ({
   onNavigate,
+  onAuthSuccess,
 }) => {
   const [step, setStep] = useState<'welcome' | 'login' | 'register' | 'forgot' | 'onboarding'>('welcome');
   const [email, setEmail] = useState('nanda.kishore@university.edu');
@@ -86,6 +90,7 @@ export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => voi
               setSubmitting(true);
               try {
                 await aarviaApi.login(email, password);
+                onAuthSuccess?.();
                 onNavigate('dashboard');
               } catch (err) {
                 setError(
@@ -132,6 +137,7 @@ export const AuthOnboardingPage: React.FC<{ onNavigate: (route: NavRoute) => voi
               setSubmitting(true);
               try {
                 await aarviaApi.register({ email, password, full_name: fullName });
+                onAuthSuccess?.();
                 setStep('onboarding');
               } catch (err) {
                 setError(

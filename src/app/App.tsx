@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   SAMPLE_CONVERSATIONS,
   SAMPLE_MEMORIES,
@@ -48,15 +48,22 @@ const ROUTE_TITLES: Record<NavRoute, string> = {
 };
 
 export const App: React.FC = () => {
+  const hasToken = Boolean(getAuthToken());
   const [route, setRoute] = useState<NavRoute>('dashboard');
   const [language, setLanguage] = useState<LanguageCode>('EN');
   const [searchQuery, setSearchQuery] = useState('');
-  const [tasks, setTasks] = useState<TaskItem[]>(SAMPLE_TASKS);
-  const [conversations, setConversations] = useState<ConversationThread[]>(SAMPLE_CONVERSATIONS);
-  const [activeThreadId, setActiveThreadId] = useState<string>(SAMPLE_CONVERSATIONS[0].id);
-  const [memories, setMemories] = useState<MemoryItem[]>(SAMPLE_MEMORIES);
+  const [tasks, setTasks] = useState<TaskItem[]>(() => (hasToken ? [] : SAMPLE_TASKS));
+  const [conversations, setConversations] = useState<ConversationThread[]>(() =>
+    hasToken ? [] : SAMPLE_CONVERSATIONS
+  );
+  const [activeThreadId, setActiveThreadId] = useState<string>(() =>
+    hasToken ? '' : SAMPLE_CONVERSATIONS[0].id
+  );
+  const [memories, setMemories] = useState<MemoryItem[]>(() => (hasToken ? [] : SAMPLE_MEMORIES));
   const [memoryEnabled, setMemoryEnabled] = useState(true);
-  const [reminders, setReminders] = useState<ReminderItem[]>(SAMPLE_REMINDERS);
+  const [reminders, setReminders] = useState<ReminderItem[]>(() =>
+    hasToken ? [] : SAMPLE_REMINDERS
+  );
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const [dashboardProposal, setDashboardProposal] = useState<AIActionProposal>({
@@ -82,25 +89,196 @@ export const App: React.FC = () => {
     }, 3500);
   };
 
-  const handleToggleTask = (id: string) => {
-    setTasks((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
-    );
+  const hydrateAuthenticatedData = useCallback(async () => {
+    if (!getAuthToken()) return;
+    setTasks([]);
+    setConversations([]);
+    setMemories([]);
+    setReminders([]);
+
+    const [prefsRes, tasksRes, convsRes, memsRes, remsRes] = await Promise.allSettled([
+      aarviaApi.getPreferences(),
+      aarviaApi.listTasks(),
+      aarviaApi.listConversations(),
+      aarviaApi.listMemories(),
+      aarviaApi.listRemindersV2(),
+    ]);
+
+    if (prefsRes.status === 'fulfilled' && prefsRes.value) {
+      if (prefsRes.value.preferred_language) {
+        setLanguage(prefsRes.value.preferred_language);
+      }
+      if (typeof prefsRes.value.memory_enabled === 'boolean') {
+        setMemoryEnabled(prefsRes.value.memory_enabled);
+      }
+    }
+
+    if (tasksRes.status === 'fulfilled' && Array.isArray(tasksRes.value)) {
+      setTasks(
+        tasksRes.value.map((t) => ({
+          id: t.id,
+          title: t.title,
+          category: (t.category as TaskItem['category']) || 'Personal',
+          dueLabel: (t as unknown as { due_label?: string }).due_label || t.dueLabel || 'Today',
+          priority: (t.priority as TaskItem['priority']) || 'normal',
+          completed: Boolean(t.completed),
+          timeBlock: (t as unknown as { time_block?: string }).time_block || t.timeBlock || '',
+        }))
+      );
+    }
+
+    if (convsRes.status === 'fulfilled' && Array.isArray(convsRes.value)) {
+      const threads: ConversationThread[] = convsRes.value.map((c) => ({
+        id: c.id,
+        title: c.title,
+        group: 'Today',
+        subtitle: c.created_at ? new Date(c.created_at).toLocaleDateString() : 'Recent',
+        messages: [],
+      }));
+      setConversations(threads);
+      if (threads[0]) {
+        setActiveThreadId(threads[0].id);
+        aarviaApi
+          .getConversation(threads[0].id)
+          .then((detail) => {
+            setConversations((prev) =>
+              prev.map((c) =>
+                c.id === detail.id
+                  ? {
+                      ...c,
+                      messages: detail.messages.map((m) => ({
+                        id: m.id,
+                        sender: m.sender,
+                        text: m.content,
+                        timestamp: new Date(m.created_at).toLocaleTimeString([], {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        }),
+                      })),
+                    }
+                  : c
+              )
+            );
+          })
+          .catch(() => {});
+      }
+    }
+
+    if (memsRes.status === 'fulfilled' && Array.isArray(memsRes.value)) {
+      setMemories(memsRes.value);
+    }
+
+    if (remsRes.status === 'fulfilled' && Array.isArray(remsRes.value)) {
+      setReminders(
+        remsRes.value.map((r) => ({
+          id: r.id,
+          title: r.title,
+          subtitle: r.description || 'Smart reminder',
+          dueLabel: r.reminder_datetime || 'Scheduled',
+          urgency: 'info',
+          category: 'Task',
+          approved: r.status !== 'cancelled',
+        }))
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    if (getAuthToken()) {
+      void hydrateAuthenticatedData();
+    }
+  }, [hydrateAuthenticatedData]);
+
+  const handleLogout = () => {
+    setTasks([]);
+    setConversations([]);
+    setActiveThreadId('');
+    setMemories([]);
+    setReminders([]);
+    setLanguage('EN');
+    setMemoryEnabled(true);
   };
 
-  const handleAddTask = (title: string) => {
+  const handleToggleTask = async (id: string) => {
+    const existing = tasks.find((t) => t.id === id);
+    const nextCompleted = existing ? !existing.completed : true;
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, completed: nextCompleted } : t))
+    );
+    if (getAuthToken()) {
+      try {
+        await aarviaApi.updateTask(id, { completed: nextCompleted });
+      } catch {
+        // Revert if backend fails
+        setTasks((prev) =>
+          prev.map((t) => (t.id === id ? { ...t, completed: !nextCompleted } : t))
+        );
+        pushToast('warning', 'Unable to update task');
+      }
+    }
+  };
+
+  const handleAddTask = async (
+    title: string,
+    category: TaskItem['category'] = 'Personal',
+    timeBlock = 'Anytime',
+    dueLabel = 'Today'
+  ) => {
+    if (getAuthToken()) {
+      try {
+        const created = await aarviaApi.createTask(title, {
+          category,
+          due_label: dueLabel,
+          time_block: timeBlock,
+        });
+        setTasks((prev) => [
+          {
+            id: created.id,
+            title: created.title,
+            category: (created.category as TaskItem['category']) || category,
+            dueLabel: (created as unknown as { due_label?: string }).due_label || dueLabel,
+            priority: (created.priority as TaskItem['priority']) || 'normal',
+            completed: Boolean(created.completed),
+            timeBlock: (created as unknown as { time_block?: string }).time_block || timeBlock,
+          },
+          ...prev,
+        ]);
+        pushToast('success', 'Task saved');
+        return;
+      } catch {
+        pushToast('warning', 'Unable to save task');
+        return;
+      }
+    }
     setTasks((prev) => [
       {
         id: `t-${Date.now()}`,
         title,
-        category: 'Personal',
-        dueLabel: 'Today',
+        category,
+        dueLabel,
         priority: 'normal',
         completed: false,
+        timeBlock,
       },
       ...prev,
     ]);
     pushToast('success', 'Task added to today');
+  };
+
+  const handleDeleteTask = async (id: string) => {
+    const prevTasks = tasks;
+    setTasks((prev) => prev.filter((t) => t.id !== id));
+    if (getAuthToken()) {
+      try {
+        await aarviaApi.deleteTask(id);
+        pushToast('info', 'Task deleted');
+      } catch {
+        setTasks(prevTasks);
+        pushToast('warning', 'Unable to delete task');
+      }
+    } else {
+      pushToast('info', 'Task deleted');
+    }
   };
 
   const handleAskFromDashboard = async (prompt: string) => {
@@ -139,6 +317,16 @@ export const App: React.FC = () => {
   };
 
   const handleApproveChatAction = async (threadId: string, msgId: string) => {
+    const thread = conversations.find((c) => c.id === threadId);
+    const proposal = thread?.messages.find((m) => m.id === msgId)?.actionProposal;
+    if (getAuthToken() && proposal?.id) {
+      try {
+        await aarviaApi.approveAction(proposal.id);
+      } catch {
+        pushToast('warning', 'Unable to approve action');
+        return;
+      }
+    }
     setConversations((prev) =>
       prev.map((c) =>
         c.id !== threadId
@@ -152,7 +340,9 @@ export const App: React.FC = () => {
                       actionProposal: {
                         ...m.actionProposal,
                         state: 'completed',
-                        resultMessage: 'Approved and added to Study Planner (simulated local state)',
+                        resultMessage: getAuthToken()
+                          ? 'Approved and persisted to Study Planner'
+                          : 'Approved and added to Study Planner (Demo mode)',
                       },
                     }
                   : m
@@ -163,7 +353,16 @@ export const App: React.FC = () => {
     pushToast('success', 'Action approved & added to Study Planner');
   };
 
-  const handleCancelChatAction = (threadId: string, msgId: string) => {
+  const handleCancelChatAction = async (threadId: string, msgId: string) => {
+    const thread = conversations.find((c) => c.id === threadId);
+    const proposal = thread?.messages.find((m) => m.id === msgId)?.actionProposal;
+    if (getAuthToken() && proposal?.id) {
+      try {
+        await aarviaApi.cancelAction(proposal.id);
+      } catch {
+        // Ignore network failure on cancel fallback
+      }
+    }
     setConversations((prev) =>
       prev.map((c) =>
         c.id !== threadId
@@ -220,7 +419,35 @@ export const App: React.FC = () => {
         <AICompanionPage
           conversations={conversations}
           activeThreadId={activeThreadId}
-          onSelectThread={setActiveThreadId}
+          onSelectThread={(threadId) => {
+            setActiveThreadId(threadId);
+            const target = conversations.find((c) => c.id === threadId);
+            if (getAuthToken() && target && target.messages.length === 0) {
+              aarviaApi
+                .getConversation(threadId)
+                .then((detail) => {
+                  setConversations((prev) =>
+                    prev.map((c) =>
+                      c.id === detail.id
+                        ? {
+                            ...c,
+                            messages: detail.messages.map((m) => ({
+                              id: m.id,
+                              sender: m.sender,
+                              text: m.content,
+                              timestamp: new Date(m.created_at).toLocaleTimeString([], {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              }),
+                            })),
+                          }
+                        : c
+                    )
+                  );
+                })
+                .catch(() => {});
+            }
+          }}
           onNewConversation={async () => {
             let id = `c-${Date.now()}`;
             if (getAuthToken()) {
@@ -282,7 +509,12 @@ export const App: React.FC = () => {
       {route === 'career' && <CareerHubPage />}
       {route === 'projects' && <ProjectsPage />}
       {route === 'personal-life' && (
-        <PersonalLifePage tasks={tasks} onToggleTask={handleToggleTask} />
+        <PersonalLifePage
+          tasks={tasks}
+          onToggleTask={handleToggleTask}
+          onAddTask={handleAddTask}
+          onDeleteTask={handleDeleteTask}
+        />
       )}
       {route === 'reminders' && (
         <RemindersPage
@@ -407,9 +639,15 @@ export const App: React.FC = () => {
           }}
           onNavigate={setRoute}
           onNotify={(msg) => pushToast('info', msg)}
+          onLogout={handleLogout}
         />
       )}
-      {route === 'auth' && <AuthOnboardingPage onNavigate={setRoute} />}
+      {route === 'auth' && (
+        <AuthOnboardingPage
+          onNavigate={setRoute}
+          onAuthSuccess={() => void hydrateAuthenticatedData()}
+        />
+      )}
       {route === 'showcase' && <ComponentShowcasePage />}
 
       <ToastRegion

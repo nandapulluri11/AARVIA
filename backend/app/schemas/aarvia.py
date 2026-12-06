@@ -1,6 +1,6 @@
 from datetime import datetime
-from typing import Literal
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from typing import Annotated, Literal
+from pydantic import BaseModel, EmailStr, Field, StringConstraints, field_validator
 
 
 # ── Auth & User ──────────────────────────────────────────────────────────────
@@ -194,10 +194,56 @@ class MemoryOut(BaseModel):
 
 
 class ProjectCreate(BaseModel):
-    name: str = Field(min_length=1, max_length=160)
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
     subtitle: str = Field(default="", max_length=200)
-    progress: int = Field(default=0, ge=0, le=100)
+    description: str = Field(default="", max_length=1500)
+    status: Literal["planned", "in_progress", "completed", "paused"] = "in_progress"
+    target_date: str | None = Field(default=None, max_length=16)
     stack: list[str] = Field(default_factory=list)
+
+
+class ProjectUpdate(BaseModel):
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)] | None = None
+    subtitle: str | None = Field(default=None, max_length=200)
+    description: str | None = Field(default=None, max_length=1500)
+    status: Literal["planned", "in_progress", "completed", "paused"] | None = None
+    target_date: str | None = Field(default=None, max_length=16)
+    progress: int | None = Field(default=None, ge=0, le=100)
+    stack: list[str] | None = None
+
+
+class ProjectTaskCreate(BaseModel):
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+
+
+class ProjectTaskUpdate(BaseModel):
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)] | None = None
+    completed: bool | None = None
+
+
+class HabitCreate(BaseModel):
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
+    target_days: int = Field(default=7, ge=1, le=365)
+
+
+class HabitUpdate(BaseModel):
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)] | None = None
+    target_days: int | None = Field(default=None, ge=1, le=365)
+    completed_today: bool | None = None
+
+
+class GoalCreate(BaseModel):
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+    status: Literal["not_started", "in_progress", "completed", "paused"] = "in_progress"
+    target_date: str | None = Field(default=None, max_length=16)
+    progress: int = Field(default=0, ge=0, le=100)
+
+
+class GoalUpdate(BaseModel):
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)] | None = None
+    status: Literal["not_started", "in_progress", "completed", "paused"] | None = None
+    target_date: str | None = Field(default=None, max_length=16)
+    progress: int | None = Field(default=None, ge=0, le=100)
 
 
 class CareerGoalCreate(BaseModel):

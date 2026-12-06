@@ -16,6 +16,7 @@ export const SettingsPage: React.FC<{
   onToggleMemory: (next: boolean) => void;
   onNavigate: (route: NavRoute) => void;
   onNotify: (msg: string) => void;
+  onLogout?: () => void;
 }> = ({
   language,
   onLanguageChange,
@@ -23,6 +24,7 @@ export const SettingsPage: React.FC<{
   onToggleMemory,
   onNavigate,
   onNotify,
+  onLogout,
 }) => {
   const [notifEnabled, setNotifEnabled] = useState(true);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
@@ -51,6 +53,7 @@ export const SettingsPage: React.FC<{
               variant="secondary"
               onClick={() => {
                 aarviaApi.logout();
+                onLogout?.();
                 onNotify('Logged out');
                 onNavigate('auth');
               }}
@@ -188,6 +191,7 @@ export const SettingsPage: React.FC<{
                 try {
                   await aarviaApi.deleteMyAccount();
                   setAuthToken(null);
+                  onLogout?.();
                   onNotify('Account permanently deleted');
                   onNavigate('auth');
                 } catch {
