@@ -1,49 +1,100 @@
-# AARVIA — More Than AI. A Companion for Life.
+# AARVIA
+### More Than AI. A Companion for Life.
 
-AI-powered Student Companion Platform for college students, unifying Study Hub, AI Companion, AI Tutor, Career Hub, Project Assistant, Personal Life Manager, Smart Reminders, and Personal Memory.
+AARVIA is an AI-powered student companion designed to make student life easier.
 
-## Quick Start
+It brings studying, AI assistance, career planning, personal organization, and reminders together in one platform.
 
-### Frontend (React 19 + Vite + Tailwind v4)
+## Features
+
+- **AI Companion** – Chat with AI and save useful memories.
+- **Study Hub** – Manage subjects, assignments, exams, and study plans.
+- **AI Tutor** – Upload study materials and ask questions.
+- **Career Hub** – Explore careers, skills, and learning roadmaps.
+- **Smart Reminders** – Organize tasks, schedules, and notifications.
+- **Voice Support** – Talk to the AI Tutor and listen to responses.
+
+## Technology
+
+- Frontend: React, TypeScript, Vite, Tailwind CSS
+- Backend: Python, FastAPI
+- Database: PostgreSQL
+- ORM: SQLAlchemy
+- Migrations: Alembic
+
+## Getting Started
+
+### 1. Frontend
+
 ```bash
 npm install
 npm run dev
 ```
 
-### Backend (FastAPI + SQLAlchemy 2.x + Alembic)
+Open: http://localhost:5173
+
+### 2. Backend
+
+Open a new terminal:
+
 ```powershell
 cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev,postgres]"
 alembic upgrade head
-.\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
+uvicorn app.main:app --reload --port 8000
 ```
 
-### Reminder Scheduler Worker (Optional Background/Cron)
+Backend API: http://localhost:8000
+
+### 3. Reminder Scheduler (Optional)
+
+Open another terminal:
+
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -m app.integrations.scheduler
+python -m app.integrations.scheduler
 ```
 
-### Docker Compose (Full Stack)
-```bash
-cp .env.example .env
-docker compose up -d --build
-docker compose exec backend alembic upgrade head
-```
+## Useful Commands
 
-## Available Scripts
-- `npm run dev` — Start Vite dev server (`http://localhost:5173`)
-- `npm run typecheck` — Run TypeScript compiler check (`tsc --noEmit`)
-- `npm run build` — Build production bundle (`tsc -b && vite build`)
-- `npm run test` — Run Vitest unit & integration tests (`vitest run`)
-- `.\.venv\Scripts\pytest.exe tests/test_aarvia_api.py -v` — Run FastAPI backend test suite (inside `backend/`)
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start frontend |
+| `npm run build` | Build frontend |
+| `npm run typecheck` | Check TypeScript |
+| `npm run test` | Run frontend tests |
+| `alembic upgrade head` | Apply database migrations |
+| `pytest -v` | Run backend tests |
 
 ## Project Structure
-- `src/` — React 19 + TypeScript + Tailwind CSS v4 frontend (`src/services/apiClient.ts`, `src/services/aarviaApi.ts`, `src/services/aiService.ts`)
-- `backend/` — FastAPI backend, 26 SQLAlchemy 2.x models, Alembic migrations, Argon2id + JWT auth, and server-side AI provider abstraction (`MockAIProvider` / `OpenAICompatibleProvider`)
-- `design/` — Brand guidelines, design tokens, wireframes, high-fidelity SVGs/PNGs, frontend/backend architecture & API reference docs
-- `assets/brand/` — Approved AARVIA Variation A & B logo and app icon assets
 
-> **Environment Note:** By default, `backend/.env.example` configures `AI_MOCK_MODE=true` (`MockAIProvider`) when no live `AI_API_KEY` is present, and automated backend tests run against isolated SQLite `:memory:` when a local PostgreSQL server is not provisioned. See [design/AARVIA-Backend-Setup-Guide.md](design/AARVIA-Backend-Setup-Guide.md) for full configuration details.
+```text
+AARVIA/
+├── src/          # Frontend application
+├── backend/      # Backend API and database
+├── design/       # Design and documentation
+├── assets/       # Logos and brand assets
+└── README.md
+```
+
+## Environment Setup
+
+Configure your backend environment variables before running the application.
+
+By default, AARVIA can use a mock AI provider when a live AI API key is not configured.
+
+For PostgreSQL and live AI functionality, configure the required credentials in your backend environment.
+
+See `design/AARVIA-Backend-Setup-Guide.md` for more details.
+
+## Project Status
+
+**AARVIA V1 – Ready for controlled beta/staging preparation.**
+
+Live PostgreSQL, AI provider, and deployment checks must be completed before production release.
+
+---
+
+**Built with the vision of making student life simpler, smarter, and more organized.**
