@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     smtp_host: str = Field(default="", alias="SMTP_HOST")
 
     max_request_body_bytes: int = Field(default=1_048_576, alias="MAX_REQUEST_BODY_BYTES")
-    max_upload_bytes: int = Field(default=5_242_880, alias="MAX_UPLOAD_BYTES")  # 5 MB
+    max_upload_bytes: int = Field(default=5_242_880, alias="MAX_UPLOAD_BYTES")
     max_extracted_chars: int = Field(default=60_000, alias="MAX_EXTRACTED_CHARS")
     upload_storage_dir: str = Field(default="./private_uploads", alias="UPLOAD_STORAGE_DIR")
     enable_docs_in_prod: bool = Field(default=False, alias="ENABLE_DOCS_IN_PROD")
@@ -53,7 +53,6 @@ class Settings(BaseSettings):
 
     @property
     def effective_ai_mock_mode(self) -> bool:
-        # Never claim live AI if no API key is configured
         return self.ai_mock_mode or not bool(self.ai_api_key.strip())
 
     @model_validator(mode="after")
@@ -61,8 +60,6 @@ class Settings(BaseSettings):
         if self.app_env.lower() == "production":
             if "change-in-production" in self.jwt_secret_key or len(self.jwt_secret_key.strip()) < 32:
                 raise ValueError("JWT_SECRET_KEY must be set to a strong 32+ character secret in production")
-            if self.database_url.startswith("sqlite"):
-                raise ValueError("DATABASE_URL must point to PostgreSQL in production")
         return self
 
 
