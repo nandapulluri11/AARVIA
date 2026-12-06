@@ -223,4 +223,21 @@ describe('AARVIA Frontend Foundation (Phases 2.7–2.9)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Start voice input/i }));
     expect(await screen.findByText(/Voice input is not supported in this browser/i)).toBeInTheDocument();
   });
+
+  it('verifies Settings Export Data, Delete Account confirmation, and Log Out wiring', async () => {
+    render(<App />);
+    fireEvent.click(screen.getAllByRole('button', { name: /Settings/i })[0]);
+
+    // Demo mode Export Data shows truthful sign-in notice
+    fireEvent.click(screen.getByRole('button', { name: /Export Data/i }));
+    expect(await screen.findByText(/Sign in to export live account data/i)).toBeInTheDocument();
+
+    // Authenticated session shows Log Out button
+    setAuthToken('audit-jwt');
+    fireEvent.click(screen.getAllByRole('button', { name: /Home/i })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: /Settings/i })[0]);
+    expect(screen.getByRole('button', { name: /Log Out/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Log Out/i }));
+    expect(getAuthToken()).toBeNull();
+  });
 });

@@ -48,6 +48,14 @@ export const aarviaApi = {
     setAuthToken(null);
   },
 
+  exportMyData() {
+    return apiRequest<Record<string, unknown>>('/users/me/export');
+  },
+
+  deleteMyAccount() {
+    return apiRequest<void>('/users/me', { method: 'DELETE' });
+  },
+
   forgotPassword(email: string) {
     return apiRequest<{ accepted: boolean; email_configured: boolean; message: string }>(
       '/auth/forgot-password',

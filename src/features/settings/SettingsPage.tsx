@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { SAMPLE_STUDENT } from '../../data/sampleData';
+import { aarviaApi } from '../../services/aarviaApi';
+import { getAuthToken, setAuthToken } from '../../services/apiClient';
 import type { LanguageCode, NavRoute } from '../../types/aarvia';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
@@ -40,7 +42,22 @@ export const SettingsPage: React.FC<{
               </p>
             </div>
           </div>
-          <Badge tone="neutral">Sample Profile</Badge>
+          <Badge tone={getAuthToken() ? 'success' : 'neutral'}>
+            {getAuthToken() ? 'Authenticated Session' : 'Demo Profile'}
+          </Badge>
+          {getAuthToken() && (
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                aarviaApi.logout();
+                onNotify('Logged out');
+                onNavigate('auth');
+              }}
+            >
+              Log Out
+            </Button>
+          )}
         </div>
       </Card>
 
@@ -113,7 +130,25 @@ export const SettingsPage: React.FC<{
           <Button
             size="sm"
             variant="secondary"
-            onClick={() => onNotify('Data export prepared (simulated in Phase 2.7)')}
+            onClick={async () => {
+              if (!getAuthToken()) {
+                onNotify('Sign in to export live account data (Demo mode active)');
+                return;
+              }
+              try {
+                const data = await aarviaApi.exportMyData();
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'aarvia-account-export.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                onNotify('Account data exported');
+              } catch {
+                onNotify('Unable to export data right now');
+              }
+            }}
           >
             Export Data
           </Button>
@@ -144,9 +179,20 @@ export const SettingsPage: React.FC<{
             </Button>
             <Button
               variant="destructive"
-              onClick={() => {
+              onClick={async () => {
                 setDeleteModalOpen(false);
-                onNotify('Account deletion cancelled/simulated — no backend connected');
+                if (!getAuthToken()) {
+                  onNotify('Sign in with an account to delete it (Demo mode)');
+                  return;
+                }
+                try {
+                  await aarviaApi.deleteMyAccount();
+                  setAuthToken(null);
+                  onNotify('Account permanently deleted');
+                  onNavigate('auth');
+                } catch {
+                  onNotify('Failed to delete account');
+                }
               }}
             >
               Confirm Delete
