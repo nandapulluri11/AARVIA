@@ -12,6 +12,8 @@ from app.models.entities import (
     Habit,
     Memory,
     Project,
+    ProjectMilestone,
+    ProjectTask,
     Subject,
     Task,
     User,
@@ -19,11 +21,18 @@ from app.models.entities import (
 from app.schemas.aarvia import (
     AssignmentCreate,
     ExamCreate,
+    GoalCreate,
+    GoalUpdate,
+    HabitCreate,
+    HabitUpdate,
     MemoryClearRequest,
     MemoryCreate,
     MemoryOut,
     MemoryUpdate,
     ProjectCreate,
+    ProjectTaskCreate,
+    ProjectTaskUpdate,
+    ProjectUpdate,
     SubjectCreate,
     TaskCreate,
     TaskOut,
@@ -462,13 +471,57 @@ def enable_memory_v2(
     return _memory_out(mem)
 
 
-# ── Projects, Career, Habits & Goals ─────────────────────────────────────────
+# ── Projects, Habits & Goals (Full CRUD & Persistence) ───────────────────────
+
+
+def _project_out(db: Session, p: Project) -> dict:
+    tasks = db.scalars(
+        select(ProjectTask).where(ProjectTask.project_id == p.id).order_by(ProjectTask.created_at)
+    ).all()
+    return {
+        "id": p.id,
+        "name": p.name,
+        "subtitle": p.subtitle,
+        "description": p.description,
+        "status": p.status,
+        "target_date": p.target_date,
+        "progress": p.progress,
+        "stack": p.stack,
+        "tasks": [{"id": t.id, "title": t.title, "completed": t.completed} for t in tasks],
+        "created_at": p.created_at,
+        "updated_at": p.updated_at,
+    }
+
+
+def _habit_out(h: Habit) -> dict:
+    progress = min(100, round((h.completed_count / max(1, h.target_days)) * 100))
+    return {
+        "id": h.id,
+        "name": h.name,
+        "streak_days": h.streak_days,
+        "target_days": h.target_days,
+        "completed_count": h.completed_count,
+        "completed_today": h.completed_today,
+        "progress": progress,
+    }
+
+
+def _goal_out(g: Goal) -> dict:
+    return {
+        "id": g.id,
+        "title": g.title,
+        "status": g.status,
+        "target_date": g.target_date,
+        "progress": g.progress,
+    }
 
 
 @router.get("/projects")
 def list_projects(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    rows = db.scalars(select(Project).where(Project.user_id == current_user.id)).all()
-    return [{"id": p.id, "name": p.name, "subtitle": p.subtitle, "progress": p.progress, "stack": p.stack} for p in rows]
+    rows = db.scalars(
+        select(Project).where(Project.user_id == current_user.id).order_by(Project.created_at.desc())
+    ).all()
+    return [_project_out(db, p) for p in rows]
 
 
 @router.post("/projects", status_code=status.HTTP_201_CREATED)
@@ -481,16 +534,216 @@ def create_project(
     db.add(proj)
     db.commit()
     db.refresh(proj)
-    return {"id": proj.id, "name": proj.name, "progress": proj.progress}
+    return _project_out(db, proj)
+
+
+@router.get("/projects/{project_id}")
+def get_project(
+    project_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    proj = _get_owned_or_404(db, Project, project_id, current_user.id)
+    return _project_out(db, proj)
+
+
+@router.patch("/projects/{project_id}")
+def update_project(
+    project_id: str,
+    payload: ProjectUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    proj = _get_owned_or_404(db, Project, project_id, current_user.id)
+    updates = payload.model_dump(exclude_none=True)
+    has_tasks = db.scalar(select(ProjectTask.id).where(ProjectTask.project_id == proj.id).limit(1)) is not None
+    if has_tasks:
+        updates.pop("progress", None)
+    for k, v in updates.items():
+        setattr(proj, k, v)
+    if has_tasks:
+        all_tasks = db.scalars(select(ProjectTask).where(ProjectTask.project_id == proj.id)).all()
+        proj.progress = round((sum(1 for t in all_tasks if t.completed) / len(all_tasks)) * 100)
+    db.commit()
+    db.refresh(proj)
+    return _project_out(db, proj)
+
+
+@router.delete("/projects/{project_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_project(
+    project_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    proj = _get_owned_or_404(db, Project, project_id, current_user.id)
+    for pt in db.scalars(select(ProjectTask).where(ProjectTask.project_id == proj.id)).all():
+        db.delete(pt)
+    db.delete(proj)
+    db.commit()
+
+
+@router.post("/projects/{project_id}/tasks", status_code=status.HTTP_201_CREATED)
+def create_project_task(
+    project_id: str,
+    payload: ProjectTaskCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    proj = _get_owned_or_404(db, Project, project_id, current_user.id)
+    pt = ProjectTask(user_id=current_user.id, project_id=proj.id, title=payload.title)
+    db.add(pt)
+    db.flush()
+    all_tasks = db.scalars(select(ProjectTask).where(ProjectTask.project_id == proj.id)).all()
+    if all_tasks:
+        proj.progress = round((sum(1 for t in all_tasks if t.completed) / len(all_tasks)) * 100)
+    db.commit()
+    db.refresh(pt)
+    return {"id": pt.id, "title": pt.title, "completed": pt.completed, "project_progress": proj.progress}
+
+
+@router.patch("/projects/{project_id}/tasks/{task_id}")
+def update_project_task(
+    project_id: str,
+    task_id: str,
+    payload: ProjectTaskUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    proj = _get_owned_or_404(db, Project, project_id, current_user.id)
+    pt = _get_owned_or_404(db, ProjectTask, task_id, current_user.id)
+    if pt.project_id != proj.id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Resource not found")
+    for k, v in payload.model_dump(exclude_none=True).items():
+        setattr(pt, k, v)
+    db.flush()
+    all_tasks = db.scalars(select(ProjectTask).where(ProjectTask.project_id == proj.id)).all()
+    if all_tasks:
+        proj.progress = round((sum(1 for t in all_tasks if t.completed) / len(all_tasks)) * 100)
+    db.commit()
+    db.refresh(pt)
+    return {"id": pt.id, "title": pt.title, "completed": pt.completed, "project_progress": proj.progress}
+
+
+@router.delete("/projects/{project_id}/tasks/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_project_task(
+    project_id: str,
+    task_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    proj = _get_owned_or_404(db, Project, project_id, current_user.id)
+    pt = _get_owned_or_404(db, ProjectTask, task_id, current_user.id)
+    if pt.project_id != proj.id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Resource not found")
+    db.delete(pt)
+    db.flush()
+    all_tasks = db.scalars(select(ProjectTask).where(ProjectTask.project_id == proj.id)).all()
+    proj.progress = round((sum(1 for t in all_tasks if t.completed) / len(all_tasks)) * 100) if all_tasks else 0
+    db.commit()
 
 
 @router.get("/habits")
 def list_habits(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    rows = db.scalars(select(Habit).where(Habit.user_id == current_user.id)).all()
-    return [{"id": h.id, "name": h.name, "streak_days": h.streak_days, "completed_today": h.completed_today} for h in rows]
+    rows = db.scalars(select(Habit).where(Habit.user_id == current_user.id).order_by(Habit.created_at.desc())).all()
+    return [_habit_out(h) for h in rows]
+
+
+@router.post("/habits", status_code=status.HTTP_201_CREATED)
+def create_habit(
+    payload: HabitCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    h = Habit(user_id=current_user.id, **payload.model_dump())
+    db.add(h)
+    db.commit()
+    db.refresh(h)
+    return _habit_out(h)
+
+
+@router.patch("/habits/{habit_id}")
+def update_habit(
+    habit_id: str,
+    payload: HabitUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    h = _get_owned_or_404(db, Habit, habit_id, current_user.id)
+    prev_done = h.completed_today
+    for k, v in payload.model_dump(exclude_none=True).items():
+        setattr(h, k, v)
+    if payload.completed_today is True and not prev_done:
+        h.completed_count += 1
+        h.streak_days += 1
+    elif payload.completed_today is False and prev_done:
+        h.completed_count = max(0, h.completed_count - 1)
+        h.streak_days = max(0, h.streak_days - 1)
+    db.commit()
+    db.refresh(h)
+    return _habit_out(h)
+
+
+@router.delete("/habits/{habit_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_habit(
+    habit_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    h = _get_owned_or_404(db, Habit, habit_id, current_user.id)
+    db.delete(h)
+    db.commit()
 
 
 @router.get("/goals")
 def list_goals(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    rows = db.scalars(select(Goal).where(Goal.user_id == current_user.id)).all()
-    return [{"id": g.id, "title": g.title, "progress": g.progress} for g in rows]
+    rows = db.scalars(select(Goal).where(Goal.user_id == current_user.id).order_by(Goal.created_at.desc())).all()
+    return [_goal_out(g) for g in rows]
+
+
+@router.post("/goals", status_code=status.HTTP_201_CREATED)
+def create_goal(
+    payload: GoalCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    data = payload.model_dump()
+    if data["progress"] == 100:
+        data["status"] = "completed"
+    elif data["status"] == "completed":
+        data["progress"] = 100
+    g = Goal(user_id=current_user.id, **data)
+    db.add(g)
+    db.commit()
+    db.refresh(g)
+    return _goal_out(g)
+
+
+@router.patch("/goals/{goal_id}")
+def update_goal(
+    goal_id: str,
+    payload: GoalUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    g = _get_owned_or_404(db, Goal, goal_id, current_user.id)
+    updates = payload.model_dump(exclude_none=True)
+    for k, v in updates.items():
+        setattr(g, k, v)
+    if updates.get("progress") == 100:
+        g.status = "completed"
+    elif updates.get("status") == "completed":
+        g.progress = 100
+    db.commit()
+    db.refresh(g)
+    return _goal_out(g)
+
+
+@router.delete("/goals/{goal_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_goal(
+    goal_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    g = _get_owned_or_404(db, Goal, goal_id, current_user.id)
+    db.delete(g)
+    db.commit()

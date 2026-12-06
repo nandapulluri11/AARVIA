@@ -325,6 +325,8 @@ class Habit(Base, TimestampMixin):
     )
     name: Mapped[str] = mapped_column(String(160), nullable=False)
     streak_days: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    target_days: Mapped[int] = mapped_column(Integer, default=7, nullable=False)
+    completed_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     completed_today: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
 
@@ -336,6 +338,8 @@ class Goal(Base, TimestampMixin):
         String(36), ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
     )
     title: Mapped[str] = mapped_column(String(200), nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="in_progress", nullable=False)
+    target_date: Mapped[str | None] = mapped_column(String(16), nullable=True)
     progress: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 
 
@@ -460,6 +464,9 @@ class Project(Base, TimestampMixin):
     )
     name: Mapped[str] = mapped_column(String(160), nullable=False)
     subtitle: Mapped[str] = mapped_column(String(200), default="", nullable=False)
+    description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="in_progress", nullable=False)
+    target_date: Mapped[str | None] = mapped_column(String(16), nullable=True)
     progress: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     stack: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
 

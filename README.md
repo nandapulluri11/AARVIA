@@ -11,6 +11,7 @@ It brings studying, AI assistance, career planning, personal organization, and r
 - **Study Hub** – Manage subjects, assignments, exams, and study plans.
 - **AI Tutor** – Upload study materials and ask questions.
 - **Career Hub** – Explore careers, skills, and learning roadmaps.
+- **Projects & Personal Life** – Track projects, project tasks, daily habits, and personal goals.
 - **Smart Reminders** – Organize tasks, schedules, and notifications.
 - **Voice Support** – Talk to the AI Tutor and listen to responses.
 

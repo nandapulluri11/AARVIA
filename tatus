@@ -1,0 +1,16 @@
+ backend/app/schemas/aarvia.py                      |  54 [32m+[m[31m-[m
+ .../versions/0007_phase12_projects_habits_goals.py |  56 [32m++[m
+ backend/tests/test_v1_pin_to_pin_audit.py          | 155 [32m++++++[m
+ design/AARVIA-API-Reference.md                     |  16 [32m+[m
+ design/AARVIA-COMPLETE-FUNCTIONALITY-AUDIT.md      |  13 [32m+[m[31m-[m
+ design/AARVIA-POST-INTEGRATION-CODE-REVIEW.md      |  85 [32m+++[m
+ ...RVIA-V1-INTEGRATION-AND-RELEASE-VERIFICATION.md |  55 [32m++[m
+ design/PHASE2-PROGRESS-TRACKER.md                  |  10 [32m+[m
+ src/app/App.tsx                                    | 270 [32m++++++++[m[31m-[m
+ src/features/auth/AuthOnboardingPage.tsx           |   8 [32m+[m[31m-[m
+ src/features/personal-life/PersonalLifePage.tsx    | 540 [32m+++++++++++++++[m[31m---[m
+ src/features/projects/ProjectsPage.tsx             | 610 [32m++++++++++++++++++[m[31m---[m
+ src/features/settings/SettingsPage.tsx             |   4 [32m+[m
+ src/services/aarviaApi.ts                          | 201 [32m++++++[m[31m-[m
+ src/test/aarvia.test.tsx                           | 144 [32m++++[m[31m-[m
+ 15 files changed, 2040 insertions(+), 181 deletions(-)
